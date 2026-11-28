@@ -1,7 +1,9 @@
 #import <Foundation/Foundation.h>
 #include <SDL.h>
 #include "RSDK/Core/RetroEngine.hpp"
-#include "main.hpp"
+#define main unused_rsdk_main
+#include "main.cpp"
+#undef main
 
 #if RETRO_STANDALONE
 #define LinkGameLogic RSDK::LinkGameLogic

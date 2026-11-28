@@ -46,4 +46,5 @@ target_link_libraries(RetroEngine
     "-framework AVFoundation"
     "-framework CoreHaptics"
     "-framework Metal"
+    "-framework CoreBluetooth"
 )
