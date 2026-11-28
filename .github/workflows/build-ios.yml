@@ -1,0 +1,62 @@
+name: Build Sonic Mania iOS IPA
+
+on:
+  push:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Download and build SDL2 for iOS (arm64)
+        run: |
+          curl -L https://github.com -o SDL2.tar.gz
+          tar -xzf SDL2.tar.gz
+          cmake -S SDL2-2.30.9 -B build-sdl2 -G Xcode \
+            -DCMAKE_SYSTEM_NAME=iOS \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
+            -DSDL_SHARED=OFF \
+            -DSDL_STATIC=ON \
+            -DSDL_TEST=OFF
+          cmake --build build-sdl2 --config Release -- -sdk iphoneos CODE_SIGNING_ALLOWED=NO
+
+      - name: Link iOS platform config to RSDKv5
+        run: |
+          cp ios/iOS.cmake dependencies/RSDKv5/platforms/iOS.cmake
+
+      - name: Build Sonic Mania iOS App
+        run: |
+          cmake -S . -B build-ios -G Xcode \
+            -DCMAKE_SYSTEM_NAME=iOS \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
+            -DPLATFORM=iOS \
+            -DGAME_STATIC=ON \
+            -DWITH_RSDK=ON \
+            -DRETRO_MOD_LOADER=ON \
+            -DRETRO_REVISION=3 \
+            -DSDL2_INCLUDE_DIRS="$PWD/SDL2-2.30.9/include" \
+            -DSDL2_LIBRARIES="$PWD/build-sdl2/Release-iphoneos/libSDL2.a;$PWD/build-sdl2/Release-iphoneos/libSDL2main.a"
+          cmake --build build-ios --config Release -- -sdk iphoneos CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          APP_PATH=$(find build-ios -name "SonicMania.app" | head -n 1)
+          echo "Found app at: $APP_PATH"
+          cp -r "$APP_PATH" Payload/
+          zip -r SonicMania-iOS.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SonicMania-iOS-IPA
+          path: SonicMania-iOS.ipa
