@@ -3,8 +3,8 @@
 #include <SDL.h>
 #include <unistd.h>
 #include "RSDK/Core/RetroEngine.hpp"
-#include "GameMain.h"
 
+extern "C" void LinkGameLogic(RSDK::EngineInfo *info);
 extern "C" int RSDK_main(int argc, char *argv[], void *linkGameLogic);
 
 extern "C" int SDL_main(int argc, char *argv[]) {
