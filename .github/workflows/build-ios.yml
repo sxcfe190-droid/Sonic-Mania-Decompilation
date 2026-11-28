@@ -17,8 +17,7 @@ jobs:
 
       - name: Download and build SDL2 for iOS (arm64)
         run: |
-          curl -L https://github.com -o SDL2.tar.gz
-          tar -xzf SDL2.tar.gz
+          git clone --depth 1 --branch release-2.30.9 https://git://hub.com SDL2-2.30.9
           cmake -S SDL2-2.30.9 -B build-sdl2 -G Xcode \
             -DCMAKE_SYSTEM_NAME=iOS \
             -DCMAKE_OSX_ARCHITECTURES=arm64 \
