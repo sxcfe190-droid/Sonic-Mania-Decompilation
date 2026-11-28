@@ -46,6 +46,7 @@ jobs:
             -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
             -DPLATFORM=iOS \
+            -DIOS_INFO_PLIST="$PWD/ios/Info.plist" \
             -DGAME_STATIC=ON \
             -DWITH_RSDK=ON \
             -DRETRO_MOD_LOADER=ON \
