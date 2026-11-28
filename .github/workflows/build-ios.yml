@@ -55,13 +55,27 @@ jobs:
             -DSDL2_LIBRARIES="$PWD/build-sdl2/Release-iphoneos/libSDL2.a;$PWD/build-sdl2/Release-iphoneos/libSDL2main.a"
           cmake --build build-ios --config Release -- -sdk iphoneos CODE_SIGNING_ALLOWED=NO
 
-      - name: Package IPA
+      - name: Package IPA (iOS Standard Bundle Fix)
         run: |
           mkdir -p Payload
           APP_PATH=$(find build-ios -name "*.app" -type d | head -n 1)
           echo "Found app at: $APP_PATH"
-          cp -r "$APP_PATH" Payload/
-          zip -r SonicMania-iOS.ipa Payload
+          cp -R "$APP_PATH" Payload/
+          TARGET_APP="Payload/$(basename "$APP_PATH")"
+
+          rm -rf "$TARGET_APP/_CodeSignature" "$TARGET_APP/embedded.mobileprovision"
+          xattr -cr "$TARGET_APP"
+
+          printf "APPL????" > "$TARGET_APP/PkgInfo"
+          cp "$PWD/ios/Info.plist" "$TARGET_APP/Info.plist"
+          plutil -convert binary1 "$TARGET_APP/Info.plist"
+
+          EXEC_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$TARGET_APP/Info.plist")
+          chmod +x "$TARGET_APP/$EXEC_NAME"
+          codesign --force --sign - --timestamp=none "$TARGET_APP/$EXEC_NAME"
+          codesign --force --sign - --timestamp=none "$TARGET_APP"
+
+          zip -qry SonicMania-iOS.ipa Payload
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
