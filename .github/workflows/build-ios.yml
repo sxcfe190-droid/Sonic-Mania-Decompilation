@@ -17,7 +17,7 @@ jobs:
 
       - name: Download and build SDL2 for iOS (arm64)
         run: |
-          gh repo clone libsdl-org/SDL SDL2-2.30.9 -- --depth 1 --branch release-2.30.9
+          GH_TOKEN=${{ github.token }} gh repo clone libsdl-org/SDL SDL2-2.30.9 -- --depth 1 --branch release-2.30.9
           cmake -S SDL2-2.30.9 -B build-sdl2 -G Xcode \
             -DCMAKE_SYSTEM_NAME=iOS \
             -DCMAKE_OSX_ARCHITECTURES=arm64 \
