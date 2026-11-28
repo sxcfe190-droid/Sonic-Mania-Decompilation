@@ -8,6 +8,7 @@ list(REMOVE_ITEM RETRO_FILES RSDKv5/main.cpp)
 add_executable(RetroEngine MACOSX_BUNDLE
     ${RETRO_FILES}
     ${CMAKE_SOURCE_DIR}/ios/ios_main.mm
+    ${CMAKE_SOURCE_DIR}/ios/cocoaHelpers.mm
 )
 
 set_target_properties(RetroEngine PROPERTIES
@@ -25,6 +26,7 @@ set_target_properties(RetroEngine PROPERTIES
 target_include_directories(RetroEngine PRIVATE
     ${SDL2_INCLUDE_DIRS}
     ${CMAKE_SOURCE_DIR}/dependencies/RSDKv5/RSDKv5
+    ${CMAKE_SOURCE_DIR}/dependencies/RSDKv5/dependencies/mac
 )
 
 target_compile_definitions(RetroEngine PRIVATE
