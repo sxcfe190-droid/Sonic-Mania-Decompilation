@@ -12,7 +12,7 @@ add_executable(RetroEngine MACOSX_BUNDLE
 )
 
 set_target_properties(RetroEngine PROPERTIES
-    OUTPUT_NAME "SonicMania"
+    OUTPUT_NAME "RSDKv5U"
     MACOSX_BUNDLE_INFO_PLIST "${IOS_INFO_PLIST}"
     XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "com.rsdkmodding.sonicmania"
     XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY "1,2"
@@ -30,6 +30,7 @@ target_include_directories(RetroEngine PRIVATE
 
 target_compile_definitions(RetroEngine PRIVATE
     RETRO_AUDIODEVICE_SDL2=1
+    RETRO_STANDALONE=1
 )
 
 target_link_libraries(RetroEngine
