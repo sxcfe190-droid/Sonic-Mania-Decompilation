@@ -20,7 +20,7 @@ jobs:
           GH_TOKEN=${{ github.token }} gh repo clone libsdl-org/SDL SDL2-2.30.9 -- --depth 1 --branch release-2.30.9
           cmake -S SDL2-2.30.9 -B build-sdl2 -G Xcode \
             -DCMAKE_SYSTEM_NAME=iOS \
-            -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
             -DSDL_SHARED=OFF \
             -DSDL_STATIC=ON \
@@ -30,7 +30,7 @@ jobs:
       - name: Fetch libogg and libtheora sources
         run: |
           GH_TOKEN=${{ github.token }} gh repo clone xiph/ogg dependencies/RSDKv5/dependencies/libogg -- --depth 1 --branch v1.3.5
-          cmake -S dependencies/RSDKv5/dependencies/libogg -B build-ogg -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_ARCHITECTURES=arm64
+          cmake -S dependencies/RSDKv5/dependencies/libogg -B build-ogg -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
           cp build-ogg/include/ogg/config_types.h dependencies/RSDKv5/dependencies/libogg/include/ogg/config_types.h
           mkdir -p dependencies/RSDKv5/dependencies/android
           GH_TOKEN=${{ github.token }} gh repo clone xiph/theora dependencies/RSDKv5/dependencies/android/libtheora -- --depth 1 --branch v1.1.1
@@ -43,7 +43,7 @@ jobs:
         run: |
           cmake -S . -B build-ios -G Xcode \
             -DCMAKE_SYSTEM_NAME=iOS \
-            -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
             -DPLATFORM=iOS \
             -DGAME_STATIC=ON \
