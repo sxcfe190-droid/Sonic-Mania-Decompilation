@@ -6,7 +6,7 @@ t1 = t1.replace("engine.devMenu = false;", "engine.devMenu = true;")
 t1 = re.sub(r"defaultKeyMaps\[i\]\[[A-Z_]+\]", "0", t1)
 open(p1, "w").write(t1)
 p2 = "dependencies/RSDKv5/RSDKv5/RSDK/Graphics/SDL2/SDL2RenderDevice.cpp"
-open(p2, "w").write(open(p2).read().replace("case SDL_SCANCODE_ESCAPE:", "case SDL_SCANCODE_UNKNOWN:"))
+open(p2, "w").write(open(p2).read().replace("case SDL_SCANCODE_ESCAPE:", "case SDL_SCANCODE_ESCAPE: break;"))
 p3 = "dependencies/RSDKv5/RSDKv5/RSDK/Input/SDL2/SDL2InputDevice.cpp"
 t3 = open(p3).read()
 if "DevMenu_MainMenu" not in t3: t3 = "namespace RSDK { void DevMenu_MainMenu(); }\n" + t3
