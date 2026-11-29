@@ -25,7 +25,7 @@ t3 = "namespace RSDK { void OpenDevMenu(); void CloseDevMenu(); }\n" + t3
 # swapABXY 고정
 t3 = t3.replace("swapABXY ? KEYMASK_B : KEYMASK_A", "KEYMASK_A").replace("swapABXY ? KEYMASK_A : KEYMASK_B", "KEYMASK_B")
 t3 = t3.replace("swapABXY ? KEYMASK_Y : KEYMASK_X", "KEYMASK_X").replace("swapABXY ? KEYMASK_X : KEYMASK_Y", "KEYMASK_Y")
-t3 = t3.replace("this->stateY      = (this->buttonMasks & KEYMASK_Y) != 0;", "this->stateY      = (this->buttonMasks & (KEYMASK_Y | KEYMASK_BUMPERR)) != 0;")
+t3 = t3.replace("this->stateC      = (this->buttonMasks & KEYMASK_C) != 0;", "this->stateC      = (this->buttonMasks & (KEYMASK_C | KEYMASK_BUMPERR)) != 0;")
 
 # 왼쪽 아날로그 스틱 -> 십자키 간섭 제거 (오직 D-Pad 전용)
 t3 = re.sub(r"\s*stickL\[controllerID\]\.key(Up|Down|Left|Right)\.press\s*\|=[^;]+;", "", t3)
