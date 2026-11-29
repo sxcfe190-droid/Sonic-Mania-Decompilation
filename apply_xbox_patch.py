@@ -1,14 +1,20 @@
 import re
-p1="dependencies/RSDKv5/RSDKv5/RSDK/User/Core/UserCore.cpp"
-t=open(p1).read().replace("iniparser_getboolean(ini, \"Game:devMenu\", false)","iniparser_getboolean(ini, \"Game:devMenu\", true)")
-for k in ["up","down","left","right","buttonA","buttonB","buttonC","buttonX","buttonY","buttonZ","start","select"]:
- t=re.sub(rf"(sprintf_s\(buffer,\s*sizeof\(buffer\),\s*\"Keyboard Map %d:{k}\",\s*i\);\s*[^;]+=\s*)[^;]+;",r"\g<1>0;",t)
-open(p1,"w").write(t)
-p2="dependencies/RSDKv5/RSDKv5/RSDK/Input/SDL2/SDL2InputDevice.cpp"
-s=open(p2).read()
-if "DevMenu_MainMenu" not in s: s="void DevMenu_MainMenu();\n"+s
-s=s.replace("KEYMASK_BUMPERR","KEYMASK_X").replace("swapABXY ? KEYMASK_Y : KEYMASK_X","KEYMASK_X").replace("swapABXY ? KEYMASK_X : KEYMASK_Y","KEYMASK_Y")
-s=s.replace("keyUp.press |= this->stateUp;","keyUp.press = this->stateUp;").replace("keyDown.press |= this->stateDown;","keyDown.press = this->stateDown;").replace("keyLeft.press |= this->stateLeft;","keyLeft.press = this->stateLeft;").replace("keyRight.press |= this->stateRight;","keyRight.press = this->stateRight;")
-s=s.replace("keyStart.press |= this->stateStart;","keyStart.press = this->stateStart;").replace("keySelect.press |= this->stateSelect;","keySelect.press = 0; static uint8 pv=0; if(this->stateSelect && !pv && !RSDK::devMenu.state){RSDK::engine.devMenu=true; RSDK::DevMenu_MainMenu();} pv=this->stateSelect;")
-open(p2,"w").write(s)
-print("ALL_OK")
+p1 = "dependencies/RSDKv5/RSDKv5/RSDK/User/Core/UserCore.cpp"
+t1 = open(p1).read()
+t1 = t1.replace("iniparser_getboolean(ini, \"Game:devMenu\", false)", "iniparser_getboolean(ini, \"Game:devMenu\", true)")
+t1 = t1.replace("engine.devMenu = false;", "engine.devMenu = true;")
+t1 = re.sub(r"defaultKeyMaps\[i\]\[[A-Z_]+\]", "0", t1)
+t1 = re.sub(r"(KeyMap\s*=\s*)[^0;]+;", r"\g<1>0;", t1)
+open(p1, "w").write(t1)
+p2 = "dependencies/RSDKv5/RSDKv5/RSDK/Graphics/SDL2/SDL2RenderDevice.cpp"
+open(p2, "w").write(open(p2).read().replace("case SDL_SCANCODE_ESCAPE:", "case SDL_SCANCODE_UNKNOWN:"))
+p3 = "dependencies/RSDKv5/RSDKv5/RSDK/Input/SDL2/SDL2InputDevice.cpp"
+t3 = open(p3).read()
+if "DevMenu_MainMenu" not in t3: t3 = "void DevMenu_MainMenu();\n" + t3
+t3 = t3.replace("SDL_CONTROLLER_BUTTON_INVALID,      SDL_CONTROLLER_BUTTON_X", "SDL_CONTROLLER_BUTTON_X,            SDL_CONTROLLER_BUTTON_RIGHTSHOULDER")
+t3 = t3.replace("SDL_CONTROLLER_BUTTON_LEFTSHOULDER, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER,", "SDL_CONTROLLER_BUTTON_LEFTSHOULDER, SDL_CONTROLLER_BUTTON_INVALID,")
+t3 = re.sub(r"stickL\[controllerID\]\.key(Up|Down|Left|Right)\.press\s*\|=[^;]+;", "", t3)
+t3 = t3.replace("controller[controllerID].keyStart.press |= this->stateStart;", "controller[controllerID].keyStart.press = this->stateStart;")
+t3 = t3.replace("controller[controllerID].keySelect.press |= this->stateSelect;", "controller[controllerID].keySelect.press = 0; static uint8 pv=0; if(this->stateSelect && !pv && !RSDK::devMenu.state){RSDK::engine.devMenu=true; RSDK::DevMenu_MainMenu();} pv=this->stateSelect;")
+open(p3, "w").write(t3)
+print("PATCH_OK")
