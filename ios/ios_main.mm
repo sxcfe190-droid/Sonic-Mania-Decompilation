@@ -48,7 +48,7 @@ extern "C" int SDL_main(int argc, char *argv[]) {
             ConfigureMixAudioSession();
         }];
 
-        SDL_SetHint(SDL_HINT_AUDIO_CATEGORY, "ambient");
+        SDL_SetHint(SDL_HINT_AUDIO_CATEGORY, "AVAudioSessionCategoryAmbient");
         SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
         SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
 
