@@ -76,7 +76,7 @@
 #define MANIA_USE_EGS  (GAME_VERSION == VER_107)
 
 #ifndef ESA_ENABLE_HAMMERWHACK
-#define ESA_ENABLE_HAMMERWHACK (MANIA_USE_PLUS && 0)
+#define ESA_ENABLE_HAMMERWHACK (MANIA_USE_PLUS && 1)
 #endif
 // -------------------------
 // GAME LOGIC

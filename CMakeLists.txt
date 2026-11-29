@@ -91,7 +91,6 @@ else()
 
         MANIA_PREPLUS=$<BOOL:${MANIA_PREPLUS}>
         MANIA_FIRST_RELEASE=$<BOOL:${MANIA_FIRST_RELEASE}>
-        GAME_VERSION=${GAME_VERSION}
     )
 endif()
 
