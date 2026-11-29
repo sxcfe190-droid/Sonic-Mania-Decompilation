@@ -7,6 +7,18 @@
 
 #include "Game.h"
 
+static bool32 IsCheatModActive(const char *folderName)
+{
+    int32 count = Mod.GetModCount(true);
+    for (int32 i = 0; i < count; ++i) {
+        const char *id = Mod.GetModIDByIndex(i);
+        if (id && strcmp(id, folderName) == 0)
+            return true;
+    }
+    return false;
+}
+
+
 ObjectPlayer *Player;
 
 Hitbox Player_FallbackHitbox = { -10, -20, 10, 20 };
@@ -14,6 +26,15 @@ Hitbox Player_FallbackHitbox = { -10, -20, 10, 20 };
 void Player_Update(void)
 {
     RSDK_THIS(Player);
+    if (IsCheatModActive("Cheat 1 - 999 Rings") && self->rings != 999)
+        self->rings = 999;
+    if (IsCheatModActive("Cheat 4 - Stop Timer")) {
+        SceneInfo->milliseconds = 0;
+        SceneInfo->seconds      = 0;
+        SceneInfo->minutes      = 0;
+    }
+    if (IsCheatModActive("Cheat 5 - 7 Emeralds") && SaveGame->saveRAM)
+        SaveGame->saveRAM->collectedEmeralds = 0x7F;
     int32 medals = (globals->medalMods & MEDAL_AMYCDR);
 
 #if MANIA_USE_PLUS
@@ -1997,7 +2018,7 @@ void Player_HandleSuperForm(void)
 
         if (!canStopSuper) {
             self->invincibleTimer = 60;
-            if (--self->superRingLossTimer <= 0) {
+            if (!IsCheatModActive("Cheat 3 - Super No Drain") && --self->superRingLossTimer <= 0) {
                 self->superRingLossTimer = 60;
                 if (--self->rings <= 0) {
                     self->rings      = 0;
@@ -2669,6 +2690,8 @@ bool32 Player_CheckCollisionPlatform(EntityPlayer *player, void *e, Hitbox *enti
 
 bool32 Player_Hurt(EntityPlayer *player, void *e)
 {
+    if (IsCheatModActive("Cheat 2 - God Mode"))
+        return false;
     Entity *entity = (Entity *)e;
 
     if (player->state == Player_State_Hurt || player->state == Player_State_Death || player->state == Player_State_Drown || player->invincibleTimer
