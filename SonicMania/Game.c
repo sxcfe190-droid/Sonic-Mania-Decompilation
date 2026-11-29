@@ -76,6 +76,8 @@ void InitGameLogic(void);
 void InitModAPI(void);
 #endif
 
+#include "GameMain.h"
+
 #if MANIA_USE_PLUS
 void LinkGameLogicDLL(EngineInfo *info)
 {
