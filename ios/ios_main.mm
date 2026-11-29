@@ -4,8 +4,17 @@
 #include <unistd.h>
 #include "RSDK/Core/RetroEngine.hpp"
 
-extern "C" void LinkGameLogic(RSDK::EngineInfo *info);
-extern "C" int RSDK_main(int argc, char *argv[], void *linkGameLogic);
+#define main unused_rsdk_main
+#include "main.cpp"
+#undef main
+
+#if RETRO_STANDALONE
+#define LinkGameLogic RSDK::LinkGameLogic
+#else
+#define EngineInfo RSDK::EngineInfo
+#include "GameMain.h"
+#define LinkGameLogic LinkGameLogicDLL
+#endif
 
 extern "C" int SDL_main(int argc, char *argv[]) {
     @autoreleasepool {

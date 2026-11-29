@@ -26,6 +26,7 @@ target_include_directories(RetroEngine PRIVATE
     ${SDL2_INCLUDE_DIRS}
     ${CMAKE_SOURCE_DIR}/dependencies/RSDKv5/RSDKv5
     ${CMAKE_SOURCE_DIR}/dependencies/RSDKv5/dependencies/mac
+    ${CMAKE_SOURCE_DIR}/SonicMania
 )
 
 target_compile_definitions(RetroEngine PRIVATE
