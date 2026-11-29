@@ -872,8 +872,13 @@ void InitModAPI(void)
     InitPublicFunctions();
 }
 
+extern bool32 HyperMania_LinkModLogic(EngineInfo *info, const char *id);
+
 bool32 LinkModLogic(EngineInfo *info, const char *id)
 {
+    if (id && strcmp(id, "HYPERMANIA") == 0)
+        return HyperMania_LinkModLogic(info, id);
+
 #if RETRO_REV02
     LinkGameLogicDLL(info);
 #else
