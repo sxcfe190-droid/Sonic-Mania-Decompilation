@@ -31,6 +31,11 @@ patch_regex("SonicMania/Objects/Global/Player.c", [
         0
     ),
     (
+        r'(case ID_SONIC:\s*for \(int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; \+\+c\) \{[\s\S]*?break;)',
+        r'\1\n        case ID_AMY:\n            for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {\n                colorStore[c] = RSDK.GetPaletteEntry(0, PLAYER_PALETTE_INDEX_SONIC + c);\n                RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_SONIC + c, Player->superPalette_Sonic[c]);\n            }\n            RSDK.DrawSprite(&self->animator, NULL, false);\n            for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_SONIC + c, colorStore[c]);\n            break;',
+        1
+    ),
+    (
         r'(Player->sfxPeelCharge\s*=\s*RSDK\.GetSfx\("Global/PeelCharge\.wav"\);)',
         r'\1\n    Player->sfxAmyHammer     = RSDK.GetSfx("Amy/AmyHammerFly.wav");\n    Player->sfxAmyHammerHit  = RSDK.GetSfx("Amy/AmyHammerHit.wav");',
         1
@@ -56,6 +61,23 @@ patch_regex("SonicMania/Objects/Global/Player.c", [
         1
     ),
     (
+        r'(void\s+Player_Action_Jump\(EntityPlayer\s*\*entity\)\s*\{)',
+        r'''\1
+    if (entity->characterID == ID_AMY) {
+        if (entity->up && entity->groundVel == 0) {
+            entity->invincibleTimer = MAX(entity->invincibleTimer, 24);
+            RSDK.SetSpriteAnimation(entity->aniFrames, 49, &entity->animator, true, 0);
+            RSDK.PlaySfx(Player->sfxAmyHammerHit, false, 255);
+            return;
+        }
+        if (abs(entity->groundVel) >= TO_FIXED(6)) {
+            RSDK.PlaySfx(Player->sfxAmyHammerHit, false, 255);
+            entity->jumpStrength += TO_FIXED(1) + TO_FIXED(1) / 2;
+        }
+    }''',
+        1
+    ),
+    (
         r'(void\s+Player_JumpAbility_Sonic\(void\))',
         r'''void Player_JumpAbility_Amy(void)
 {
@@ -63,7 +85,7 @@ patch_regex("SonicMania/Objects/Global/Player.c", [
     if (self->jumpAbilityState == 0) {
         if (self->jumpPress) {
             self->jumpAbilityState = 1;
-            self->invincibleTimer = MAX(self->invincibleTimer, 20);
+            self->invincibleTimer = MAX(self->invincibleTimer, 24);
             RSDK.SetSpriteAnimation(self->aniFrames, 50, &self->animator, true, 0);
             RSDK.PlaySfx(Player->sfxAmyHammer, false, 255);
         }
@@ -77,6 +99,7 @@ patch_regex("SonicMania/Objects/Global/Player.c", [
         }
         if (self->onGround) {
             self->jumpAbilityState = 0;
+            self->jumpStrength = TO_FIXED(6) + TO_FIXED(1) / 2;
             RSDK.PlaySfx(Player->sfxAmyHammerHit, false, 255);
         }
     }
@@ -96,9 +119,19 @@ patch_regex("SonicMania/Objects/Menu/UISaveSlot.c", [
     (r"(case ID_RAY:\s*playerID\s*=\s*4;\s*break;)", r"\1\n        case ID_AMY: playerID = 5; break;", 1)
 ])
 
-# 5. Announcer.c
+# 5. ItemBox.c
+patch_regex("SonicMania/Objects/Global/ItemBox.c", [
+    (r"(case 4:\s*Player_ChangeCharacter\(player,\s*ID_RAY\);\s*break;)", r"\1\n                case 5: Player_ChangeCharacter(player, ID_AMY); break;", 1)
+])
+
+# 6. SignPost.c
+patch_regex("SonicMania/Objects/Global/SignPost.c", [
+    (r"(case ID_RAY:\s*RSDK\.SetSpriteAnimation\(SignPost->aniFrames,\s*SIGNPOSTANI_RAY,\s*&self->facePlateAnimator,\s*true,\s*0\);\s*break;)", r"\1\n        case ID_AMY: RSDK.SetSpriteAnimation(SignPost->aniFrames, SIGNPOSTANI_RAY + 1, &self->facePlateAnimator, true, 0); break;", 0)
+])
+
+# 7. Announcer.c
 patch_regex("SonicMania/Objects/Global/Announcer.c", [
     (r"(case ID_RAY:\s*frame\s*=\s*4;\s*break;)", r"\1\n        case ID_AMY: frame = 5; break;", 1)
 ])
 
-print("ALL_5_FILES_PATCHED_CLEANLY")
+print("100_PERCENT_AMY_PATCH_VERIFIED_OK")
