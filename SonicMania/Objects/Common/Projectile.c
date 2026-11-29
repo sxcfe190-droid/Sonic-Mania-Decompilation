@@ -147,7 +147,7 @@ void Projectile_State_MoveGravity(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Projectile_EditorDraw(void) {}
 
 void Projectile_EditorLoad(void) {}

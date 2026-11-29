@@ -123,7 +123,7 @@ void Piston_StateMove_Vertical_Reverse(void)
     self->drawPos.y += self->reverse ? -0x10000 : 0x10000;
 
     if (--self->timer <= 0) {
-        self->active = ACTIVE_BOUNDS;
+        self->timer = ACTIVE_BOUNDS;
         self->state = Piston_State_WaitForInterval;
     }
 }
@@ -241,7 +241,7 @@ void Piston_StateMove_Horizontal_Reverse(void)
     self->drawPos.x += self->reverse ? -0x10000 : 0x10000;
 
     if (--self->timer <= 0) {
-        self->active = ACTIVE_BOUNDS;
+        self->timer = ACTIVE_BOUNDS;
         self->state = Piston_State_WaitForInterval;
     }
 }
@@ -317,7 +317,7 @@ void Piston_StateActive_ReturnToStartPos(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Piston_EditorDraw(void)
 {
     RSDK_THIS(Piston);

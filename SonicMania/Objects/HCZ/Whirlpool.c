@@ -213,7 +213,7 @@ void Whirlpool_SetupBubbles(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Whirlpool_EditorDraw(void)
 {
     RSDK_THIS(Whirlpool);

@@ -29,6 +29,7 @@ struct ObjectSizeLaser {
 #if MANIA_USE_PLUS
     uint16 mightyFrames;
     uint16 rayFrames;
+    uint16 amyFrames;
 #endif
     uint16 sfxShrink2;
     uint16 sfxGrow2;
@@ -57,7 +58,7 @@ void SizeLaser_StaticUpdate(void);
 void SizeLaser_Draw(void);
 void SizeLaser_Create(void *data);
 void SizeLaser_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void SizeLaser_EditorDraw(void);
 void SizeLaser_EditorLoad(void);
 #endif

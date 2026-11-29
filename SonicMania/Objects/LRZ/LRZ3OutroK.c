@@ -66,7 +66,7 @@ void LRZ3OutroK_StartCutscene(void)
                               LRZ3OutroK_Cutscene_TeleporterActivated, StateMachine_None);
 
 #if MANIA_USE_PLUS
-    CutsceneSeq_SetSkipType(SKIPTYPE_RELOADSCN);
+    CutsceneSeq_SetSkipType(SKIPTYPE_RELOADSCN, StateMachine_None);
 #endif
 
     HUD_MoveOut();
@@ -239,7 +239,7 @@ bool32 LRZ3OutroK_Cutscene_TeleporterActivated(EntityCutsceneSeq *host)
     return false;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void LRZ3OutroK_EditorDraw(void)
 {
     RSDK_THIS(LRZ3OutroK);

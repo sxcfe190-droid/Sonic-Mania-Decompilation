@@ -100,7 +100,7 @@ void InvisibleBlock_DrawSprites(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void InvisibleBlock_EditorDraw(void)
 {
     RSDK_THIS(InvisibleBlock);

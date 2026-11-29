@@ -363,7 +363,7 @@ void Shuriken_State_ShurikenDebris(void)
 }
 #endif
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Shuriken_EditorDraw(void)
 {
     RSDK_THIS(Shuriken);

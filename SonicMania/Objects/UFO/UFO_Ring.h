@@ -34,7 +34,7 @@ void UFO_Ring_StaticUpdate(void);
 void UFO_Ring_Draw(void);
 void UFO_Ring_Create(void *data);
 void UFO_Ring_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void UFO_Ring_EditorDraw(void);
 void UFO_Ring_EditorLoad(void);
 #endif
@@ -43,7 +43,6 @@ void UFO_Ring_Serialize(void);
 // Extra Entity Functions
 void UFO_Ring_PlayRingSfx(void);
 void UFO_Ring_LoseRings(EntityUFO_Player *player);
-
 // States
 void UFO_Ring_State_NormalRing(void);
 void UFO_Ring_State_Sparkle(void);

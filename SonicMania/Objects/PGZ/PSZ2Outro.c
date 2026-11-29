@@ -18,7 +18,7 @@ void PSZ2Outro_Update(void)
                               PSZ2Outro_Cutscene_LoadSSZ1, StateMachine_None);
 
 #if MANIA_USE_PLUS
-    CutsceneSeq_SetSkipType(SKIPTYPE_RELOADSCN);
+    CutsceneSeq_SetSkipType(SKIPTYPE_RELOADSCN, StateMachine_None);
 #endif
 
     HUD_MoveOut();
@@ -171,12 +171,12 @@ bool32 PSZ2Outro_Cutscene_RubyActivated(EntityCutsceneSeq *host)
 {
     RSDK_THIS(PSZ2Outro);
 
-    EntityPhantomRuby *ruby = self->ruby;
+    EntityPSZEggman *eggman = self->eggman;
 
     if (!host->timer)
-        PhantomRuby_SetupFlash(ruby);
+        PhantomRuby_SetupFlash(self->ruby);
 
-    if (ruby->flashFinished) {
+    if (eggman->ruby) {
         PhantomRuby_PlaySfx(RUBYSFX_REDCUBE);
         return true;
     }
@@ -191,13 +191,13 @@ bool32 PSZ2Outro_Cutscene_RubyWarp(EntityCutsceneSeq *host)
     EntityPlayer *player1 = RSDK_GET_ENTITY(SLOT_PLAYER1, Player);                                                                                       \
     EntityPlayer *player2 = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);                                                                                       \
 
-    EntityPhantomRuby *ruby = self->ruby;
+    EntityPSZEggman *eggman = self->eggman;
     EntityFXRuby *fxRuby    = NULL;
     if (host->timer) {
         fxRuby = self->fxRuby;
     }
     else {
-        fxRuby            = CREATE_ENTITY(FXRuby, NULL, ruby->position.x, ruby->position.y);
+        fxRuby            = CREATE_ENTITY(FXRuby, NULL, eggman->position.x, eggman->position.y);
         fxRuby->drawGroup = Zone->playerDrawGroup[1];
         self->fxRuby      = fxRuby;
         Camera_ShakeScreen(0, 4, 4);
@@ -238,7 +238,7 @@ bool32 PSZ2Outro_Cutscene_RubyWarp(EntityCutsceneSeq *host)
 
                         int32 valX = (player->position.x - player->position.x) >> 3;
                         int32 valY =
-                            (0xA00 * RSDK.Sin256(2 * ((i * 0x40) + host->timer - host->storedTimer)) + (ruby->position.y - 0x200000) - player->position.y)
+                            (0xA00 * RSDK.Sin256(2 * ((i * 0x40) + host->timer - host->storedTimer)) + (eggman->position.y - 0x200000) - player->position.y)
                             >> 3;
 
                         player->position.x += valX;
@@ -279,7 +279,7 @@ bool32 PSZ2Outro_Cutscene_LoadSSZ1(EntityCutsceneSeq *host)
     return false;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void PSZ2Outro_EditorDraw(void)
 {
     RSDK_THIS(PSZ2Outro);

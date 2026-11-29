@@ -59,20 +59,22 @@ void GlobalVariables_InitCB(GlobalVariables *globals)
     globals->replayTableID = (uint16)-1;
     globals->taTableID     = (uint16)-1;
 
-    globals->stock          = (ID_RAY << 16) | (ID_KNUCKLES << 8) | ID_TAILS;
-    globals->characterFlags = ID_SONIC | ID_TAILS | ID_KNUCKLES | ID_MIGHTY | ID_RAY;
+    globals->stock          = (ID_AMY << 8) | (ID_RAY << 6) | (ID_MIGHTY << 4) | (ID_KNUCKLES << 2) | ID_TAILS;
+    globals->characterFlags = ID_SONIC | ID_TAILS | ID_KNUCKLES | ID_MIGHTY | ID_RAY | ID_AMY;
 
     globals->superMusicEnabled = true;
 #endif
 }
 #endif
 
+// -------------------------
+// LINK GAME/MOD LOGIC
+// -------------------------
+
 void InitGameLogic(void);
 #if RETRO_USE_MOD_LOADER
 void InitModAPI(void);
 #endif
-
-#include "GameMain.h"
 
 #if MANIA_USE_PLUS
 void LinkGameLogicDLL(EngineInfo *info)
@@ -159,6 +161,7 @@ void InitGameLogic(void)
     RSDK_REGISTER_OBJECT(AIZTornado);
     RSDK_REGISTER_OBJECT(AIZTornadoPath);
     RSDK_REGISTER_OBJECT(AmoebaDroid);
+    // RSDK_REGISTER_OBJECT(AmyHearts);
     RSDK_REGISTER_OBJECT(AnimalHBH);
     RSDK_REGISTER_OBJECT(Animals);
     RSDK_REGISTER_OBJECT(Announcer);
@@ -876,4 +879,14 @@ bool32 LinkModLogic(EngineInfo *info, const char *id)
 #endif
     return true;
 }
+#endif
+
+// -------------------------
+// ENTRY POINT
+// -------------------------
+
+#if !RETRO_STANDALONE
+int32 RSDK_main(int32 argc, char **argv, void *linkLogicPtr); // make sure other side has a void* too
+
+int32 GAME_MAIN(int32 argc, char *argv[]) { return RSDK_main(argc, argv, LinkGameLogicDLL); }
 #endif

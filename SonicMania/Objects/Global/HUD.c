@@ -129,7 +129,7 @@ void HUD_Draw(void)
 #if GAME_VERSION != VER_100
 #if MANIA_USE_PLUS
     self->timeFlashFrame = 0;
-    if ((SceneInfo->minutes == 9 && isMainGameMode() && !(globals->medalMods & MEDAL_NOTIMEOVER)) || ActClear->disableTimeBonus)
+    if ((SceneInfo->minutes == 9 && isMainGameMode() && !(globals->medalMods & MEDAL_NOTIMEOVER)) && ActClear->disableTimeBonus)
         self->timeFlashFrame = (Zone->persistentTimer >> 3) & 1;
 #else
     if (SceneInfo->minutes == 9 && globals->gameMode < MODE_TIMEATTACK)
@@ -276,7 +276,7 @@ void HUD_Draw(void)
     // Draw Life Icon (aka the Leader Icon if in encore mode)
     drawPos.x = lifePos.x;
     drawPos.y = lifePos.y;
-#if MANIA_USE_PLUS
+
     int32 lives                    = self->lives[player->playerID];
     self->lifeIconAnimator.frameID = HUD_CharacterIndexFromID(player->characterID);
 
@@ -288,14 +288,17 @@ void HUD_Draw(void)
         self->lifeFrameIDs[player->playerID] = self->lifeIconAnimator.frameID;
         self->lives[player->playerID]        = player->lives;
     }
-#else
+
     switch (player->characterID) {
         default:
         case ID_SONIC: self->lifeIconAnimator.frameID = 0; break;
         case ID_TAILS: self->lifeIconAnimator.frameID = 1; break;
         case ID_KNUCKLES: self->lifeIconAnimator.frameID = 2; break;
+        case ID_MIGHTY: self->lifeIconAnimator.frameID = 3; break;
+        case ID_RAY: self->lifeIconAnimator.frameID = 4; break;
+        case ID_AMY: self->lifeIconAnimator.frameID = 5; break;
     }
-#endif
+
     RSDK.DrawSprite(&self->lifeIconAnimator, &drawPos, true);
 
 #if MANIA_USE_PLUS
@@ -310,7 +313,8 @@ void HUD_Draw(void)
         if (sidekick->classID) {
             // Draw Buddy Icon
             self->lifeIconAnimator.frameID = HUD_CharacterIndexFromID(sidekick->characterID);
-            if (self->lifeIconAnimator.frameID >= 0 && !(HUD->stockFlashTimers[0] & 4)) {
+            if (self->lifeIconAnimator.frameID >= 0 && !(HUD->stockFlashTimers[0] & 5)) {
+                //LogHelpers_Print("In loop 1!");
                 if ((sidekick->state != Player_State_Death && sidekick->state != Player_State_Drown && sidekick->state != Player_State_EncoreRespawn)
                     || !sidekick->abilityValues[0]) {
                     RSDK.DrawSprite(&self->lifeIconAnimator, &drawPos, true);
@@ -320,9 +324,10 @@ void HUD_Draw(void)
             // Draw Stock Icons
             drawPos.x += TO_FIXED(20);
             RSDK.SetSpriteAnimation(HUD->aniFrames, 12, &self->lifeIconAnimator, true, 0);
-            for (int32 i = 1; i < 4; ++i) {
+            for (int32 i = 1; i < 5; ++i) {
+                //LogHelpers_Print("In loop 2!");
                 self->lifeIconAnimator.frameID = HUD_CharacterIndexFromID(GET_STOCK_ID(i));
-                if (self->lifeIconAnimator.frameID >= 0 && !(HUD->stockFlashTimers[i] & 4))
+                if (self->lifeIconAnimator.frameID >= 0 && !(HUD->stockFlashTimers[i] & 5))
                     RSDK.DrawSprite(&self->lifeIconAnimator, &drawPos, true);
 
                 drawPos.x += TO_FIXED(16);
@@ -781,7 +786,7 @@ int32 HUD_CharacterIndexFromID(int32 characterID)
     return id;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void HUD_EditorDraw(void)
 {
     RSDK_THIS(HUD);

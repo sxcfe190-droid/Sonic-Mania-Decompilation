@@ -35,7 +35,7 @@ void Octus_StaticUpdate(void);
 void Octus_Draw(void);
 void Octus_Create(void *data);
 void Octus_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Octus_EditorDraw(void);
 void Octus_EditorLoad(void);
 #endif

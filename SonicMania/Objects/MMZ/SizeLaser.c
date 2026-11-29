@@ -137,6 +137,7 @@ void SizeLaser_StageLoad(void)
         case ID_MIGHTY: SizeLaser->mightyFrames = RSDK.LoadSpriteAnimation("Players/ChibiMighty.bin", SCOPE_STAGE); break;
 
         case ID_RAY: SizeLaser->rayFrames = RSDK.LoadSpriteAnimation("Players/ChibiRay.bin", SCOPE_STAGE); break;
+        case ID_AMY: SizeLaser->amyFrames = RSDK.LoadSpriteAnimation("Players/ChibiAmy.bin", SCOPE_STAGE); break;
 #endif
 
         default: break;
@@ -156,6 +157,8 @@ void SizeLaser_StageLoad(void)
         case ID_MIGHTY: SizeLaser->mightyFrames = RSDK.LoadSpriteAnimation("Players/ChibiMighty.bin", SCOPE_STAGE); break;
 
         case ID_RAY: SizeLaser->rayFrames = RSDK.LoadSpriteAnimation("Players/ChibiRay.bin", SCOPE_STAGE); break;
+
+        case ID_AMY: SizeLaser->amyFrames = RSDK.LoadSpriteAnimation("Players/ChibiAmy.bin", SCOPE_STAGE); break;
 #endif
 
         default: break;
@@ -220,6 +223,12 @@ void SizeLaser_SetPlayerSize(EntityPlayer *player, bool32 isChibi)
                 player->tailFrames = -1;
                 player->isChibi    = isChibi;
                 break;
+
+            case ID_AMY:
+                player->aniFrames  = SizeLaser->amyFrames;
+                player->tailFrames = -1;
+                player->isChibi    = isChibi;
+                break;
 #endif
         }
     }
@@ -253,6 +262,12 @@ void SizeLaser_SetPlayerSize(EntityPlayer *player, bool32 isChibi)
 
             case ID_RAY:
                 player->aniFrames  = Player->rayFrames;
+                player->tailFrames = -1;
+                player->isChibi    = isChibi;
+                break;
+
+            case ID_AMY:
+                player->aniFrames  = Player->amyFrames;
                 player->tailFrames = -1;
                 player->isChibi    = isChibi;
                 break;
@@ -376,6 +391,11 @@ void SizeLaser_PlayerState_ShrinkChibi(void)
 
             case ID_RAY:
                 self->aniFrames  = SizeLaser->rayFrames;
+                self->tailFrames = -1;
+                break;
+
+            case ID_AMY:
+                self->aniFrames  = SizeLaser->amyFrames;
                 self->tailFrames = -1;
                 break;
 #endif
@@ -544,6 +564,11 @@ void SizeLaser_CheckPlayerCollisions(void)
                             player->aniFrames  = Player->rayFrames;
                             player->tailFrames = -1;
                             break;
+
+                        case ID_AMY:
+                            player->aniFrames  = Player->amyFrames;
+                            player->tailFrames = -1;
+                            break;
 #endif
                     }
 
@@ -617,7 +642,7 @@ void SizeLaser_State_Impact(void)
         destroyEntity(self);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void SizeLaser_EditorDraw(void)
 {
     RSDK_THIS(SizeLaser);

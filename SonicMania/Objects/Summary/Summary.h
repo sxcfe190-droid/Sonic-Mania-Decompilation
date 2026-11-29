@@ -41,7 +41,7 @@ void Summary_StaticUpdate(void);
 void Summary_Draw(void);
 void Summary_Create(void *data);
 void Summary_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Summary_EditorDraw(void);
 void Summary_EditorLoad(void);
 #endif

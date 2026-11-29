@@ -341,7 +341,7 @@ void UIVsRoundPicker_State_HandleButtonEnter(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void UIVsRoundPicker_EditorDraw(void)
 {
     RSDK_THIS(UIVsRoundPicker);

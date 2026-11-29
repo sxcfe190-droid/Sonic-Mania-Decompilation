@@ -39,7 +39,7 @@ void LRZConvDropper_StaticUpdate(void);
 void LRZConvDropper_Draw(void);
 void LRZConvDropper_Create(void *data);
 void LRZConvDropper_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void LRZConvDropper_EditorDraw(void);
 void LRZConvDropper_EditorLoad(void);
 #endif

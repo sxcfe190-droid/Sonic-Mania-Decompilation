@@ -109,7 +109,7 @@ void Water_StaticUpdate(void);
 void Water_Draw(void);
 void Water_Create(void *data);
 void Water_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Water_EditorDraw(void);
 void Water_EditorLoad(void);
 #endif

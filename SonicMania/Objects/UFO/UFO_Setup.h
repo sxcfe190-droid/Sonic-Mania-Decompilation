@@ -31,6 +31,7 @@ struct ObjectUFO_Setup {
     uint16 sfxBlueSphere;
     uint16 sfxSSExit;
     uint16 sfxEmerald;
+    uint16 sfxTimeStone;
     uint16 sfxEvent;
     bool32 resetToTitle;
 };
@@ -53,7 +54,7 @@ void UFO_Setup_StaticUpdate(void);
 void UFO_Setup_Draw(void);
 void UFO_Setup_Create(void *data);
 void UFO_Setup_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void UFO_Setup_EditorDraw(void);
 void UFO_Setup_EditorLoad(void);
 #endif

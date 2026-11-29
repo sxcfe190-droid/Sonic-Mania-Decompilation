@@ -61,6 +61,7 @@ void LogoSetup_StageLoad(void)
 #if MANIA_USE_PLUS
             case 6: globals->playerID = ID_MIGHTY; break;
             case 7: globals->playerID = ID_RAY; break;
+            case 8: globals->playerID = ID_AMY; break;
 #endif
             default: break;
         }
@@ -149,7 +150,7 @@ void LogoSetup_Draw_Fade(void)
     RSDK.FillScreen(0x000000, self->timer, self->timer - 128, self->timer - 256);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void LogoSetup_EditorDraw(void) {}
 
 void LogoSetup_EditorLoad(void) {}

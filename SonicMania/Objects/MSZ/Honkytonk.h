@@ -31,7 +31,7 @@ void Honkytonk_StaticUpdate(void);
 void Honkytonk_Draw(void);
 void Honkytonk_Create(void *data);
 void Honkytonk_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Honkytonk_EditorDraw(void);
 void Honkytonk_EditorLoad(void);
 #endif

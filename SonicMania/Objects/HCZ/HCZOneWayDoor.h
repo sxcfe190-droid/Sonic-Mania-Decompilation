@@ -44,7 +44,7 @@ void HCZOneWayDoor_StaticUpdate(void);
 void HCZOneWayDoor_Draw(void);
 void HCZOneWayDoor_Create(void *data);
 void HCZOneWayDoor_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void HCZOneWayDoor_EditorDraw(void);
 void HCZOneWayDoor_EditorLoad(void);
 #endif

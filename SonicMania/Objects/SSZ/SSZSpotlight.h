@@ -58,7 +58,7 @@ void SSZSpotlight_StaticUpdate(void);
 void SSZSpotlight_Draw(void);
 void SSZSpotlight_Create(void *data);
 void SSZSpotlight_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void SSZSpotlight_EditorDraw(void);
 void SSZSpotlight_EditorLoad(void);
 #endif

@@ -456,7 +456,7 @@ void ERZMystic_State_MoveCupsToMystic(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void ERZMystic_EditorDraw(void)
 {
     RSDK_THIS(ERZMystic);

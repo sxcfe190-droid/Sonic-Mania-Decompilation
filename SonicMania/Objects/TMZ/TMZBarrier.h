@@ -34,7 +34,7 @@ void TMZBarrier_StaticUpdate(void);
 void TMZBarrier_Draw(void);
 void TMZBarrier_Create(void *data);
 void TMZBarrier_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void TMZBarrier_EditorDraw(void);
 void TMZBarrier_EditorLoad(void);
 #endif

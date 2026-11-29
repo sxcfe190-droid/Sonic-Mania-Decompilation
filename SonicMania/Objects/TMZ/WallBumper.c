@@ -170,7 +170,7 @@ void WallBumper_HandleInteractions(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void WallBumper_EditorDraw(void)
 {
     RSDK_THIS(WallBumper);

@@ -22,7 +22,7 @@ void GHZCutsceneK_Update(void)
                 CutsceneSeq_StartSequence(self, GHZCutsceneK_Cutscene_None, StateMachine_None);
 
 #if MANIA_USE_PLUS
-                CutsceneSeq_SetSkipType(SKIPTYPE_DISABLED);
+                CutsceneSeq_SetSkipType(SKIPTYPE_DISABLED, StateMachine_None);
 #endif
 
                 self->activated = true;
@@ -57,7 +57,7 @@ bool32 GHZCutsceneK_Cutscene_None(void)
     return false;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void GHZCutsceneK_EditorDraw(void)
 {
     RSDK_THIS(GHZCutsceneK);

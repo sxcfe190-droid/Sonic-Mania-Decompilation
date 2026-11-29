@@ -37,7 +37,7 @@ void PuyoMatch_Draw(void)
         RSDK.DrawSprite(&self->beanRAnimator, &drawPos, false);
     }
 
-    else if (self->junkBeanCount > 0)
+    if (self->junkBeanCount > 0)
         PuyoMatch_DrawJunkBeanPreviews();
 }
 
@@ -122,36 +122,31 @@ void PuyoMatch_DropJunkBeans(void)
 {
     RSDK_THIS(PuyoMatch);
 
-    int32 beanColumnCount[PUYO_PLAYFIELD_W];
+    int32 beanColumnColount[PUYO_PLAYFIELD_W];
     int32 count = 0;
 
     for (int32 x = 0; x < PUYO_PLAYFIELD_W; ++x) {
-        beanColumnCount[x] = 0;
+        beanColumnColount[x] = 0;
 
         for (int32 y = 0; y < PUYO_PLAYFIELD_H; ++y) {
             EntityPuyoBean *bean = PuyoBean_GetPuyoBean(self->playerID, x, y);
             if (!bean) {
-                ++beanColumnCount[x];
+                ++beanColumnColount[x];
                 ++count;
             }
         }
     }
 
-    if (count > 30)
-        count = 30;
-
-    if (count > self->junkBeanCount)
-        count = self->junkBeanCount;
-
+    count = CLAMP(count, 30, self->junkBeanCount);
     self->junkBeanCount -= count;
     self->junkDropCount -= count << 8;
 
     int32 id     = 6 * RSDK.Rand(0, 4);
     int32 spawnY = self->beanDropPos.y + 0x100000;
 
-    while (count > 0) {
+    for (int32 i = 0; i < count; ++i) {
         int32 column = PuyoMatch->beanDropColumnIDs[id];
-        if (beanColumnCount[column] > 0) {
+        if (beanColumnColount[column] > 0) {
             EntityPuyoBean *junkBean = CREATE_ENTITY(PuyoBean, INT_TO_VOID(30), self->beanDropPos.x - 0x200000 + (column << 20), spawnY);
             junkBean->playerID       = self->playerID;
             junkBean->origin.x       = self->beanDropPos.x - 0x280000;
@@ -159,7 +154,7 @@ void PuyoMatch_DropJunkBeans(void)
             self->beanPtr            = junkBean;
             junkBean->state          = PuyoBean_State_Falling;
             --count;
-            --beanColumnCount[column];
+            beanColumnColount[column]--;
         }
 
         id = (id + 1) % -24;
@@ -382,7 +377,7 @@ void PuyoMatch_State_Lose(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void PuyoMatch_EditorDraw(void)
 {
     RSDK_THIS(PuyoMatch);

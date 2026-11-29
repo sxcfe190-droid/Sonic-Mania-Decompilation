@@ -31,14 +31,13 @@ void CPZ1Intro_StaticUpdate(void);
 void CPZ1Intro_Draw(void);
 void CPZ1Intro_Create(void *data);
 void CPZ1Intro_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void CPZ1Intro_EditorDraw(void);
 void CPZ1Intro_EditorLoad(void);
 #endif
 void CPZ1Intro_Serialize(void);
 
 // Extra Entity Functions
-void CPZ1Intro_SetupCutscene(void);
 void CPZ1Intro_Particle_ChemDrop(EntityDebris *debris);
 void CPZ1Intro_HandleRubyHover(EntityCutsceneSeq *cutsceneSequence, EntityPlayer *player1, EntityPlayer *player2, int32 targetY);
 
@@ -48,6 +47,7 @@ bool32 CPZ1Intro_CheckKnuxAnimFinish(void);
 #if MANIA_USE_PLUS
 bool32 CPZ1Intro_CheckMightyAnimFinish(void);
 bool32 CPZ1Intro_CheckRayAnimFinish(void);
+bool32 CPZ1Intro_CheckAmyAnimFinish(void);
 #endif
 
 bool32 CPZ1Intro_Cutscene_RubyWarp(EntityCutsceneSeq *host);

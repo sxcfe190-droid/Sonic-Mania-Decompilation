@@ -23,6 +23,8 @@ typedef enum {
     SC_ANI_EMERALDS,
 #if MANIA_USE_PLUS
     SC_ANI_CONTINUE,
+    SC_ANI_AMY,
+    SC_ANI_TIMESTONES,
 #endif
 } SpecialClearAniIDs;
 
@@ -39,6 +41,7 @@ struct ObjectSpecialClear {
     uint16 sfxSpecialWarp;
     uint16 sfxContinue;
     uint16 sfxEmerald;
+    uint16 sfxTimeStone;
 };
 
 // Entity Class
@@ -93,7 +96,7 @@ void SpecialClear_StaticUpdate(void);
 void SpecialClear_Draw(void);
 void SpecialClear_Create(void *data);
 void SpecialClear_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void SpecialClear_EditorDraw(void);
 void SpecialClear_EditorLoad(void);
 #endif

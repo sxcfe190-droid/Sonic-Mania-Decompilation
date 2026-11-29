@@ -40,7 +40,7 @@ void SuperSparkle_Update(void)
             self->timer = 0;
         }
 
-        if (player->characterID == ID_SONIC && !(Zone->timer & 7)) {
+        if ((player->characterID == ID_SONIC || player->characterID == ID_AMY) && !(Zone->timer & 7)) {
             int32 x = player->position.x + RSDK.Rand(-TO_FIXED(12), TO_FIXED(12));
             int32 y = player->position.y + RSDK.Rand(-TO_FIXED(18), TO_FIXED(18));
 
@@ -51,9 +51,12 @@ void SuperSparkle_Update(void)
             sparkle->visible    = false;
             sparkle->velocity.y = -TO_FIXED(1);
             sparkle->drawGroup  = player->drawGroup;
-            RSDK.SetSpriteAnimation(Ring->aniFrames, Zone->timer % 3 + 2, &sparkle->animator, true, 0);
+            if (player->characterID == ID_AMY)
+                RSDK.SetSpriteAnimation(Ring->amyFrames, Zone->timer % 3, &sparkle->animator, true, 0);
+            else
+                RSDK.SetSpriteAnimation(Ring->aniFrames, Zone->timer % 3 + 2, &sparkle->animator, true, 0);
             int32 cnt = sparkle->animator.frameCount;
-            if (sparkle->animator.animationID == 2) {
+            if (sparkle->animator.animationID == (player->characterID == ID_AMY ? 0 : 2)) {
                 sparkle->alpha = 0xE0;
                 cnt >>= 1;
             }
@@ -84,7 +87,7 @@ void SuperSparkle_Create(void *data)
 
 void SuperSparkle_StageLoad(void) { SuperSparkle->aniFrames = RSDK.LoadSpriteAnimation("Global/SuperSparkle.bin", SCOPE_STAGE); }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void SuperSparkle_EditorDraw(void)
 {
     Animator animator;

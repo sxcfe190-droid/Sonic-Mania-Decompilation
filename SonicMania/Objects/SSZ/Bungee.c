@@ -13,16 +13,16 @@ void Bungee_Update(void)
 {
     RSDK_THIS(Bungee);
 
-    if (self->hasAttachedPlayer) {
-        EntityPlayer *player = self->attachedPlayer;
+    if (self->hasAttatchedPlayer) {
+        EntityPlayer *player = self->attatchedPlayer;
 
         self->timer = 2;
 #if GAME_VERSION != VER_100
         if (player && !Player_CheckValidState(player)) {
-            self->attachedPlayer    = NULL;
-            self->hasAttachedPlayer = false;
+            self->attatchedPlayer    = NULL;
+            self->hasAttatchedPlayer = false;
         }
-        if (self->attachedPlayer) {
+        if (self->attatchedPlayer) {
 #endif
             RSDK.GetHitbox(&player->animator, 0); // yeah
 
@@ -44,9 +44,9 @@ void Bungee_Update(void)
             if (self->bungeePos.y <= self->startPos.y) {
                 self->bungeePos.x        = self->startPos.x;
                 self->bungeePos.y        = self->startPos.y;
-                self->hasAttachedPlayer = false;
+                self->hasAttatchedPlayer = false;
 
-                if (self->attachedPlayer) {
+                if (self->attatchedPlayer) {
                     player->tileCollisions = TILECOLLISION_DOWN;
                     player->velocity       = self->velocity;
                     RSDK.SetSpriteAnimation(player->aniFrames, ANI_SPRING_TWIRL, &player->animator, true, 0);
@@ -74,13 +74,13 @@ void Bungee_Update(void)
                     if (abs(player->position.x - self->position.x) < 0x180000 && self->playerY[player->playerID] <= self->position.y
                         && player->position.y >= self->position.y) {
                         if (abs(player->groundVel) > 0x20000 || player->velocity.y > 0x20000) {
-                            if (player->state != Player_State_Static && !self->hasAttachedPlayer && !self->timer) {
+                            if (player->state != Player_State_Static && !self->hasAttatchedPlayer && !self->timer) {
                                 self->stretchForce       = -0x2C00;
                                 self->timer              = 2;
-                                self->attachedPlayer    = player;
+                                self->attatchedPlayer    = player;
                                 self->bungeePos.x        = self->startPos.x;
                                 self->bungeePos.y        = self->startPos.y;
-                                self->hasAttachedPlayer = true;
+                                self->hasAttatchedPlayer = true;
                                 self->velocity.x         = 0;
 
                                 int32 velocity = player->onGround ? abs(player->groundVel) : player->velocity.y;
@@ -118,11 +118,11 @@ void Bungee_Update(void)
         self->timer--;
     }
     else {
-        EntityPlayer *player = self->attachedPlayer;
+        EntityPlayer *player = self->attatchedPlayer;
         if (player) {
             Zone->deathBoundary[player->playerID] = self->deathBoundary[player->playerID];
             self->deathBoundary[player->playerID] = 0;
-            self->attachedPlayer                 = NULL;
+            self->attatchedPlayer                 = NULL;
         }
     }
 }
@@ -135,8 +135,8 @@ void Bungee_Draw(void)
 {
     RSDK_THIS(Bungee);
 
-    if (self->hasAttachedPlayer) {
-        EntityPlayer *player = self->attachedPlayer;
+    if (self->hasAttatchedPlayer) {
+        EntityPlayer *player = self->attatchedPlayer;
         Vector2 drawPos      = self->startPos;
 
         int32 playerY = player->position.y;
@@ -174,7 +174,7 @@ void Bungee_StageLoad(void)
     RSDK.SetSpriteAnimation(Bungee->aniFrames, 0, &Bungee->animator, true, 0);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Bungee_EditorDraw(void) { RSDK.DrawSprite(&Bungee->animator, NULL, false); }
 
 void Bungee_EditorLoad(void) { Bungee_StageLoad(); }

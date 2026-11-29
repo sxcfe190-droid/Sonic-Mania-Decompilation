@@ -98,6 +98,7 @@ void Ring_Create(void *data)
 void Ring_StageLoad(void)
 {
     Ring->aniFrames = RSDK.LoadSpriteAnimation("Global/Ring.bin", SCOPE_STAGE);
+    Ring->amyFrames = RSDK.LoadSpriteAnimation("Global/MiracleSparkles.bin", SCOPE_STAGE);
 
     Ring->hitbox.left   = -8;
     Ring->hitbox.top    = -8;
@@ -487,22 +488,11 @@ void Ring_CheckObjectCollisions(int32 x, int32 y)
     }
 
     if (xVel <= 0) {
-        if (!(collisionSides & 8)) {
-            if (RSDK.ObjectTileCollision(self, Zone->collisionLayers, CMODE_RWALL, self->collisionPlane, -x, 0, true))
-                self->velocity.x = -xVel;
-        }
-        else {
+        if (!(collisionSides & 8) && RSDK.ObjectTileCollision(self, Zone->collisionLayers, CMODE_RWALL, self->collisionPlane, -x, 0, true))
             self->velocity.x = -xVel;
-        }
     }
-    else {
-        if (!(collisionSides & 4)) {
-            if (RSDK.ObjectTileCollision(self, Zone->collisionLayers, CMODE_LWALL, self->collisionPlane, x, 0, true))
-                self->velocity.x = -xVel;
-        }
-        else {
-            self->velocity.x = -xVel;
-        }
+    else if (!(collisionSides & 4) && RSDK.ObjectTileCollision(self, Zone->collisionLayers, CMODE_LWALL, self->collisionPlane, x, 0, true)) {
+        self->velocity.x = -xVel;
     }
 
     if (yVel <= 0) {
@@ -803,7 +793,7 @@ void Ring_Draw_Sparkle(void)
     RSDK.DrawSprite(&self->animator, NULL, false);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Ring_EditorDraw(void)
 {
     RSDK_THIS(Ring);

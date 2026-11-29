@@ -33,7 +33,7 @@ void SpikeFlail_StaticUpdate(void);
 void SpikeFlail_Draw(void);
 void SpikeFlail_Create(void *data);
 void SpikeFlail_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void SpikeFlail_EditorDraw(void);
 void SpikeFlail_EditorLoad(void);
 #endif

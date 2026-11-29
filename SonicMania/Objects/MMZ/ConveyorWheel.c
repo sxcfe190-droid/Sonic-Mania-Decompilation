@@ -60,7 +60,7 @@ void ConveyorWheel_StageLoad(void)
     ConveyorWheel->hitbox.bottom = 49;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void ConveyorWheel_EditorDraw(void)
 {
     RSDK_THIS(ConveyorWheel);

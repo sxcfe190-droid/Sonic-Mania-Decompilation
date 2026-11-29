@@ -34,10 +34,10 @@ void MagnetSphere_Draw(void)
     self->inkEffect = INK_ADD;
     RSDK.DrawSprite(&self->plasma1Animator, NULL, false);
 
-    self->direction = FLIP_XY;
+    self->direction = INK_ADD;
     RSDK.DrawSprite(&self->plasma2Animator, NULL, false);
 
-    self->direction = FLIP_NONE;
+    self->direction = INK_NONE;
     RSDK.DrawSprite(&self->glassOuterAnimator, NULL, false);
 
     self->inkEffect = INK_NONE;
@@ -198,7 +198,7 @@ void MagnetSphere_MovePlayer(EntityPlayer *player, int32 playerID)
         RSDK.PlaySfx(MagnetSphere->sfxPlasmaBall, false, 255);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void MagnetSphere_EditorDraw(void) { MagnetSphere_Draw(); }
 
 void MagnetSphere_EditorLoad(void) { MagnetSphere->aniFrames = RSDK.LoadSpriteAnimation("TMZ1/MagnetSphere.bin", SCOPE_STAGE); }

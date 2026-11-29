@@ -142,7 +142,7 @@ void BSS_Collectable_StageLoad(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void BSS_Collectable_EditorDraw(void) {}
 
 void BSS_Collectable_EditorLoad(void) {}

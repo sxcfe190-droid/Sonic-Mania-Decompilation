@@ -34,7 +34,7 @@ void Letterboard_StaticUpdate(void);
 void Letterboard_Draw(void);
 void Letterboard_Create(void *data);
 void Letterboard_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Letterboard_EditorDraw(void);
 void Letterboard_EditorLoad(void);
 #endif

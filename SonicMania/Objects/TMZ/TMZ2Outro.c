@@ -75,7 +75,7 @@ void TMZ2Outro_SetupCutscene(void)
 #endif
 
 #if MANIA_USE_PLUS
-    CutsceneSeq_SetSkipType(SKIPTYPE_DISABLED);
+    CutsceneSeq_SetSkipType(SKIPTYPE_DISABLED, StateMachine_None);
 #endif
 }
 
@@ -552,11 +552,11 @@ bool32 TMZ2Outro_Cutscene_OuttaHere(EntityCutsceneSeq *host)
     }
 
     if (host->timer == 300) {
-        foreach_active(RubyPortal, portal)
+        foreach_active(PhantomRuby, ruby)
         {
-            portal->velocity.x  = 0x20000;
-            portal->isPermanent = true;
-            portal->active      = ACTIVE_NORMAL;
+            ruby->velocity.x  = 0x20000;
+            ruby->isPermanent = true;
+            ruby->active      = ACTIVE_NORMAL;
         }
 
         RSDK_GET_ENTITY(SLOT_CAMERA1, Camera)->state = StateMachine_None;
@@ -600,28 +600,38 @@ bool32 TMZ2Outro_Cutscene_TeamEscape(EntityCutsceneSeq *host)
         player2->playerID = 1;
         Player_ChangeCharacter(player2, ID_TAILS);
 
-        EntityPlayer *player3 = RSDK_GET_ENTITY(SLOT_PLAYER4, Player);
+        EntityPlayer *player3 = RSDK_GET_ENTITY(SLOT_PLAYER3, Player);
         RSDK.CopyEntity(player3, player1, false);
         player3->playerID = 3;
         Player_ChangeCharacter(player3, ID_KNUCKLES);
 
-        EntityPlayer *player4 = RSDK_GET_ENTITY(SLOT_PLAYER5, Player);
+        EntityPlayer *player4 = RSDK_GET_ENTITY(SLOT_PLAYER4, Player);
         RSDK.CopyEntity(player4, player1, false);
         player4->playerID = 4;
         Player_ChangeCharacter(player4, ID_MIGHTY);
 
-        EntityPlayer *player5 = RSDK_GET_ENTITY(SLOT_PLAYER6, Player);
+        EntityPlayer *player5 = RSDK_GET_ENTITY(5, Player);
         RSDK.CopyEntity(player5, player1, false);
         player5->playerID = 5;
         Player_ChangeCharacter(player5, ID_RAY);
 
+        EntityPlayer *player6 = RSDK_GET_ENTITY(5, Player);
+        RSDK.CopyEntity(player6, player1, false);
+        player6->playerID = 6;
+        Player_ChangeCharacter(player6, ID_AMY);
+
         SceneInfo->timeEnabled = true;
 
         Player_TryTransform(player1, 0xFF);
+        Player_TryTransform(player2, 0xFF);
+        Player_TryTransform(player3, 0xFF);
+        Player_TryTransform(player4, 0xFF);
+        Player_TryTransform(player5, 0xFF);
+        Player_TryTransform(player6, 0xFF);
         EntitySuperSparkle *sparkle = RSDK_GET_ENTITY(Player->playerCount, SuperSparkle);
         RSDK.ResetEntity(sparkle, SuperSparkle->classID, player1);
 
-        Player->playerCount = 6;
+        Player->playerCount = 5;
         int32 offsetX       = 0;
         for (int32 i = 0; i < Player->playerCount; ++i) {
             if (i != 2) {
@@ -734,6 +744,8 @@ bool32 TMZ2Outro_Cutscene_FinishSequence(EntityCutsceneSeq *host)
                 case ID_MIGHTY: RSDK.SetScene("Videos", "Bad End - Mighty"); break;
 
                 case ID_RAY: RSDK.SetScene("Videos", "Bad End - Ray"); break;
+
+                case ID_AMY: RSDK.SetScene("Videos", "Bad End - Amy"); break;
 #endif
             }
 #if MANIA_USE_PLUS
@@ -755,7 +767,7 @@ void TMZ2Outro_SaveFileCB(bool32 success) { TMZ2Outro->finishedSaving = true; }
 void TMZ2Outro_SaveFileCB(void) { TMZ2Outro->finishedSaving = true; }
 #endif
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void TMZ2Outro_EditorDraw(void) {}
 
 void TMZ2Outro_EditorLoad(void) {}

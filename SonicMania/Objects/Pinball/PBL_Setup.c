@@ -305,7 +305,7 @@ void PBL_Setup_SaveAndChangeScene(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void PBL_Setup_EditorDraw(void) {}
 
 void PBL_Setup_EditorLoad(void) {}

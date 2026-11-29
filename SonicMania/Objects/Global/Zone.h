@@ -93,7 +93,7 @@ struct ObjectZone {
     uint8 hudDrawGroup;
     uint16 sfxFail;
 #if MANIA_USE_PLUS
-    EntityBase entityStorage[16];
+    uint8 entityStorage[16][ENTITY_SIZE];
     int32 screenPosX[PLAYER_COUNT];
     int32 screenPosY[PLAYER_COUNT];
     bool32 swapGameMode;
@@ -123,7 +123,7 @@ void Zone_StaticUpdate(void);
 void Zone_Draw(void);
 void Zone_Create(void *data);
 void Zone_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Zone_EditorDraw(void);
 void Zone_EditorLoad(void);
 #endif

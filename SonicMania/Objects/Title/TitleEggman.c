@@ -116,7 +116,7 @@ void TitleEggman_State_Move(void)
     RSDK.ProcessAnimation(&self->capsuleAnimator);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void TitleEggman_EditorDraw(void)
 {
     RSDK_THIS(TitleEggman);

@@ -71,7 +71,7 @@ void SkyTeleporter_DrawTeleportBeam(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void SkyTeleporter_EditorDraw(void)
 {
     RSDK_THIS(SkyTeleporter);

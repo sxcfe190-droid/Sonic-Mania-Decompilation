@@ -1037,11 +1037,19 @@ void MenuSetup_OpenSaveSelectMenu(void)
     control->childHasFocus = false;
 }
 
+#if MANIA_USE_PLUS
+void MenuSetup_SaveFileCB(bool32 success)
+{
+    UIWaitSpinner_FinishWait();
+    RSDK.LoadScene();
+}
+#else
 void MenuSetup_SaveFileCB(void)
 {
     UIWaitSpinner_FinishWait();
     RSDK.LoadScene();
 }
+#endif
 
 void MenuSetup_SaveSlot_ActionCB(void)
 {
@@ -1109,7 +1117,7 @@ void MenuSetup_SaveSlot_ActionCB(void)
     }
 
     if ((globals->medalMods & MEDAL_ANDKNUCKLES))
-        globals->playerID |= ID_KNUCKLES_ASSIST;
+        globals->playerID |= ID_AMYASSIST;
     else if (!self->frameID)
         globals->playerID |= ID_TAILS_ASSIST;
 
@@ -2291,7 +2299,7 @@ void MenuSetup_Extras_BSS_Mania_ActionCB(void) { MenuSetup_StartTransition(MenuS
 
 #endif
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void MenuSetup_EditorDraw(void) {}
 
 void MenuSetup_EditorLoad(void) {}

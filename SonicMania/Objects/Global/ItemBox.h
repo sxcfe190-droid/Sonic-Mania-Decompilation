@@ -22,6 +22,7 @@ typedef enum {
 #if MANIA_USE_PLUS
     ITEMBOX_1UP_MIGHTY,
     ITEMBOX_1UP_RAY,
+    ITEMBOX_1UP_AMY,
     ITEMBOX_STOCK,
 #endif
     ITEMBOX_COUNT
@@ -77,7 +78,7 @@ void ItemBox_StaticUpdate(void);
 void ItemBox_Draw(void);
 void ItemBox_Create(void *data);
 void ItemBox_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void ItemBox_EditorDraw(void);
 void ItemBox_EditorLoad(void);
 #endif

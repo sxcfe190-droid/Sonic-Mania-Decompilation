@@ -366,7 +366,7 @@ void GameOver_State_ExitLetters(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void GameOver_EditorDraw(void) {}
 
 void GameOver_EditorLoad(void) {}

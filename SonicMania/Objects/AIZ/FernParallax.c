@@ -36,11 +36,11 @@ void FernParallax_Draw(void)
     thisHitbox.top    = -screen->center.y;
     thisHitbox.bottom = screen->center.y;
 
-    EntityBase *screenBuffer = &FernParallax->entityBuffer[0];
+    Entity *screenBuffer     = (Entity *)&FernParallax->entityBuffer[0 * ENTITY_SIZE];
     screenBuffer->position.x = screenX;
     screenBuffer->position.y = screenY;
 
-    EntityBase *entityBuffer = &FernParallax->entityBuffer[1];
+    Entity *entityBuffer     = (Entity *)&FernParallax->entityBuffer[1 * ENTITY_SIZE];
     entityBuffer->position.x = drawPos.x;
     entityBuffer->position.y = drawPos.y;
 
@@ -64,10 +64,10 @@ void FernParallax_Create(void *data)
 void FernParallax_StageLoad(void)
 {
     FernParallax->aniFrames = RSDK.LoadSpriteAnimation("AIZ/Decoration.bin", SCOPE_STAGE);
-    memset(FernParallax->entityBuffer, 0, sizeof(FernParallax->entityBuffer));
+    memset(FernParallax->entityBuffer, 0, 2 * ENTITY_SIZE);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void FernParallax_EditorDraw(void)
 {
     RSDK_THIS(FernParallax);

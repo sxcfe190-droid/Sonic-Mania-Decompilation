@@ -339,7 +339,7 @@ void UIResPicker_State_HandleButtonEnter(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void UIResPicker_EditorDraw(void)
 {
     RSDK_THIS(UIResPicker);

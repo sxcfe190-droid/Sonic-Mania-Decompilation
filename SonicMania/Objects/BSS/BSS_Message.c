@@ -246,7 +246,7 @@ void BSS_Message_State_LoadPrevScene(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void BSS_Message_EditorDraw(void) {}
 
 void BSS_Message_EditorLoad(void) {}

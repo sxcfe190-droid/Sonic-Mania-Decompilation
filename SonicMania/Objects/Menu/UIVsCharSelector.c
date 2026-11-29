@@ -239,7 +239,7 @@ void UIVsCharSelector_ProcessButtonCB(void)
         }
 
 #if MANIA_USE_PLUS
-        int32 max = UICHARBUTTON_KNUX + (API.CheckDLC(DLC_PLUS) ? 2 : 0);
+        int32 max = UICHARBUTTON_KNUX + (API.CheckDLC(DLC_PLUS) ? 3 : 0);
 #else
     int32 max = UICHARBUTTON_KNUX;
 #endif
@@ -248,7 +248,7 @@ void UIVsCharSelector_ProcessButtonCB(void)
         while (self->frameID < 0) self->frameID += max;
         while (self->frameID >= max) self->frameID -= max;
 
-#if MANIA_USE_PLUS
+#if GAME_VERSION != VER_100
         int32 activePlayers = 0;
 
         for (int32 i = 0; i < parent->buttonCount; ++i) {
@@ -464,6 +464,7 @@ void UIVsCharSelector_State_Selected(void)
 #if MANIA_USE_PLUS
                 case UICHARBUTTON_MIGHTY: RSDK.PlaySfx(Announcer->sfxMighty, false, 255); break;
                 case UICHARBUTTON_RAY: RSDK.PlaySfx(Announcer->sfxRay, false, 255); break;
+                case UICHARBUTTON_AMY: RSDK.PlaySfx(Announcer->sfxAmy, false, 255); break;
 #endif
                 default: break;
             }
@@ -473,7 +474,7 @@ void UIVsCharSelector_State_Selected(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void UIVsCharSelector_EditorDraw(void)
 {
     RSDK_THIS(UIVsCharSelector);

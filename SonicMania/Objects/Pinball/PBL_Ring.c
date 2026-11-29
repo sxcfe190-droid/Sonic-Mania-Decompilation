@@ -134,7 +134,7 @@ void PBL_Ring_State_RingSparkle(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void PBL_Ring_EditorDraw(void)
 {
     RSDK_THIS(PBL_Ring);

@@ -90,7 +90,7 @@ void BSS_Player_Draw(void)
     RSDK.DrawSprite(&self->animator, &drawPos, true);
 
     // if we're tails, draw his tail
-    if (CHECK_CHARACTER_ID(ID_TAILS, 1))
+    if (CHECK_CHARACTER_ID(ID_TAILS, 1) && self->animator.animationID == 1)
         RSDK.DrawSprite(&self->tailAnimator, &drawPos, true);
 #if MANIA_USE_PLUS
     // if we're ray, draw his tail
@@ -128,6 +128,8 @@ void BSS_Player_Create(void *data)
                 self->aniFrames = BSS_Player->rayFrames;
                 RSDK.SetSpriteAnimation(self->aniFrames, 4, &self->tailAnimator, true, 0);
                 break;
+
+            case ID_AMY: self->aniFrames = BSS_Player->amyFrames; break;
 #endif
         }
 
@@ -153,6 +155,7 @@ void BSS_Player_StageLoad(void)
     BSS_Player->knuxFrames   = RSDK.LoadSpriteAnimation("SpecialBS/Knuckles.bin", SCOPE_STAGE);
     BSS_Player->mightyFrames = RSDK.LoadSpriteAnimation("SpecialBS/Mighty.bin", SCOPE_STAGE);
     BSS_Player->rayFrames    = RSDK.LoadSpriteAnimation("SpecialBS/Ray.bin", SCOPE_STAGE);
+    BSS_Player->amyFrames    = RSDK.LoadSpriteAnimation("SpecialBS/Amy.bin", SCOPE_STAGE);
 
     if (globals->playerID == ID_NONE)
         globals->playerID = ID_DEFAULT_PLAYER;
@@ -229,7 +232,7 @@ void BSS_Player_Input_P2(void)
     self->jumpPress = BSS_Player->jumpPressState >> 15;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void BSS_Player_EditorDraw(void)
 {
     RSDK_THIS(BSS_Player);

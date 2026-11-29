@@ -370,7 +370,7 @@ void Aquis_State_Shot(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Aquis_EditorDraw(void)
 {
     RSDK_THIS(Aquis);

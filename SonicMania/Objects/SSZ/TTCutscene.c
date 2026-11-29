@@ -53,7 +53,7 @@ void TTCutscene_StartCutscene(void)
                               TTCutscene_Cutscene_NextScene, StateMachine_None);
 
 #if MANIA_USE_PLUS
-    CutsceneSeq_SetSkipTypeCallback(TTCutscene_Cutscene_SkipCB);
+    CutsceneSeq_SetSkipType(SKIPTYPE_CALLBACK, TTCutscene_Cutscene_SkipCB);
 #endif
 }
 
@@ -248,7 +248,7 @@ bool32 TTCutscene_Cutscene_NextScene(EntityCutsceneSeq *host)
     return false;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void TTCutscene_EditorDraw(void)
 {
     RSDK_THIS(TTCutscene);

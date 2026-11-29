@@ -39,6 +39,7 @@ void ChaosEmerald_Draw(void)
 void ChaosEmerald_Create(void *data)
 {
     RSDK_THIS(ChaosEmerald);
+    int32 playerID = GET_CHARACTER_ID(1);
 
     self->active        = ACTIVE_BOUNDS;
     self->drawGroup     = Zone->objectDrawGroup[1];
@@ -48,7 +49,10 @@ void ChaosEmerald_Create(void *data)
     self->updateRange.x = 0x800000;
     self->updateRange.y = 0x800000;
     self->state         = ChaosEmerald_State_None;
-    RSDK.SetSpriteAnimation(ChaosEmerald->aniFrames, 0, &self->animator, true, self->type);
+    if (playerID == ID_AMY)
+        RSDK.SetSpriteAnimation(ChaosEmerald->aniFrames, 1, &self->animator, true, self->type);
+    else
+        RSDK.SetSpriteAnimation(ChaosEmerald->aniFrames, 0, &self->animator, true, self->type);
 }
 
 void ChaosEmerald_StageLoad(void) { ChaosEmerald->aniFrames = RSDK.LoadSpriteAnimation("Cutscene/Emeralds.bin", SCOPE_STAGE); }
@@ -66,7 +70,7 @@ void ChaosEmerald_State_Rotate(void)
     self->position.y = self->radius * RSDK.Sin256(self->angle >> 8) + self->originPos.y;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void ChaosEmerald_EditorDraw(void)
 {
     RSDK_THIS(ChaosEmerald);

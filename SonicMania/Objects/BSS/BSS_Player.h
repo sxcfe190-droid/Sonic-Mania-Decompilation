@@ -13,6 +13,7 @@ struct ObjectBSS_Player {
     uint16 knuxFrames;
     uint16 mightyFrames;
     uint16 rayFrames;
+    uint16 amyFrames;
     uint16 sfxJump;
 };
 
@@ -43,7 +44,7 @@ void BSS_Player_StaticUpdate(void);
 void BSS_Player_Draw(void);
 void BSS_Player_Create(void *data);
 void BSS_Player_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void BSS_Player_EditorDraw(void);
 void BSS_Player_EditorLoad(void);
 #endif

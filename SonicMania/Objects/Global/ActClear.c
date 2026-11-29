@@ -333,6 +333,7 @@ void ActClear_Create(void *data)
                 case ID_TAILS: TimeAttackData_TrackActClear(&stat, Zone_GetZoneID(), Zone->actID, 2, time, player1->rings, player1->score); break;
                 case ID_KNUCKLES: TimeAttackData_TrackActClear(&stat, Zone_GetZoneID(), Zone->actID, 3, time, player1->rings, player1->score); break;
                 case ID_MIGHTY: TimeAttackData_TrackActClear(&stat, Zone_GetZoneID(), Zone->actID, 4, time, player1->rings, player1->score); break;
+                case ID_AMY: TimeAttackData_TrackActClear(&stat, Zone_GetZoneID(), Zone->actID, 6, time, player1->rings, player1->score); break;
                 default:
                 case ID_RAY:
                     if ((GET_CHARACTER_ID(1)) == ID_RAY)
@@ -424,6 +425,7 @@ void ActClear_Create(void *data)
 #if MANIA_USE_PLUS
             case ID_MIGHTY: RSDK.SetSpriteAnimation(ActClear->aniFrames, 3, &self->playerNameAnimator, true, 3); break;
             case ID_RAY: RSDK.SetSpriteAnimation(ActClear->aniFrames, 3, &self->playerNameAnimator, true, 4); break;
+            case ID_AMY: RSDK.SetSpriteAnimation(ActClear->aniFrames, 3, &self->playerNameAnimator, true, 5); break;
 #endif
         }
         RSDK.SetSpriteAnimation(ActClear->aniFrames, 4, &self->gotThroughAnimator, true, 0);
@@ -1031,7 +1033,7 @@ void ActClear_State_RecoverPlayers(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void ActClear_EditorDraw(void) {}
 
 void ActClear_EditorLoad(void) {}

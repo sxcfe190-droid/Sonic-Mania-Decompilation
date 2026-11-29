@@ -229,7 +229,7 @@ void LRZFireball_Draw_Simple(void)
     RSDK.DrawSprite(&self->animator, NULL, false);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void LRZFireball_EditorDraw(void)
 {
     RSDK_THIS(LRZFireball);

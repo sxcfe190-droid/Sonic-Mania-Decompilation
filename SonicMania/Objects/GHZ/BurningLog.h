@@ -6,7 +6,7 @@
 // Object Class
 struct ObjectBurningLog {
     RSDK_OBJECT
-    uint16 aniFrames;
+    int32 aniFrames;
     Hitbox hitboxPlatform;
     Hitbox hitboxFlame;
 };
@@ -28,7 +28,7 @@ void BurningLog_StaticUpdate(void);
 void BurningLog_Draw(void);
 void BurningLog_Create(void *data);
 void BurningLog_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void BurningLog_EditorDraw(void);
 void BurningLog_EditorLoad(void);
 #endif

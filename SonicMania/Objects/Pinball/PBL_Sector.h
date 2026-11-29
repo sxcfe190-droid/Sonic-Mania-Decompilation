@@ -30,7 +30,7 @@ void PBL_Sector_StaticUpdate(void);
 void PBL_Sector_Draw(void);
 void PBL_Sector_Create(void *data);
 void PBL_Sector_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void PBL_Sector_EditorDraw(void);
 void PBL_Sector_EditorLoad(void);
 #endif

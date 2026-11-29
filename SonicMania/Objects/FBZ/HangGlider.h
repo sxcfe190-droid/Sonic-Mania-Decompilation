@@ -37,7 +37,7 @@ void HangGlider_StaticUpdate(void);
 void HangGlider_Draw(void);
 void HangGlider_Create(void *data);
 void HangGlider_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void HangGlider_EditorDraw(void);
 void HangGlider_EditorLoad(void);
 #endif

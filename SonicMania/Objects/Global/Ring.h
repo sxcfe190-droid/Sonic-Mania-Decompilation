@@ -25,6 +25,7 @@ struct ObjectRing {
     Hitbox hitbox;
     int32 pan;
     uint16 aniFrames;
+    uint16 amyFrames;
     uint16 sfxRing;
 };
 
@@ -57,7 +58,7 @@ void Ring_StaticUpdate(void);
 void Ring_Draw(void);
 void Ring_Create(void *data);
 void Ring_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Ring_EditorDraw(void);
 void Ring_EditorLoad(void);
 #endif

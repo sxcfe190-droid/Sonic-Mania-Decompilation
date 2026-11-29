@@ -219,7 +219,7 @@ void PopcornMachine_CheckPlayerCollisions(void)
                     break;
 
                 case POPCORNMACHINE_RIGHT:
-                    if (player->onGround && Player_CheckCollisionTouch(player, self, &PopcornMachine->hitboxEntryR)) {
+                    if (player->onGround && Player_CheckCollisionTouch(player, self, &PopcornMachine->hitboxEntryL)) {
                         PopcornMachine_LinkPlayer(player);
                     }
                     else if (!player->onGround) {
@@ -443,7 +443,7 @@ void PopcornMachine_StateController_HandleFinish(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void PopcornMachine_EditorDraw(void)
 {
     RSDK_THIS(PopcornMachine);

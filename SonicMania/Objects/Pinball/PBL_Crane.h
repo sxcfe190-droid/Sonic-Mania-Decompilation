@@ -26,6 +26,7 @@ typedef enum {
     PBL_CRANE_PRIZE_SHIELD_ELECTRIC,
     PBL_CRANE_PRIZE_TABLE_RESTORE,
     PBL_CRANE_PRIZE_1UP,
+    PBL_CRANE_PRIZE_AMY,
 } PBL_CranePrizes;
 
 typedef enum {
@@ -82,7 +83,7 @@ void PBL_Crane_StaticUpdate(void);
 void PBL_Crane_Draw(void);
 void PBL_Crane_Create(void *data);
 void PBL_Crane_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void PBL_Crane_EditorDraw(void);
 void PBL_Crane_EditorLoad(void);
 #endif

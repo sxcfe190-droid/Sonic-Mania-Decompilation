@@ -298,7 +298,9 @@ void Buggernaut_State_Child(void)
     self->position.x += self->velocity.x;
     self->position.y += self->velocity.y;
 
-    if (!self->parent || self->parent->classID != Buggernaut->classID) {
+    EntityBuggernaut *parent = self->parent;
+    if (!parent || parent->classID != Buggernaut->classID) {
+        self->parent = NULL;
         foreach_active(Buggernaut, buggernaut)
         {
             if (buggernaut->bodyAnimator.animationID == 0
@@ -320,7 +322,7 @@ void Buggernaut_State_Child(void)
     }
 
     if (self->parent) {
-        if (self->parent->position.x >= self->position.x) {
+        if (parent->position.x >= self->position.x) {
             self->velocity.x += 0x2000;
 
             if (self->velocity.x > 0x20000)
@@ -337,7 +339,7 @@ void Buggernaut_State_Child(void)
             self->direction = FLIP_NONE;
         }
 
-        if (self->parent->position.y >= self->position.y) {
+        if (parent->position.y >= self->position.y) {
             self->velocity.y += 0x2000;
 
             if (self->velocity.y > 0x20000)
@@ -366,11 +368,11 @@ void Buggernaut_State_Child(void)
 
     RSDK.ProcessAnimation(&self->wingAnimator);
 
-    if (self->parent->state == Buggernaut_State_Init)
+    if (parent->state == Buggernaut_State_Init)
         destroyEntity(self);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Buggernaut_EditorDraw(void)
 {
     RSDK_THIS(Buggernaut);

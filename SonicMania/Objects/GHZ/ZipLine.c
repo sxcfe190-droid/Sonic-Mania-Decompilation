@@ -495,7 +495,7 @@ void ZipLine_State_Moving(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void ZipLine_EditorDraw(void)
 {
     RSDK_THIS(ZipLine);

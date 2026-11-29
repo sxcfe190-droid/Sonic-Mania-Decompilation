@@ -110,10 +110,9 @@ void Toxomister_CheckPlayerCollisions(void)
     foreach_active(Player, player)
     {
         if (Player_CheckBadnikTouch(player, self, &Toxomister->hitboxBadnik)) {
-            EntityToxomister *cloud = self->parent;
             if (Player_CheckBadnikBreak(player, self, true)) {
-                if (cloud)
-                    destroyEntity(cloud);
+                if (self->parent)
+                    destroyEntity(self->parent);
             }
         }
     }
@@ -124,11 +123,10 @@ void Toxomister_CheckOffScreen(void)
     RSDK_THIS(Toxomister);
 
     if (!RSDK.CheckOnScreen(self, NULL) && !RSDK.CheckPosOnScreen(&self->startPos, &self->updateRange)) {
-        if (self->parent) {
+        if (self->parent)
             destroyEntity(self->parent);
-            self->parent = NULL;
-        }
 
+        self->parent    = NULL;
         self->position  = self->startPos;
         self->direction = self->startDir;
 
@@ -353,7 +351,7 @@ void Toxomister_StateCloud_Dissipate(void)
         destroyEntity(self);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Toxomister_EditorDraw(void)
 {
     RSDK_THIS(Toxomister);

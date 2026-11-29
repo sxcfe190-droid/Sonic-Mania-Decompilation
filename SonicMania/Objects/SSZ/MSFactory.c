@@ -145,7 +145,7 @@ void MSFactory_State_CloseDoor(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void MSFactory_EditorDraw(void)
 {
     RSDK_THIS(MSFactory);

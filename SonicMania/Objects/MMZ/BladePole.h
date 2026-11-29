@@ -31,7 +31,7 @@ void BladePole_StaticUpdate(void);
 void BladePole_Draw(void);
 void BladePole_Create(void *data);
 void BladePole_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void BladePole_EditorDraw(void);
 void BladePole_EditorLoad(void);
 #endif

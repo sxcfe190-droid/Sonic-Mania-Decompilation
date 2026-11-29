@@ -19,7 +19,7 @@ void SSZ1Outro_Update(void)
         CutsceneSeq_StartSequence(self, SSZ1Outro_Cutscene_TimeWarpRunway, SSZ1Outro_Cutscene_TimeWarp, StateMachine_None);
 
 #if MANIA_USE_PLUS
-        CutsceneSeq_SetSkipType(SKIPTYPE_RELOADSCN);
+        CutsceneSeq_SetSkipType(SKIPTYPE_RELOADSCN, StateMachine_None);
 #endif
     }
 }
@@ -154,7 +154,7 @@ void SSZ1Outro_Trigger_DestroyHotarus(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void SSZ1Outro_EditorDraw(void)
 {
     RSDK_THIS(SSZ1Outro);

@@ -32,12 +32,8 @@ void SeeSaw_Update(void)
         self->tilt = self->tilt <= self->targetTilt ? self->tilt + 1 : self->tilt - 1;
 
         if (self->state == SeeSaw_State_None) {
-            if (self->targetTilt == SEESAW_TILT_M) {
-                self->velocity.x = -0x11400;
-                self->velocity.y = -0x81800;
-            }
-            else {
-                if (!self->orbTimer) {
+            switch (self->targetTilt) {
+                case SEESAW_TILT_L:
                     if (self->launchVelocity < 0xA0000) {
                         self->velocity.x = -0xCC00;
                         self->velocity.y = -0xAF000;
@@ -46,8 +42,14 @@ void SeeSaw_Update(void)
                         self->velocity.x = -0xA000;
                         self->velocity.y = -0xE0000;
                     }
-                }
-                else {
+                    break;
+
+                case SEESAW_TILT_M:
+                    self->velocity.x = -0x11400;
+                    self->velocity.y = -0x81800;
+                    break;
+
+                case SEESAW_TILT_R:
                     if (self->launchVelocity < 0x9C000) {
                         self->velocity.x = -0xF400;
                         self->velocity.y = -0x96000;
@@ -56,7 +58,7 @@ void SeeSaw_Update(void)
                         self->velocity.x = -0x8000;
                         self->velocity.y = -0xA2000;
                     }
-                }
+                    break;
             }
 
             if (self->orbPos.x < self->position.x)
@@ -205,7 +207,7 @@ void SeeSaw_Update(void)
         {
             if (Player_CheckCollisionTouch(playerPtr, self, &SeeSaw->hitboxCactinaut)) {
 #if MANIA_USE_PLUS
-                if (!Player_CheckMightyUnspin(playerPtr, 0x300, 2, &playerPtr->uncurlTimer))
+                if (!Player_CheckMightyUnspin(playerPtr, 0x300, 2, &player->uncurlTimer))
 #endif
                     Player_Hurt(playerPtr, self);
             }
@@ -340,7 +342,7 @@ void SeeSaw_State_OrbLaunched(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void SeeSaw_EditorDraw(void)
 {
     RSDK_THIS(SeeSaw);

@@ -118,9 +118,12 @@ void PBL_Crane_HandlePrizes(void)
         case PBL_CRANE_PRIZE_TAILS:
         case PBL_CRANE_PRIZE_KNUCKLES:
         case PBL_CRANE_PRIZE_MIGHTY:
-        case PBL_CRANE_PRIZE_RAY: {
+        case PBL_CRANE_PRIZE_RAY: 
+        case PBL_CRANE_PRIZE_AMY: {
             int32 playerID = 1 << self->displayAnimator.frameID;
-            globals->characterFlags |= playerID;
+            if (self->displayAnimator.frameID == PBL_CRANE_PRIZE_AMY) {
+                playerID = 1 << 5;
+            }
             PBL_Crane->prizeID = PBL_CRANE_PRIZEID_BUDDY;
 
             if (!GET_CHARACTER_ID(1))
@@ -130,8 +133,10 @@ void PBL_Crane_HandlePrizes(void)
             else if (!GET_STOCK_ID(1))
                 globals->stock |= playerID;
             else if (!GET_STOCK_ID(2))
-                globals->stock |= playerID << 8;
+                globals->stock |= playerID << 4;
             else if (!GET_STOCK_ID(3))
+                globals->stock |= playerID << 8;
+            else if (!GET_STOCK_ID(4))
                 globals->stock |= playerID << 16;
 
             break;
@@ -283,8 +288,13 @@ void PBL_Crane_State_CreatePrizes(void)
     for (int32 i = 0; i < 6; ++i) {
         EntityPBL_Crane *prize = CREATE_ENTITY(PBL_Crane, INT_TO_VOID(PBL_CRANE_PRIZEDISPLAY), spawnX, spawnY);
         if (globals->gameMode == MODE_ENCORE) {
-            if (!((1 << i) & globals->characterFlags) || i == PBL_CRANE_PRIZE_EGGMAN) {
-                prize->displayAnimator.frameID = i;
+            if ((!((1 << i) & globals->characterFlags) && !GET_STOCK_ID(3)) || i == PBL_CRANE_PRIZE_EGGMAN) {
+                if ((!((1 << i) & globals->characterFlags) && !GET_STOCK_ID(3)) && i == PBL_CRANE_PRIZE_EGGMAN) {
+                    prize->displayAnimator.frameID = PBL_CRANE_PRIZE_AMY;
+                }
+                else {
+                    prize->displayAnimator.frameID = i;
+                }
             }
             else {
                 prize->displayAnimator.frameID = RSDK.Rand(PBL_CRANE_PRIZE_RINGS, PBL_CRANE_PRIZE_TABLE_RESTORE + 1);
@@ -595,7 +605,7 @@ void PBL_Crane_StatePrize_PrizeGet(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void PBL_Crane_EditorDraw(void)
 {
     RSDK_THIS(PBL_Crane);

@@ -25,10 +25,11 @@ typedef enum {
 #if MANIA_USE_PLUS
     ID_MIGHTY = 1 << 3,
     ID_RAY    = 1 << 4,
+    ID_AMY    = 1 << 5,
 #endif
     ID_TAILS_ASSIST    = ID_TAILS << 8,
-    ID_KNUCKLES_ASSIST = ID_KNUCKLES << 8, // custom-added, can be used to check if "& knux" is active
-    ID_DEFAULT_PLAYER  = ID_SONIC | ID_TAILS_ASSIST,
+    ID_AMYASSIST = ID_AMY << 8, // custom-added, can be used to see if "& knux" is active
+    ID_DEFAULT_PLAYER  = ID_AMY,
 } PlayerIDs;
 
 #define GET_CHARACTER_ID(playerNum)                (((globals->playerID >> (8 * ((playerNum)-1))) & 0xFF))
@@ -43,12 +44,13 @@ typedef enum { ITEMS_FIXED, ITEMS_RANDOM, ITEMS_TELEPORT } ItemModes;
 
 typedef enum {
     MEDAL_DEBUGMODE   = 1 << 0,
-    MEDAL_ANDKNUCKLES = 1 << 1,
+    MEDAL_AMYASSIST   = 1 << 1,
     MEDAL_PEELOUT     = 1 << 2,
     MEDAL_INSTASHIELD = 1 << 3,
     MEDAL_NODROPDASH  = 1 << 4,
 #if MANIA_USE_PLUS
-    MEDAL_NOTIMEOVER = 1 << 5,
+    MEDAL_NOTIMEOVER  = 1 << 5,
+    MEDAL_AMYCDR      = 1 << 6,
 #endif
 } MedalMods;
 
@@ -102,9 +104,7 @@ typedef enum {
     SLOT_PLAYER3    = 2,
     SLOT_PLAYER4    = 3,
     SLOT_POWERUP1   = 4,
-    SLOT_PLAYER5    = 4, // Used in TMZ2Outro
     SLOT_POWERUP2   = 5,
-    SLOT_PLAYER6    = 5, // Used in TMZ2Outro
     SLOT_POWERUP3   = 6,
     SLOT_POWERUP4   = 7,
     SLOT_POWERUP1_2 = 8,

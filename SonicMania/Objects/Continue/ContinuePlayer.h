@@ -18,6 +18,8 @@ typedef enum {
 #endif
     CONTPLR_ANI_IDLE_AI,
     CONTPLR_ANI_ICON,
+    CONTPLR_ANI_IDLE_AMY,
+    CONTPLR_ANI_REACT_AMY,
 } ContinuePlayerAniIDs;
 
 // Object Class
@@ -53,7 +55,7 @@ void ContinuePlayer_StaticUpdate(void);
 void ContinuePlayer_Draw(void);
 void ContinuePlayer_Create(void *data);
 void ContinuePlayer_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void ContinuePlayer_EditorDraw(void);
 void ContinuePlayer_EditorLoad(void);
 #endif

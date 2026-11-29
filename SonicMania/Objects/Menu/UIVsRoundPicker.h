@@ -43,7 +43,7 @@ void UIVsRoundPicker_StaticUpdate(void);
 void UIVsRoundPicker_Draw(void);
 void UIVsRoundPicker_Create(void *data);
 void UIVsRoundPicker_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void UIVsRoundPicker_EditorDraw(void);
 void UIVsRoundPicker_EditorLoad(void);
 #endif

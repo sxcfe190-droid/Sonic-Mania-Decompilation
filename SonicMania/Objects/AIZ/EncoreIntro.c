@@ -19,7 +19,9 @@ void EncoreIntro_Update(void)
         {
             if (Player_CheckCollisionTouch(player, self, &self->hitbox)) {
                 EncoreIntro_SetupCutscene();
-                CutsceneSeq_SetSkipType(SKIPTYPE_RELOADSCN);
+                EntityCutsceneSeq *seq = RSDK_GET_ENTITY(SLOT_CUTSCENESEQ, CutsceneSeq);
+                if (seq->classID)
+                    seq->skipType = SKIPTYPE_RELOADSCN;
                 self->activated = true;
             }
         }
@@ -37,7 +39,7 @@ void EncoreIntro_Update(void)
         self->skipPart2 = false;
 
 #if MANIA_USE_PLUS
-        CutsceneSeq_SetSkipType(SKIPTYPE_DISABLED);
+        CutsceneSeq_SetSkipType(SKIPTYPE_DISABLED, StateMachine_None);
 #endif
     }
 }
@@ -144,7 +146,7 @@ void EncoreIntro_SetupCutscene(void)
                               EncoreIntro_Cutscene_AwaitSaveFinish, StateMachine_None);
 
 #if MANIA_USE_PLUS
-    CutsceneSeq_SetSkipType(SKIPTYPE_DISABLED);
+    CutsceneSeq_SetSkipType(SKIPTYPE_DISABLED, StateMachine_None);
 #endif
 }
 
@@ -201,8 +203,8 @@ bool32 EncoreIntro_Cutscene_SetupAIZEncore(EntityCutsceneSeq *host)
     else {
         if (!host->timer) {
             globals->stock          = ID_NONE;
-            globals->characterFlags = ID_SONIC;
-            Player_ChangeCharacter(player1, ID_SONIC);
+            globals->characterFlags = ID_AMY;
+            Player_ChangeCharacter(player1, ID_AMY);
             destroyEntity(RSDK_GET_ENTITY(SLOT_PLAYER2, Player));
             player1->alpha      = 0;
             player1->inkEffect  = INK_ALPHA;
@@ -407,12 +409,12 @@ bool32 EncoreIntro_Cutscene_BuddySelect(EntityCutsceneSeq *host)
     player->drawGroup      = Zone->playerDrawGroup[1];
     EntityPlayer *selBuddy = RSDK_GET_ENTITY(SLOT_PLAYER3, Player);
     if (player->position.x > selBuddy->position.x - 0x380000) {
-        globals->characterFlags = ID_SONIC | ID_MIGHTY;
+        globals->characterFlags = ID_AMY | ID_MIGHTY;
     }
     else {
         selBuddy = RSDK_GET_ENTITY(SLOT_PLAYER4, Player);
         if (player->position.x < selBuddy->position.x + 0x380000)
-            globals->characterFlags = ID_SONIC | ID_RAY;
+            globals->characterFlags = ID_AMY | ID_RAY;
         else
             return false;
     }
@@ -421,7 +423,7 @@ bool32 EncoreIntro_Cutscene_BuddySelect(EntityCutsceneSeq *host)
     player->nextGroundState = Player_State_Static;
     player->onGround        = false;
     globals->stock          = ID_NONE;
-    if (globals->characterFlags == (ID_SONIC | ID_RAY)) {
+    if (globals->characterFlags == (ID_AMY | ID_RAY)) {
         RSDK.SetSpriteAnimation(EncoreIntro->aniFrames, 0, &player->animator, true, 0);
         player->velocity.x = -0xC000;
     }
@@ -441,7 +443,7 @@ bool32 EncoreIntro_Cutscene_BuddySelect(EntityCutsceneSeq *host)
     buddy->nextGroundState = Player_State_Static;
     buddy->onGround        = false;
 
-    if (globals->characterFlags == (ID_SONIC | ID_RAY)) {
+    if (globals->characterFlags == (ID_AMY | ID_RAY)) {
         RSDK.SetSpriteAnimation(EncoreIntro->aniFrames, 2, &buddy->animator, true, 0);
         buddy->velocity.x = 0xC000;
     }
@@ -450,11 +452,11 @@ bool32 EncoreIntro_Cutscene_BuddySelect(EntityCutsceneSeq *host)
         buddy->velocity.x = -0x8000;
     }
     buddy->velocity.y = -0x30000;
-    globals->playerID = (buddy->characterID << 8) + ID_SONIC;
+    globals->playerID = (buddy->characterID << 8) + ID_AMY;
     Music_FadeOut(0.025);
     RSDK.PlaySfx(EncoreIntro->sfxHighFive, false, 0xFF);
 
-    if (globals->characterFlags == (ID_SONIC | ID_RAY))
+    if (globals->characterFlags == (ID_AMY | ID_RAY))
         CREATE_ENTITY(AIZEncoreTutorial, INT_TO_VOID(5), (buddy->position.x >> 1) + (player->position.x >> 1), player->position.y - 0x480000);
     else
         CREATE_ENTITY(AIZEncoreTutorial, INT_TO_VOID(6), (buddy->position.x >> 1) + (player->position.x >> 1), player->position.y - 0x480000);
@@ -490,7 +492,7 @@ bool32 EncoreIntro_Cutscene_ViewEncoreTutorial(EntityCutsceneSeq *host)
         buddy->direction = ruby->position.x < buddy->position.x;
 
     if (host->timer == 18) {
-        if (globals->characterFlags == (ID_SONIC | ID_RAY)) {
+        if (globals->characterFlags == (ID_AMY | ID_RAY)) {
             player->velocity.x = 0;
             buddy->velocity.x  = 0;
         }
@@ -721,7 +723,11 @@ bool32 EncoreIntro_Cutscene_AIZEncoreTutorial(EntityCutsceneSeq *host)
             player->velocity.x = 0x20000;
         self->velocity.x = player->velocity.x;
         camera->target   = (Entity *)self;
-        CutsceneSeq_SetSkipTypeCallback(AIZEncoreTutorial_State_ReturnToCutscene);
+        if (RSDK_GET_ENTITY(SLOT_CUTSCENESEQ, CutsceneSeq)->classID) {
+            EntityCutsceneSeq *cutsceneSeq = RSDK_GET_ENTITY(SLOT_CUTSCENESEQ, CutsceneSeq);
+            cutsceneSeq->skipType          = SKIPTYPE_CALLBACK;
+            cutsceneSeq->skipCallback      = AIZEncoreTutorial_State_ReturnToCutscene;
+        }
         HUD_MoveOut();
         return true;
     }
@@ -1100,23 +1106,10 @@ bool32 EncoreIntro_Cutscene_SkipAndFadeOut(EntityCutsceneSeq *host)
     }
     else if (fxRuby->fadeBlack < 512) {
         fxRuby->fadeBlack += 16;
+        return 0;
     }
     else if (host->timer >= 150) {
-        // Same as EncoreIntro_Cutscene_LoadGHZ but setting GHZ+1 to skip the intro cutscene
-        RSDK_THIS(EncoreIntro);
-        Player->playerCount = 2;
-        SaveGame_SavePlayerState();
-        SaveGame_GetSaveRAM()->saveState = SAVEGAME_INPROGRESS; // save file is active
-        RSDK.SetScene("Encore Mode", "Green Hill Zone+ 1");
-        EncoreIntro->awaitingSaveFinish = true;
-        SaveGame_SaveFile(EncoreIntro_SaveGameCB);
-        if (EncoreIntro->awaitingSaveFinish) {
-            UIWaitSpinner_StartWait();
-            if (EncoreIntro->awaitingSaveFinish)
-                return true;
-        }
-        RSDK.LoadScene();
-        destroyEntity(self);
+        return EncoreIntro_Cutscene_LoadGHZ(host);
     }
 
     return false;
@@ -1228,7 +1221,7 @@ void EncoreIntro_PlayerInput_BuddySel(void)
     self->jumpHold  = false;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void EncoreIntro_EditorDraw(void)
 {
     RSDK_THIS(EncoreIntro);

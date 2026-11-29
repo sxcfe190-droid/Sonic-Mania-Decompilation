@@ -40,7 +40,7 @@ void WoodChipper_StaticUpdate(void)
             WoodChipper->playingWoodSfx = true;
         }
     }
-    else if (WoodChipper->playingWoodSfx) {
+    else if (WoodChipper->playingChipSfx) {
         RSDK.StopSfx(WoodChipper->sfxChipperWood);
         WoodChipper->playingWoodSfx = false;
     }
@@ -339,7 +339,7 @@ void WoodChipper_State_Debris(void)
         destroyEntity(self);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void WoodChipper_EditorDraw(void)
 {
     RSDK_THIS(WoodChipper);

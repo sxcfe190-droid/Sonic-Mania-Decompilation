@@ -5,7 +5,7 @@
 
 #if MANIA_USE_PLUS
 
-#define UIPOPOVER_OPTION_COUNT (4)
+#define UIPOPOVER_OPTION_COUNT (5)
 
 typedef enum {
     POPOVER_WATCH     = 7,
@@ -53,7 +53,7 @@ void UIPopover_StaticUpdate(void);
 void UIPopover_Draw(void);
 void UIPopover_Create(void *data);
 void UIPopover_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void UIPopover_EditorDraw(void);
 void UIPopover_EditorLoad(void);
 #endif

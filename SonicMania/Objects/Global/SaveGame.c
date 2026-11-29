@@ -92,7 +92,8 @@ void SaveGame_LoadSaveData(void)
 
     if (globals->recallEntities) {
         if (SceneInfo->activeCategory < 3) {
-            for (int32 p = 0; p < 4; ++p) {
+            for (int32 p = 0; p < 4; ++p) { //I don't think this should be 5
+                //LogHelpers_Print("xpos: %ld", globals->restartPos[(p * 2) + 0]);
                 StarPost->playerPositions[p].x = globals->restartPos[(p * 2) + 0];
                 StarPost->playerPositions[p].y = globals->restartPos[(p * 2) + 1];
                 StarPost->playerDirections[p]  = globals->restartDir[p];
@@ -196,7 +197,7 @@ void SaveGame_LoadFile(void (*callback)(bool32 success))
     globals->saveLoaded     = STATUS_CONTINUE;
     SaveGame->loadEntityPtr = SceneInfo->entity;
     SaveGame->loadCallback  = callback;
-    API_LoadUserFile("SaveData.bin", globals->saveRAM, sizeof(globals->saveRAM), SaveGame_LoadFile_CB);
+    API_LoadUserFile("SaveDataAmy.bin", globals->saveRAM, sizeof(globals->saveRAM), SaveGame_LoadFile_CB);
 }
 
 #if MANIA_USE_PLUS
@@ -218,9 +219,9 @@ void SaveGame_SaveFile(void (*callback)(void))
         SaveGame->saveEntityPtr = SceneInfo->entity;
         SaveGame->saveCallback  = callback;
 #if MANIA_USE_PLUS
-        API_SaveUserFile("SaveData.bin", globals->saveRAM, sizeof(globals->saveRAM), SaveGame_SaveFile_CB, false);
+        API_SaveUserFile("SaveDataAmy.bin", globals->saveRAM, sizeof(globals->saveRAM), SaveGame_SaveFile_CB, false);
 #else
-        API_SaveUserFile("SaveData.bin", globals->saveRAM, sizeof(globals->saveRAM), SaveGame_SaveFile_CB);
+        API_SaveUserFile("SaveDataAmy.bin", globals->saveRAM, sizeof(globals->saveRAM), SaveGame_SaveFile_CB);
 #endif
     }
 }
@@ -494,7 +495,7 @@ void SaveGame_SetCollectedSpecialRing(uint8 id)
     saveRAM->collectedSpecialRings |= 1 << (16 * Zone->actID - 1 + id);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void SaveGame_EditorDraw(void) {}
 
 void SaveGame_EditorLoad(void) {}

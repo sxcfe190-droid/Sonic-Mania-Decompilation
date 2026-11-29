@@ -19,7 +19,6 @@ jobs:
         run: |
           GH_TOKEN=${{ github.token }} gh repo clone libsdl-org/SDL SDL2-2.30.9 -- --depth 1 --branch release-2.30.9
           python3 apply_xbox_patch.py
-          python3 apply_amy_patch.py
           cmake -S SDL2-2.30.9 -B build-sdl2 -G Xcode \
             -DCMAKE_SYSTEM_NAME=iOS \
             -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \

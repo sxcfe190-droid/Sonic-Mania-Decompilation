@@ -19,7 +19,7 @@ void OOZ1Outro_Update(void)
                                   OOZ1Outro_Cutscene_BeginAct, StateMachine_None);
 
 #if MANIA_USE_PLUS
-        CutsceneSeq_SetSkipType(SKIPTYPE_DISABLED);
+        CutsceneSeq_SetSkipType(SKIPTYPE_DISABLED, StateMachine_None);
 #endif
     }
 
@@ -129,7 +129,8 @@ bool32 OOZ1Outro_Cutscene_PostActClearSetup(EntityCutsceneSeq *host)
         Zone->cameraBoundsB[0] = self->boundsB;
 
 #if MANIA_USE_PLUS
-        CutsceneSeq_SetSkipType(SKIPTYPE_RELOADSCN);
+        if (RSDK_GET_ENTITY(SLOT_CUTSCENESEQ, CutsceneSeq)->classID)
+            RSDK_GET_ENTITY(SLOT_CUTSCENESEQ, CutsceneSeq)->skipType = SKIPTYPE_RELOADSCN;
 #endif
         return true;
     }
@@ -180,7 +181,7 @@ bool32 OOZ1Outro_Cutscene_BeginAct(EntityCutsceneSeq *host)
     return false;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void OOZ1Outro_EditorDraw(void)
 {
     RSDK_THIS(OOZ1Outro);

@@ -28,7 +28,7 @@ void Dust_StaticUpdate(void);
 void Dust_Draw(void);
 void Dust_Create(void *data);
 void Dust_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Dust_EditorDraw(void);
 void Dust_EditorLoad(void);
 #endif
@@ -36,6 +36,7 @@ void Dust_Serialize(void);
 
 // Extra Entity Functions
 void Dust_State_SpinDash(void);
+void Dust_State_SpinDash_CD(void);
 void Dust_State_DustTrail(void);
 void Dust_State_GlideTrail(void);
 void Dust_State_DustPuff(void);

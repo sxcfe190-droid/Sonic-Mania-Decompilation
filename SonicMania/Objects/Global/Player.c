@@ -14,9 +14,10 @@ Hitbox Player_FallbackHitbox = { -10, -20, 10, 20 };
 void Player_Update(void)
 {
     RSDK_THIS(Player);
+    int32 medals = (globals->medalMods & MEDAL_AMYCDR);
 
 #if MANIA_USE_PLUS
-    // Cheat prevention, you can't play as mighty or ray if you don't have plus installed & active
+    // Cheat prevention, you can't play as mighty, ray, or amy if you don't have plus installed & active
     if (!API.CheckDLC(DLC_PLUS) && self->characterID > ID_KNUCKLES)
         Player_ChangeCharacter(self, ID_SONIC);
 
@@ -168,7 +169,7 @@ void Player_LateUpdate(void)
 
 #if MANIA_USE_PLUS
         if (!self->sidekick)
-            RSDK.CopyEntity(&Zone->entityStorage[1], self, false);
+            RSDK.CopyEntity(Zone->entityStorage[1], self, false);
 #endif
 
         bool32 stopInvincibility = self->sidekick || globals->gameMode == MODE_COMPETITION;
@@ -525,6 +526,17 @@ void Player_Draw(void)
 
                 for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_RAY + c, colorStore[c]);
                 break;
+
+            case ID_AMY:
+                for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                    colorStore[c] = RSDK.GetPaletteEntry(0, PLAYER_PALETTE_INDEX_AMY + c);
+                    RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[c]);
+                }
+
+                RSDK.DrawSprite(&self->animator, NULL, false);
+
+                for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_AMY + c, colorStore[c]);
+                break;
 #endif
         }
     }
@@ -602,6 +614,27 @@ void Player_Create(void *data)
                 self->jumpOffset   = TO_FIXED(5);
                 self->stateAbility = Player_JumpAbility_Ray;
                 self->sensorY      = TO_FIXED(20);
+                break;
+
+            case ID_AMY:
+                self->aniFrames      = Player->amyFrames;
+                self->tailFrames     = -1;
+                self->jumpOffset     = TO_FIXED(5);
+                self->stateAbility   = Player_JumpAbility_Amy;
+                self->sensorY        = TO_FIXED(20);
+                self->stateTallJump  = Player_Action_TallJump;
+#if ESA_ENABLE_HAMMERWHACK
+                self->stateHammerHit = Player_Action_HammerWhack;
+#endif
+
+                if (globals->medalMods & MEDAL_AMYCDR) {
+                    for (int32 f = 0; f < 5; ++f) {
+                        SpriteFrame *dst = RSDK.GetFrame(self->aniFrames, ANI_DASH, f);
+                        SpriteFrame *src = RSDK.GetFrame(self->aniFrames, ANI_DASH_NOHAMMER, f);
+
+                        *dst = *src;
+                    }
+                }
                 break;
 #endif
         }
@@ -699,9 +732,9 @@ void Player_StageLoad(void)
     RSDK.AddViewableVariable("Debug Mode", &SceneInfo->debugMode, VIEWVAR_BOOL, false, true);
 #endif
 
-    if (globals->medalMods & MEDAL_ANDKNUCKLES) {
+    if (globals->medalMods & MEDAL_AMYASSIST) {
         globals->playerID &= 0xFF;
-        globals->playerID |= ID_KNUCKLES_ASSIST;
+        globals->playerID |= ID_AMY << 8;
     }
 
     Player->playerCount = 0;
@@ -766,6 +799,8 @@ void Player_StageLoad(void)
     Player->sfxMightyDrill   = RSDK.GetSfx("Global/MightyDrill.wav");
     Player->sfxMightyLand    = RSDK.GetSfx("Global/MightyLand.wav");
     Player->sfxMightyUnspin  = RSDK.GetSfx("Global/MightyUnspin.wav");
+    Player->sfxAmyHammer    = RSDK.GetSfx("Amy/AmyHammerHit.wav");
+    Player->sfxAmyHammerFly  = RSDK.GetSfx("Amy/AmyHammerFly.wav");
 
     Soundboard_LoadSfx("Global/RaySwoop.wav", 41417, Player_SfxCheck_RaySwoop, Player_SfxUpdate_RaySwoop);
     Soundboard_LoadSfx("Global/RayDive.wav", 72323, Player_SfxCheck_RayDive, Player_SfxUpdate_RayDive);
@@ -782,7 +817,7 @@ void Player_LoadSprites(void)
     {
         int32 playerID = GET_CHARACTER_ID(1);
 #if MANIA_USE_PLUS
-        if (playerID == ID_MIGHTY || playerID == ID_RAY)
+        if (playerID == ID_MIGHTY || playerID == ID_RAY || playerID == ID_AMY)
             playerID = ID_SONIC;
 #endif
 
@@ -804,6 +839,7 @@ void Player_LoadSprites(void)
 #if MANIA_USE_PLUS
                 case ID_MIGHTY: Player->mightyFrames = RSDK.LoadSpriteAnimation("Players/Mighty.bin", SCOPE_STAGE); break;
                 case ID_RAY: Player->rayFrames = RSDK.LoadSpriteAnimation("Players/Ray.bin", SCOPE_STAGE); break;
+                case ID_AMY: Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Amy.bin", SCOPE_STAGE); break;
 #endif
             }
 
@@ -850,6 +886,7 @@ void Player_LoadSprites(void)
 #if MANIA_USE_PLUS
             case ID_MIGHTY: Player->mightyFrames = RSDK.LoadSpriteAnimation("Players/Mighty.bin", SCOPE_STAGE); break;
             case ID_RAY: Player->rayFrames = RSDK.LoadSpriteAnimation("Players/Ray.bin", SCOPE_STAGE); break;
+            case ID_AMY: Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Amy.bin", SCOPE_STAGE); break;
 #endif
         }
     }
@@ -883,6 +920,7 @@ void Player_LoadSpritesVS(void)
 #if MANIA_USE_PLUS
                     case ID_MIGHTY: Player->mightyFrames = RSDK.LoadSpriteAnimation("Players/Mighty.bin", SCOPE_STAGE); break;
                     case ID_RAY: Player->rayFrames = RSDK.LoadSpriteAnimation("Players/Ray.bin", SCOPE_STAGE); break;
+                    case ID_AMY: Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Amy.bin", SCOPE_STAGE); break;
 #endif
                 }
 
@@ -1085,6 +1123,39 @@ void Player_ChangeCharacter(EntityPlayer *entity, int32 character)
             entity->stateAbility = Player_JumpAbility_Ray;
             entity->sensorY      = TO_FIXED(20);
             break;
+
+        case ID_AMY:
+            Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Amy.bin", SCOPE_STAGE);
+            if (SizeLaser)
+                SizeLaser->amyFrames = RSDK.LoadSpriteAnimation("Players/ChibiAmy.bin", SCOPE_STAGE);
+
+            if (entity->isChibi) {
+                entity->aniFrames  = SizeLaser->amyFrames;
+                entity->jumpOffset = TO_FIXED(4);
+            }
+            else {
+                entity->aniFrames  = Player->amyFrames;
+                entity->jumpOffset = TO_FIXED(5);
+            }
+
+            entity->tailFrames   = -1;
+            entity->stateAbility = Player_JumpAbility_Amy;
+            entity->sensorY      = TO_FIXED(20);
+            if (!(globals->medalMods & MEDAL_AMYCDR))
+                entity->stateTallJump = Player_Action_TallJump;
+
+            if (globals->medalMods & MEDAL_AMYCDR) {
+                for (int32 f = 0; f < 5; ++f) {
+                    SpriteFrame *dst = RSDK.GetFrame(entity->aniFrames, ANI_DASH, f);
+                    SpriteFrame *src = RSDK.GetFrame(entity->aniFrames, ANI_DASH_NOHAMMER, f);
+
+                    *dst = *src;
+                }
+            }
+#if ESA_ENABLE_HAMMERWHACK
+            entity->stateHammerHit = Player_Action_HammerWhack;
+#endif
+            break;
 #endif
     }
 
@@ -1099,6 +1170,7 @@ void Player_ChangeCharacter(EntityPlayer *entity, int32 character)
         || entity->state == Player_State_KnuxGlideSlide || entity->state == Player_State_KnuxLedgePullUp
 #if MANIA_USE_PLUS
         || entity->state == Player_State_MightyHammerDrop || entity->state == Player_State_RayGlide || entity->state == Player_State_MightyUnspin
+        || entity->state == Player_Action_TallJump || entity->state == Player_State_AmyHeliHammer_Left || entity->state == Player_State_AmyHeliHammer_Right
 #endif
     ) {
         entity->state = Player_State_Air;
@@ -1116,6 +1188,7 @@ void Player_ChangeCharacter(EntityPlayer *entity, int32 character)
 #if MANIA_USE_PLUS
             RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty[c]);
             RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_RAY + c, Player->superPalette_Ray[c]);
+            RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[c]);
 #endif
 
             if (HCZSetup) {
@@ -1125,6 +1198,7 @@ void Player_ChangeCharacter(EntityPlayer *entity, int32 character)
 #if MANIA_USE_PLUS
                 RSDK.SetPaletteEntry(1, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty_HCZ[c]);
                 RSDK.SetPaletteEntry(1, PLAYER_PALETTE_INDEX_RAY + c, Player->superPalette_Ray_HCZ[c]);
+                RSDK.SetPaletteEntry(1, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy_HCZ[c]);
 #endif
             }
             else if (CPZSetup) {
@@ -1134,6 +1208,7 @@ void Player_ChangeCharacter(EntityPlayer *entity, int32 character)
 #if MANIA_USE_PLUS
                 RSDK.SetPaletteEntry(2, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty_CPZ[c]);
                 RSDK.SetPaletteEntry(2, PLAYER_PALETTE_INDEX_RAY + c, Player->superPalette_Ray_CPZ[c]);
+                RSDK.SetPaletteEntry(2, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy_CPZ[c]);
 #endif
             }
         }
@@ -1145,6 +1220,7 @@ void Player_ChangeCharacter(EntityPlayer *entity, int32 character)
 #if MANIA_USE_PLUS
             RSDK.CopyPalette(0, PLAYER_PALETTE_INDEX_MIGHTY, 3, PLAYER_PALETTE_INDEX_MIGHTY, PLAYER_PRIMARY_COLOR_COUNT);
             RSDK.CopyPalette(0, PLAYER_PALETTE_INDEX_RAY, 3, PLAYER_PALETTE_INDEX_RAY, PLAYER_PRIMARY_COLOR_COUNT);
+            RSDK.CopyPalette(0, PLAYER_PALETTE_INDEX_AMY, 3, PLAYER_PALETTE_INDEX_AMY, PLAYER_PRIMARY_COLOR_COUNT);
 #endif
         }
         else if (OOZSetup) {
@@ -1163,6 +1239,9 @@ void Player_ChangeCharacter(EntityPlayer *entity, int32 character)
 
             RSDK.CopyPalette(0, PLAYER_PALETTE_INDEX_RAY, 1, PLAYER_PALETTE_INDEX_RAY, PLAYER_PRIMARY_COLOR_COUNT);
             RSDK.CopyPalette(0, PLAYER_PALETTE_INDEX_RAY, 2, PLAYER_PALETTE_INDEX_RAY, PLAYER_PRIMARY_COLOR_COUNT);
+
+            RSDK.CopyPalette(0, PLAYER_PALETTE_INDEX_AMY, 1, PLAYER_PALETTE_INDEX_AMY, PLAYER_PRIMARY_COLOR_COUNT);
+            RSDK.CopyPalette(0, PLAYER_PALETTE_INDEX_AMY, 2, PLAYER_PALETTE_INDEX_AMY, PLAYER_PRIMARY_COLOR_COUNT);
 #endif
         }
 
@@ -1211,14 +1290,14 @@ bool32 Player_TryTransform(EntityPlayer *player, uint8 emeraldMasks)
         case ID_TAILS:
             for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
                 RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_TAILS + c, Player->superPalette_Tails[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
-                RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_TAILS + c, Player->superPalette_Tails[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_TAILS + c, Player->superPalette_Tails[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
             }
             break;
 
         case ID_KNUCKLES:
             for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
                 RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_KNUX + c, Player->superPalette_Knux[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
-                RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_KNUX + c, Player->superPalette_Knux[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_KNUX + c, Player->superPalette_Knux[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
             }
             break;
 
@@ -1226,14 +1305,21 @@ bool32 Player_TryTransform(EntityPlayer *player, uint8 emeraldMasks)
         case ID_MIGHTY:
             for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
                 RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
-                RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
             }
             break;
 
         case ID_RAY:
             for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
                 RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_RAY + c, Player->superPalette_Ray[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
-                RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_RAY + c, Player->superPalette_Ray[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_RAY + c, Player->superPalette_Ray[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+            }
+            break;
+
+        case ID_AMY:
+            for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
             }
             break;
 #endif
@@ -1354,24 +1440,35 @@ void Player_BlendSuperTailsColors(int32 bankID)
             break;
 
         case SUPERSTATE_SUPER:
-            if (self->superBlendState) {
+            if (self->superBlendState & 1) {
                 if (self->superBlendAmount <= 0)
-                    self->superBlendState = 0;
+                    self->superBlendState &= ~1;
                 else
                     self->superBlendAmount -= 4;
             }
             else {
-                if (self->superBlendAmount >= 256)
-                    self->superBlendState = 1;
-                else
+                if (self->superBlendAmount >= 256) {
+                    self->superBlendState |= 1;
+
+                    if (self->superBlendState == 1) {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_TAILS + c, Player->superPalette_Tails[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_TAILS + c, Player->superPalette_Tails[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                        self->superBlendState  = 2;
+                        self->superBlendAmount = 0;
+                    }
+                }
+                else {
                     self->superBlendAmount += 4;
+                }
             }
             break;
     }
 
     // Bug Details:
     // add "- 1" to endIndex calculations to fix tails' super palette overwriting an extra colour
-    RSDK.SetLimitedFade(bankID, 6, 7, self->superBlendAmount, PLAYER_PALETTE_INDEX_TAILS, (PLAYER_PALETTE_INDEX_TAILS + PLAYER_PRIMARY_COLOR_COUNT));
+    RSDK.SetLimitedFade(bankID, 6, 7, self->superBlendAmount, PLAYER_PALETTE_INDEX_TAILS, (PLAYER_PALETTE_INDEX_TAILS + PLAYER_PRIMARY_COLOR_COUNT) - 1);
 }
 void Player_BlendSuperKnuxColors(int32 bankID)
 {
@@ -1390,24 +1487,35 @@ void Player_BlendSuperKnuxColors(int32 bankID)
             break;
 
         case SUPERSTATE_SUPER:
-            if (self->superBlendState) {
+            if (self->superBlendState & 1) {
                 if (self->superBlendAmount <= 0)
-                    self->superBlendState = 0;
+                    self->superBlendState &= ~1;
                 else
                     self->superBlendAmount -= 4;
             }
             else {
-                if (self->superBlendAmount >= 256)
-                    self->superBlendState = 1;
-                else
+                if (self->superBlendAmount >= 256) {
+                    self->superBlendState |= 1;
+
+                    if (self->superBlendState == 1) {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_KNUX + c, Player->superPalette_Knux[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_KNUX + c, Player->superPalette_Knux[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                        self->superBlendState  = 2;
+                        self->superBlendAmount = 0;
+                    }
+                }
+                else {
                     self->superBlendAmount += 4;
+                }
             }
             break;
     }
 
     // Bug Details:
     // add "- 1" to endIndex calculations to fix knuckles's super palette overwriting an extra colour
-    RSDK.SetLimitedFade(bankID, 6, 7, self->superBlendAmount, PLAYER_PALETTE_INDEX_KNUX, (PLAYER_PALETTE_INDEX_KNUX + PLAYER_PRIMARY_COLOR_COUNT));
+    RSDK.SetLimitedFade(bankID, 6, 7, self->superBlendAmount, PLAYER_PALETTE_INDEX_KNUX, (PLAYER_PALETTE_INDEX_KNUX + PLAYER_PRIMARY_COLOR_COUNT) - 1);
 }
 #if MANIA_USE_PLUS
 void Player_BlendSuperMightyColors(int32 bankID)
@@ -1427,24 +1535,35 @@ void Player_BlendSuperMightyColors(int32 bankID)
             break;
 
         case SUPERSTATE_SUPER:
-            if (self->superBlendState) {
+            if (self->superBlendState & 1) {
                 if (self->superBlendAmount <= 0)
-                    self->superBlendState = 0;
+                    self->superBlendState &= ~1;
                 else
                     self->superBlendAmount -= 4;
             }
             else {
-                if (self->superBlendAmount >= 256)
-                    self->superBlendState = 1;
-                else
+                if (self->superBlendAmount >= 256) {
+                    self->superBlendState |= 1;
+
+                    if (self->superBlendState == 1) {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                        self->superBlendState  = 2;
+                        self->superBlendAmount = 0;
+                    }
+                }
+                else {
                     self->superBlendAmount += 4;
+                }
             }
             break;
     }
 
     // Bug Details:
     // add "- 1" to endIndex calculations to fix mighty's super palette messing up a skin tone colour
-    RSDK.SetLimitedFade(bankID, 6, 7, self->superBlendAmount, PLAYER_PALETTE_INDEX_MIGHTY, (PLAYER_PALETTE_INDEX_MIGHTY + PLAYER_PRIMARY_COLOR_COUNT));
+    RSDK.SetLimitedFade(bankID, 6, 7, self->superBlendAmount, PLAYER_PALETTE_INDEX_MIGHTY, (PLAYER_PALETTE_INDEX_MIGHTY + PLAYER_PRIMARY_COLOR_COUNT) - 1);
 }
 void Player_BlendSuperRayColors(int32 bankID)
 {
@@ -1463,24 +1582,82 @@ void Player_BlendSuperRayColors(int32 bankID)
             break;
 
         case SUPERSTATE_SUPER:
-            if (self->superBlendState) {
+            if (self->superBlendState & 1) {
                 if (self->superBlendAmount <= 0)
-                    self->superBlendState = 0;
+                    self->superBlendState &= ~1;
                 else
                     self->superBlendAmount -= 4;
             }
             else {
-                if (self->superBlendAmount >= 256)
-                    self->superBlendState = 1;
-                else
+                if (self->superBlendAmount >= 256) {
+                    self->superBlendState |= 1;
+
+                    if (self->superBlendState == 1) {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_RAY + c, Player->superPalette_Ray[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_RAY + c, Player->superPalette_Ray[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                        self->superBlendState  = 2;
+                        self->superBlendAmount = 0;
+                    }
+                }
+                else {
                     self->superBlendAmount += 4;
+                }
             }
             break;
     }
 
     // Bug Details:
     // add "- 1" to endIndex calculations to fix ray's super palette messing up a colour
-    RSDK.SetLimitedFade(bankID, 6, 7, self->superBlendAmount, PLAYER_PALETTE_INDEX_RAY, (PLAYER_PALETTE_INDEX_RAY + PLAYER_PRIMARY_COLOR_COUNT));
+    RSDK.SetLimitedFade(bankID, 6, 7, self->superBlendAmount, PLAYER_PALETTE_INDEX_RAY, (PLAYER_PALETTE_INDEX_RAY + PLAYER_PRIMARY_COLOR_COUNT) - 1);
+}
+void Player_BlendSuperAmyColors(int32 bankID)
+{
+    RSDK_THIS(Player);
+
+    switch (self->superState) {
+        case SUPERSTATE_NONE:
+        case SUPERSTATE_FADEIN:
+        case SUPERSTATE_FADEOUT:
+        case SUPERSTATE_DONE:
+        default:
+            if (self->superBlendAmount <= 0)
+                self->superState = SUPERSTATE_NONE;
+            else
+                self->superBlendAmount -= 4;
+            break;
+
+        case SUPERSTATE_SUPER:
+            if (self->superBlendState & 1) {
+                if (self->superBlendAmount <= 0)
+                    self->superBlendState &= ~1;
+                else
+                    self->superBlendAmount -= 4;
+            }
+            else {
+                if (self->superBlendAmount >= 256) {
+                    self->superBlendState |= 1;
+
+                    if (self->superBlendState == 1) {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                        self->superBlendState  = 2;
+                        self->superBlendAmount = 0;
+                    }
+                }
+                else {
+                    self->superBlendAmount += 4;
+                }
+            }
+            break;
+    }
+
+    // Bug Details:
+    // add "- 1" to endIndex calculations to fix Amy's super palette messing up a colour
+    RSDK.SetLimitedFade(bankID, 6, 7, self->superBlendAmount, PLAYER_PALETTE_INDEX_AMY, (PLAYER_PALETTE_INDEX_AMY + PLAYER_PRIMARY_COLOR_COUNT) - 1);
 }
 #endif
 void Player_HandleSuperForm(void)
@@ -1502,14 +1679,18 @@ void Player_HandleSuperForm(void)
                 else if (HCZSetup) {
                     if (self->superBlendState >= 2) {
                         for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
-                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_SONIC + c, Player->superPalette_Sonic_HCZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
-                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_SONIC + c, Player->superPalette_Sonic_HCZ[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_SONIC + c,
+                                                 Player->superPalette_Sonic_HCZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_SONIC + c,
+                                                 Player->superPalette_Sonic_HCZ[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
                         }
                     }
                     else {
                         for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
-                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_SONIC + c, Player->superPalette_Sonic_HCZ[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
-                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_SONIC + c, Player->superPalette_Sonic_HCZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_SONIC + c,
+                                                 Player->superPalette_Sonic_HCZ[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_SONIC + c,
+                                                 Player->superPalette_Sonic_HCZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
                         }
                     }
 
@@ -1531,14 +1712,18 @@ void Player_HandleSuperForm(void)
                 else if (CPZSetup) {
                     if (self->superBlendState >= 2) {
                         for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
-                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_SONIC + c, Player->superPalette_Sonic_CPZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
-                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_SONIC + c, Player->superPalette_Sonic_CPZ[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_SONIC + c,
+                                                 Player->superPalette_Sonic_CPZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_SONIC + c,
+                                                 Player->superPalette_Sonic_CPZ[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
                         }
                     }
                     else {
                         for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
-                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_SONIC + c, Player->superPalette_Sonic_CPZ[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
-                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_SONIC + c, Player->superPalette_Sonic_CPZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_SONIC + c,
+                                                 Player->superPalette_Sonic_CPZ[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_SONIC + c,
+                                                 Player->superPalette_Sonic_CPZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
                         }
                     }
 
@@ -1648,8 +1833,10 @@ void Player_HandleSuperForm(void)
                 }
                 else if (HCZSetup) {
                     for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
-                        RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty_HCZ[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
-                        RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty_HCZ[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_MIGHTY + c,
+                                             Player->superPalette_Mighty_HCZ[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_MIGHTY + c,
+                                             Player->superPalette_Mighty_HCZ[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
                     }
 
                     Player_BlendSuperMightyColors(1);
@@ -1661,8 +1848,10 @@ void Player_HandleSuperForm(void)
                 }
                 else if (CPZSetup) {
                     for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
-                        RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty_CPZ[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
-                        RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_MIGHTY + c, Player->superPalette_Mighty_CPZ[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_MIGHTY + c,
+                                             Player->superPalette_Mighty_CPZ[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_MIGHTY + c,
+                                             Player->superPalette_Mighty_CPZ[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
                     }
 
                     Player_BlendSuperMightyColors(2);
@@ -1708,6 +1897,84 @@ void Player_HandleSuperForm(void)
                     for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
                         RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_RAY + c, Player->superPalette_Ray[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
                         RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_RAY + c, Player->superPalette_Ray[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                    }
+                }
+                break;
+
+            case ID_AMY:
+                Player_BlendSuperAmyColors(0);
+
+                if (FarPlane) {
+                    RSDK.CopyPalette(0, PLAYER_PALETTE_INDEX_AMY, 3, PLAYER_PALETTE_INDEX_AMY, PLAYER_PRIMARY_COLOR_COUNT);
+                }
+                else if (OOZSetup) {
+                    RSDK.CopyPalette(0, PLAYER_PALETTE_INDEX_AMY, 1, PLAYER_PALETTE_INDEX_AMY, PLAYER_PRIMARY_COLOR_COUNT);
+                    RSDK.CopyPalette(0, PLAYER_PALETTE_INDEX_AMY, 2, PLAYER_PALETTE_INDEX_AMY, PLAYER_PRIMARY_COLOR_COUNT);
+                }
+                else if (HCZSetup) {
+                    if (self->superBlendState >= 2) {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_AMY + c,
+                                                 Player->superPalette_Amy_HCZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_AMY + c,
+                                                 Player->superPalette_Amy_HCZ[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                    }
+                    else {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_AMY + c,
+                                                 Player->superPalette_Amy_HCZ[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_AMY + c,
+                                                 Player->superPalette_Amy_HCZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                    }
+
+                    Player_BlendSuperAmyColors(1);
+
+                    if (self->superBlendState >= 2) {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                    }
+                    else {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                    }
+                }
+                else if (CPZSetup) {
+                    if (self->superBlendState >= 2) {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_AMY + c,
+                                                 Player->superPalette_Amy_CPZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_AMY + c,
+                                                 Player->superPalette_Amy_CPZ[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                    }
+                    else {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_AMY + c,
+                                                 Player->superPalette_Amy_CPZ[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_AMY + c,
+                                                 Player->superPalette_Amy_CPZ[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                    }
+
+                    Player_BlendSuperAmyColors(2);
+
+                    if (self->superBlendState >= 2) {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(2 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
+                    }
+                    else {
+                        for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                            RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                            RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                        }
                     }
                 }
                 break;
@@ -1757,6 +2024,15 @@ void Player_HandleSuperForm(void)
 #if MANIA_USE_PLUS
             case ID_MIGHTY: self->stateAbility = Player_JumpAbility_Mighty; break;
             case ID_RAY: self->stateAbility = Player_JumpAbility_Ray; break;
+            case ID_AMY:
+                self->stateAbility = Player_JumpAbility_Amy;
+                for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
+                    RSDK.SetPaletteEntry(6, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(0 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                    RSDK.SetPaletteEntry(7, PLAYER_PALETTE_INDEX_AMY + c, Player->superPalette_Amy[(1 * PLAYER_PRIMARY_COLOR_COUNT) + c]);
+                }
+                self->superBlendAmount = 256;
+                self->superBlendState  = 1;
+                break;
 #endif
             default: break;
         }
@@ -2325,8 +2601,10 @@ bool32 Player_CheckCollisionBox(EntityPlayer *player, void *e, Hitbox *entityHit
                 // a solid object on the right doesn't count as colliding, while standing on the left does Fix (idk why you'd want to): just place a
                 // check to make sure player->state isn't Player_State_Spindash here (example fix in the line below, only the velocity needs to be
                 // checked for to fix the bug) if (player->state != Player_State_Spindash)
-                player->groundVel = -0x8000;
-                player->position.x &= 0xFFFF0000;
+                if (player->state != Player_State_Spindash) {
+                    player->groundVel = -0x8000;
+                    player->position.x &= 0xFFFF0000;
+                }
             }
             return C_LEFT;
 
@@ -2426,30 +2704,7 @@ bool32 Player_CheckAttacking(EntityPlayer *player, void *e)
         case ID_SONIC: attacking |= anim == ANI_DROPDASH; break;
 #if MANIA_USE_PLUS
         case ID_MIGHTY: attacking |= anim == ANI_HAMMERDROP; break;
-#endif
-        case ID_TAILS:
-            if (!attacking && entity) {
-                attacking = anim == ANI_FLY || anim == ANI_FLY_TIRED || anim == ANI_FLY_LIFT;
-                if (player->position.y <= entity->position.y)
-                    return false;
-            }
-            break;
-        case ID_KNUCKLES: attacking |= anim == ANI_GLIDE || anim == ANI_GLIDE_SLIDE; break;
-        default: break;
-    }
-
-    return attacking;
-}
-// This is identical to Player_CheckAttacking, except it's not checking for the player invincible timer.
-bool32 Player_CheckAttackingNoInvTimer(EntityPlayer *player, void *e)
-{
-    Entity *entity   = (Entity *)e;
-    int32 anim       = player->animator.animationID;
-    bool32 attacking = anim == ANI_JUMP || anim == ANI_SPINDASH;
-    switch (player->characterID) {
-        case ID_SONIC: attacking |= anim == ANI_DROPDASH; break;
-#if MANIA_USE_PLUS
-        case ID_MIGHTY: attacking |= anim == ANI_HAMMERDROP; break;
+        case ID_AMY: attacking |= anim == 49 || anim == 50 || anim == 52; break;
 #endif
         case ID_TAILS:
             if (!attacking && entity) {
@@ -2521,6 +2776,7 @@ bool32 Player_CheckBadnikBreak(EntityPlayer *player, void *e, bool32 destroy)
                 case ID_KNUCKLES: characterID = 3; break;
 #if MANIA_USE_PLUS
                 case ID_MIGHTY: characterID = 4; break;
+                case ID_AMY: characterID = 6; break;
 #endif
                 default: characterID = 0;
 #if MANIA_USE_PLUS
@@ -2640,6 +2896,19 @@ bool32 Player_CheckBossHit(EntityPlayer *player, void *e)
                 if (player->velocity.y < -0x40000)
                     player->velocity.y = -0x40000;
             }
+            if (player->state == Player_State_AmyHeliHammer_Left || player->state == Player_State_AmyHeliHammer_Right) {
+                player->state = Player_State_Air;
+                RSDK.SetSpriteAnimation(player->aniFrames, 51, &player->animator, false, 0);
+                if (player->velocity.y < -0x40000)
+                    player->velocity.y = -0x40000;
+            }
+
+            if (player->characterID == ID_AMY && player->animator.animationID == 50) {
+                player->state = Player_State_Air;
+                RSDK.SetSpriteAnimation(player->aniFrames, 51, &player->animator, false, 0);
+                if (player->velocity.y < -0x40000)
+                    player->velocity.y = -0x40000;
+            }
 #endif
         }
 
@@ -2755,6 +3024,7 @@ void Player_UpdatePhysicsState(EntityPlayer *entity)
 #if MANIA_USE_PLUS
         case ID_MIGHTY: tablePtr = Player->mightyPhysicsTable; break;
         case ID_RAY: tablePtr = Player->rayPhysicsTable; break;
+        case ID_AMY: tablePtr = Player->mightyPhysicsTable; break;
 #endif
     }
 
@@ -2903,6 +3173,20 @@ void Player_HandleIdleAnimation(void)
             }
             else if (self->animator.animationID == ANI_BORED_1) {
                 if (self->animator.frameID == 55)
+                    self->timer = 0;
+            }
+            else {
+                RSDK.SetSpriteAnimation(self->aniFrames, ANI_BORED_1, &self->animator, false, 0);
+            }
+            break;
+
+        case ID_AMY:
+            if (self->timer < 240) {
+                self->timer++;
+                RSDK.SetSpriteAnimation(self->aniFrames, ANI_IDLE, &self->animator, false, 0);
+            }
+            else if (self->animator.animationID == ANI_BORED_1) {
+                if (self->animator.frameID == 35)
                     self->timer = 0;
             }
             else {
@@ -3348,7 +3632,17 @@ void Player_Action_Spindash(void)
     dust->drawGroup = self->drawGroup;
 
     RSDK.SetSpriteAnimation(self->aniFrames, ANI_SPINDASH, &self->animator, true, 0);
-    self->state          = Player_State_Spindash;
+    self->state = Player_State_Spindash;
+    self->abilityTimer   = 0;
+    self->spindashCharge = 0;
+    RSDK.PlaySfx(Player->sfxCharge, false, 255);
+}
+void Player_Action_Spindash_CD(void)
+{
+    RSDK_THIS(Player);
+
+    RSDK.SetSpriteAnimation(self->aniFrames, ANI_JUMP_GROUND, &self->animator, true, 0);
+    self->state = Player_State_Spindash_CD;
     self->abilityTimer   = 0;
     self->spindashCharge = 0;
     RSDK.PlaySfx(Player->sfxCharge, false, 255);
@@ -3363,6 +3657,76 @@ void Player_Action_Peelout(void)
     self->abilityTimer   = 0;
     self->spindashCharge = 0;
     RSDK.PlaySfx(Player->sfxPeelCharge, false, 255);
+}
+
+// The Feburary 27th update completely removed the Ground Hammer move. However, if you still want to use it, you can enable the
+// "ESA_ENABLE_HAMMERWHACK" flag in Game.h to re-enable it. I cannot guarantee 100% compatibility with this though, especially as more updates for Extra Slot Amy are
+// released. Do not report bugs in regards to this, as I will not be updating this code after the late-Feburary update. If there's issues with it, fix it yourself.
+void Player_Action_HammerWhack(void)
+{
+#if ESA_ENABLE_HAMMERWHACK
+    RSDK_THIS(Player);
+
+    self->state          = Player_State_AmyHammer;
+    self->timer          = 0;
+    self->abilityTimer   = 0;
+    self->spindashCharge = 0;
+	
+	RSDK.SetSpriteAnimation(self->aniFrames, 49, &self->animator, false, 0);
+	self->animator.speed = 10;
+#endif
+}
+
+void Player_Action_TallJump(void)
+{
+    RSDK_THIS(Player);
+
+    self->controlLock     = 0;
+    self->onGround        = true;
+    self->nextAirState    = 0x0;
+    int32 hammeranimation = self->animator.animationID;
+    int32 hammerframe     = self->animator.frameID;
+    int32 spinning        = false;
+
+    if (hammeranimation == 49) { // if the animation ID is 49, proceed
+        if (self->isChibi ? hammerframe == 4 : hammerframe == 6) {  // if the frame ID is equal to or greater than 6 (7 w/o indexing), proceed
+            self->onGround = false;
+            spinning       = true;
+            if (self->collisionMode == CMODE_FLOOR)
+                self->position.y += self->jumpOffset;
+
+            int32 jumpForce  = self->gravityStrength + self->jumpStrength;
+            self->velocity.x = (self->groundVel * RSDK.Cos256(self->angle) + jumpForce * RSDK.Sin256(self->angle)) >> 8;
+            self->velocity.y = ((self->groundVel * RSDK.Sin256(self->angle) - jumpForce * RSDK.Cos256(self->angle)) >> 8) * 1.6; // velocity.y multiplied by 1.6 for Amy's Hammer Jump
+            RSDK.PlaySfx(Player->sfxAmyHammer, false, 255); // play Hammer sound
+
+            if (self->camera) {
+                self->camera->disableYOffset = true;
+                self->camera->offset.y       = 0x200000;
+            }
+
+            RSDK.SetSpriteAnimation(self->aniFrames, 50, &self->animator, false, 0); // Hammer Spin animation
+            self->animator.speed   = 100;
+            self->applyJumpCap     = true;
+            self->jumpAbilityState = 1;
+            self->nextAirState     = Player_State_TallJump;
+            self->state            = Player_State_TallJump;
+            Player_State_Air();
+            Player_State_TallJump();
+        }
+    }
+}
+
+void Player_State_TallJump(void)
+{
+    RSDK_THIS(Player);
+    Player_State_Air();
+    if (self->velocity.y > 0) {
+
+        RSDK.SetSpriteAnimation(self->aniFrames, 51, &self->animator, false, 0);
+        self->animator.speed = 64;
+        self->state          = Player_State_Air;
+    }
 }
 #if MANIA_USE_PLUS
 bool32 Player_SwapMainPlayer(bool32 forceSwap)
@@ -3410,9 +3774,9 @@ bool32 Player_SwapMainPlayer(bool32 forceSwap)
                 destroyEntity(ice);
         }
     }
-    RSDK.CopyEntity(&Zone->entityStorage[0], leader, false);
+    RSDK.CopyEntity(Zone->entityStorage, leader, false);
     RSDK.CopyEntity(leader, sidekick, false);
-    RSDK.CopyEntity(sidekick, &Zone->entityStorage[0], false);
+    RSDK.CopyEntity(sidekick, (Entity *)Zone->entityStorage, false);
 
     sidekick->state       = Player_State_Air;
     self->controllerID    = sidekick->controllerID;
@@ -3429,11 +3793,6 @@ bool32 Player_SwapMainPlayer(bool32 forceSwap)
     self->hyperRing       = sidekick->hyperRing;
     self->playerID        = sidekick->playerID;
     self->scrollDelay     = 0;
-    // Bug Details:
-    // This line assumes the player always has a camera assigned to them
-    // small problem though-- PhantomRider steals P1's camera!!
-    // this will cause a null pointer dereference for the camera and will crash the game
-    // To fix this crash, add a self->camera check right before this line
     self->camera->state   = Camera_State_FollowXY;
     Player_UpdatePhysicsState(self);
 
@@ -3841,29 +4200,58 @@ void Player_State_Ground(void)
 
         Player_HandleGroundAnimation();
 
-        if (self->jumpPress) {
-            Player_Action_Jump(self);
-            self->timer = 0;
-        }
-        else {
-            if (self->groundVel) {
-                int32 minRollVel = self->state == Player_State_Crouch ? 0x11000 : 0x8800;
-                if (abs(self->groundVel) >= minRollVel && !self->left && !self->right && self->down) {
-                    Player_Action_Roll();
-                    RSDK.PlaySfx(Player->sfxRoll, false, 255);
+        RSDKControllerState *controller = &ControllerInfo[self->controllerID];
+
+        if (self->characterID == ID_AMY) {
+            if (globals->medalMods & MEDAL_AMYCDR) {
+                if (self->jumpPress) {
+                    Player_Action_Jump(self);
+                    self->timer = 0;
                 }
             }
-            else if (((self->angle < 0x20 || self->angle > 0xE0) && !self->collisionMode) || (self->invertGravity && self->angle == 0x80)) {
-                if (self->up) {
-                    RSDK.SetSpriteAnimation(self->aniFrames, ANI_LOOK_UP, &self->animator, true, 1);
-                    self->timer = 0;
-                    self->state = Player_State_LookUp;
+            else {
+#if ESA_ENABLE_HAMMERWHACK
+				if (ControllerInfo[self->controllerID].keyB.press)
+					StateMachine_Run(self->stateHammerHit);
+                else if (self->jumpPress) {
+#else
+                if (self->jumpPress) {
+#endif
+					if (!self->up) {
+						Player_Action_Jump(self);
+						self->timer = 0;
+					}
+					else {
+						RSDK.SetSpriteAnimation(self->aniFrames, 49, &self->animator, true, 0);
+						self->state = Player_Action_TallJump;
+					}
                 }
-                else if (self->down) {
-                    RSDK.SetSpriteAnimation(self->aniFrames, ANI_CROUCH, &self->animator, true, 1);
-                    self->timer = 0;
-                    self->state = Player_State_Crouch;
-                }
+            }
+        }
+        else {
+            if (self->jumpPress && self->state != Player_State_LookUp) {
+                Player_Action_Jump(self);
+                self->timer = 0;
+            }
+        }
+        
+        if (self->groundVel) {
+            int32 minRollVel = self->state == Player_State_Crouch ? 0x11000 : 0x8800;
+            if (abs(self->groundVel) >= minRollVel && !self->left && !self->right && self->down) {
+                Player_Action_Roll();
+                RSDK.PlaySfx(Player->sfxRoll, false, 255);
+            }
+        }
+        else if (((self->angle < 0x20 || self->angle > 0xE0) && !self->collisionMode) || (self->invertGravity && self->angle == 0x80)) {
+            if (self->up) {
+                RSDK.SetSpriteAnimation(self->aniFrames, ANI_LOOK_UP, &self->animator, true, 1);
+                self->timer = 0;
+                self->state = Player_State_LookUp;
+            }
+            else if (self->down) {
+                RSDK.SetSpriteAnimation(self->aniFrames, ANI_CROUCH, &self->animator, true, 1);
+                self->timer = 0;
+                self->state = Player_State_Crouch;
             }
         }
     }
@@ -4026,13 +4414,13 @@ void Player_State_TubeAirRoll(void)
 void Player_State_LookUp(void)
 {
     RSDK_THIS(Player);
-
     if (self->invertGravity)
         self->rotation = 0x80;
 
     Player_Gravity_False();
 
     self->nextAirState = Player_State_Air;
+    self->nextGroundState = 0x0;
 
     if (self->up) {
         self->left  = false;
@@ -4057,19 +4445,28 @@ void Player_State_LookUp(void)
                     self->camera->lookPos.y -= 2;
             }
         }
-
+        
         if (self->jumpPress) {
-            if (self->statePeelout) {
-                StateMachine_Run(self->statePeelout);
-            }
-            else {
-                Player_Action_Jump(self);
+			if (self->characterID == ID_AMY) {
+				if (globals->medalMods & MEDAL_AMYCDR)
+					Player_Action_Jump(self);
+				else {
+					RSDK.SetSpriteAnimation(self->aniFrames, 49, &self->animator, true, 0);
+					self->state = Player_Action_TallJump;
+				}
+			}
+			else {
+           		if (globals->medalMods & MEDAL_PEELOUT) {
+					if (self->statePeelout)
+               			StateMachine_Run(self->statePeelout);
+				}
+				else {
+                	Player_Action_Jump(self);
+            	}
             }
         }
     }
     else {
-        Player_HandleGroundMovement();
-
         self->animator.speed = 64;
 
         if (self->animator.frameID == 0 || self->left || self->right)
@@ -4115,7 +4512,14 @@ void Player_State_Crouch(void)
         }
 
         if (self->jumpPress) {
-            Player_Action_Spindash();
+            if (self->characterID == ID_AMY) {
+                if (globals->medalMods & MEDAL_AMYCDR)
+                    Player_Action_Spindash_CD();
+                else
+                    Player_Action_Spindash();
+            }
+            else
+                Player_Action_Spindash();
         }
     }
     else {
@@ -4123,9 +4527,6 @@ void Player_State_Crouch(void)
 
         if (self->animator.frameID == 0 || self->left || self->right)
             self->state = Player_State_Ground;
-
-        if (self->jumpPress)
-            Player_Action_Jump(self);
     }
 }
 void Player_State_Spindash(void)
@@ -4135,24 +4536,47 @@ void Player_State_Spindash(void)
     float chargeSpeeds[13] = { 1.0f,       1.0614005f, 1.125531f,  1.1926451f, 1.2630343f, 1.3370349f, 1.4150375f,
                                1.4974997f, 1.5849625f, 1.6780719f, 1.7776076f, 1.8845228f, 2.00000000f };
 
-    if (self->jumpPress) {
-        self->abilityTimer += 0x20000;
+    if (self->characterID == ID_AMY) {
+        if (self->jumpPress) {
+            self->abilityTimer += 0x20000;
 
-        if (self->abilityTimer > 0x90000)
-            self->abilityTimer = 0x90000;
+            if (self->abilityTimer > 0x90000)
+                self->abilityTimer = 0x90000;
 
-        if (self->spindashCharge < 12)
-            self->spindashCharge++;
+            if (self->spindashCharge < 12)
+                self->spindashCharge++;
 
-        if (self->spindashCharge < 0)
-            self->spindashCharge = 0;
+            if (self->spindashCharge < 0)
+                self->spindashCharge = 0;
 
-        RSDK.SetSpriteAnimation(self->aniFrames, ANI_SPINDASH, &self->animator, true, 0);
-        int32 channel = RSDK.PlaySfx(Player->sfxCharge, false, 255);
-        RSDK.SetChannelAttributes(channel, 1.0, 0.0, chargeSpeeds[self->spindashCharge]);
+            RSDK.SetSpriteAnimation(self->aniFrames, ANI_SPINDASH, &self->animator, true, 0);
+            int32 channel = RSDK.PlaySfx(Player->sfxCharge, false, 255);
+            RSDK.SetChannelAttributes(channel, 1.0, 0.0, chargeSpeeds[self->spindashCharge]);
+        }
+        else {
+            self->abilityTimer -= self->abilityTimer >> 5;
+        }
     }
     else {
-        self->abilityTimer -= self->abilityTimer >> 5;
+        if (self->jumpPress) {
+            self->abilityTimer += 0x20000;
+
+            if (self->abilityTimer > 0x90000)
+                self->abilityTimer = 0x90000;
+
+            if (self->spindashCharge < 12)
+                self->spindashCharge++;
+
+            if (self->spindashCharge < 0)
+                self->spindashCharge = 0;
+
+            RSDK.SetSpriteAnimation(self->aniFrames, ANI_SPINDASH, &self->animator, true, 0);
+            int32 channel = RSDK.PlaySfx(Player->sfxCharge, false, 255);
+            RSDK.SetChannelAttributes(channel, 1.0, 0.0, chargeSpeeds[self->spindashCharge]);
+        }
+        else {
+            self->abilityTimer -= self->abilityTimer >> 5;
+        }
     }
 
     if (!self->down) {
@@ -4237,9 +4661,9 @@ void Player_State_Peelout(void)
     }
     else if (self->abilityTimer < self->minDashVelocity) {
         if (self->animator.animationID == ANI_DASH || self->animator.animationID == ANI_RUN)
-            RSDK.SetSpriteAnimation(self->aniFrames, ANI_RUN, &self->animator, false, 0);
-        else
             RSDK.SetSpriteAnimation(self->aniFrames, ANI_RUN, &self->animator, false, 1);
+        else
+            RSDK.SetSpriteAnimation(self->aniFrames, ANI_RUN, &self->animator, false, 0);
 
         self->animator.speed = (self->abilityTimer >> 12) + 96;
         if (self->animator.speed > 0x200)
@@ -4249,9 +4673,9 @@ void Player_State_Peelout(void)
     }
     else {
         if (self->animator.animationID == ANI_DASH || self->animator.animationID == ANI_RUN)
-            RSDK.SetSpriteAnimation(self->aniFrames, ANI_DASH, &self->animator, false, 0);
-        else
             RSDK.SetSpriteAnimation(self->aniFrames, ANI_DASH, &self->animator, false, 1);
+        else
+            RSDK.SetSpriteAnimation(self->aniFrames, ANI_DASH, &self->animator, false, 0);
 
         self->minDashVelocity = 0xB8000;
     }
@@ -5090,7 +5514,7 @@ void Player_State_KnuxWallClimb(void)
             }
 
             self->velocity.y = -0x38000;
-            if (self->underwater == true) {
+            if (self->underwater) {
                 self->velocity.x >>= 1;
                 self->velocity.y >>= 1;
                 self->groundVel >>= 1;
@@ -5142,7 +5566,22 @@ void Player_State_KnuxWallClimb(void)
             if (RSDK.ObjectTileCollision(self, self->collisionLayers, CMODE_ROOF, self->collisionPlane, roofX, roofY, true))
                 self->velocity.y = 0;
 
-            if (!collidedHigh) {
+            if (collidedHigh && collidedLow) {
+                if (!self->velocity.y)
+                    RSDK.SetSpriteAnimation(self->aniFrames, ANI_CLIMB_IDLE, &self->animator, false, 0);
+                else if (self->velocity.y > 0)
+                    RSDK.SetSpriteAnimation(self->aniFrames, ANI_CLIMB_DOWN, &self->animator, false, 0);
+                else if (self->velocity.y < 0)
+                    RSDK.SetSpriteAnimation(self->aniFrames, ANI_CLIMB_UP, &self->animator, false, 0);
+
+                self->velocity.y = 0;
+            }
+            else if (collidedHigh) {
+                RSDK.SetSpriteAnimation(self->aniFrames, ANI_GLIDE_DROP, &self->animator, false, 2);
+                self->velocity.y = 0;
+                self->state      = Player_State_KnuxGlideDrop;
+            }
+            else if (collidedLow) {
                 self->position.y &= 0xFFF00000;
                 if (self->isChibi)
                     self->position.y -= 0x10000;
@@ -5155,21 +5594,6 @@ void Player_State_KnuxWallClimb(void)
                 self->timer          = 1;
                 self->tileCollisions = TILECOLLISION_NONE;
                 self->velocity.y     = 0;
-            }
-            else if (!collidedLow) {
-                RSDK.SetSpriteAnimation(self->aniFrames, ANI_GLIDE_DROP, &self->animator, false, 2);
-                self->velocity.y = 0;
-                self->state      = Player_State_KnuxGlideDrop;
-            }
-            else {
-                if (!self->velocity.y)
-                    RSDK.SetSpriteAnimation(self->aniFrames, ANI_CLIMB_IDLE, &self->animator, false, 0);
-                else if (self->velocity.y > 0)
-                    RSDK.SetSpriteAnimation(self->aniFrames, ANI_CLIMB_DOWN, &self->animator, false, 0);
-                else if (self->velocity.y < 0)
-                    RSDK.SetSpriteAnimation(self->aniFrames, ANI_CLIMB_UP, &self->animator, false, 0);
-
-                self->velocity.y = 0;
             }
         }
     }
@@ -5550,6 +5974,93 @@ void Player_State_RayGlide(void)
     if (RSDK.ObjectTileCollision(self, self->collisionLayers, CMODE_ROOF, self->collisionPlane, 0, -TO_FIXED(16), false))
         self->abilitySpeed = 0;
 }
+
+void Player_State_AmyHeliHammer_Left(void)
+{
+    RSDK_THIS(Player);
+    Player_HandleAirFriction();
+
+    if (self->onGround) {
+        self->state = Player_State_Ground;
+    }
+    else {
+        if (self->jumpHold) {
+            if (self->velocity.x < -0x10000)
+                self->abilitySpeed = 0x1300;
+            if (self->velocity.x <= 0) {
+                if (self->abilityValue >= 60)
+                    self->abilitySpeed = 0x1300;
+                else
+                    self->abilityValue++;
+            }
+
+            if (!RSDK.IsSfxPlaying(Player->sfxAmyHammerFly)) {
+                RSDK.PlaySfx(Player->sfxAmyHammerFly, false, 0xFF);
+            }
+        }
+        else {
+            RSDK.SetSpriteAnimation(self->aniFrames, ANI_JUMP, &self->animator, false, 0);
+            RSDK.StopSfx(Player->sfxAmyHammerFly);
+            self->state = Player_State_Air;
+        }
+    }
+
+    self->velocity.y += self->abilitySpeed;
+}
+
+void Player_State_AmyHeliHammer_Right(void)
+{
+    RSDK_THIS(Player);
+    Player_HandleAirFriction();
+
+    if (self->onGround) {
+        self->state = Player_State_Ground;
+    }
+    else {
+        if (self->jumpHold) {
+            if (self->velocity.x > -0x10000)
+                self->abilitySpeed = 0x1300;
+            if (self->velocity.x <= 0) {
+                if (self->abilityValue >= 60)
+                    self->abilitySpeed = 0x1300;
+                else
+                    self->abilityValue++;
+            }
+
+            if (!RSDK.IsSfxPlaying(Player->sfxAmyHammerFly)) {
+                RSDK.PlaySfx(Player->sfxAmyHammerFly, false, 0xFF);
+            }
+        }
+        else {
+            RSDK.SetSpriteAnimation(self->aniFrames, ANI_JUMP, &self->animator, false, 0);
+            RSDK.StopSfx(Player->sfxAmyHammerFly);
+            self->state = Player_State_Air;
+        }
+    }
+    self->velocity.y += self->abilitySpeed;
+}
+
+// The Feburary 27th update completely removed the Ground Hammer move. However, if you still want to use it, you can enable the
+// "ESA_ENABLE_HAMMERWHACK" flag in Game.h to re-enable it. I cannot guarantee 100% compatibility with this though, especially as more updates for Extra Slot Amy are
+// released. Do not report bugs in regards to this, as I will not be updating this code after the late-Feburary update. If there's issues with it, fix it yourself.
+void Player_State_AmyHammer(void)
+{
+#if ESA_ENABLE_HAMMERWHACK
+    RSDK_THIS(Player);
+    int32 hammeranim = self->animator.frameID;
+
+    if (hammeranim == 7)
+        RSDK.PlaySfx(Player->sfxAmyHammer, false, 255);
+	else if (hammeranim == 12) {
+		if (self->onGround)
+			self->state = Player_State_Ground;
+		else {
+			self->state = Player_State_Air;
+			RSDK.SetSpriteAnimation(self->aniFrames, ANI_AIR_WALK, &self->animator, false, 0);
+		}
+	}
+#endif
+}
 #endif
 void Player_State_FlyToPlayer(void)
 {
@@ -5560,7 +6071,7 @@ void Player_State_FlyToPlayer(void)
         leader = RSDK_GET_ENTITY(SLOT_PLAYER1, Player);
 #if MANIA_USE_PLUS
     else
-        leader = (EntityPlayer *)&Zone->entityStorage[1];
+        leader = (EntityPlayer *)Zone->entityStorage[1];
 #endif
 
     Player->respawnTimer = 0;
@@ -5597,6 +6108,13 @@ void Player_State_FlyToPlayer(void)
 
         case ID_KNUCKLES:
             RSDK.SetSpriteAnimation(self->aniFrames, ANI_GLIDE, &self->animator, false, 0);
+            self->scale.x = 0x200;
+            self->scale.y = 0x200;
+            self->drawFX &= ~FX_SCALE;
+            break;
+
+        case ID_AMY: 
+            RSDK.SetSpriteAnimation(self->aniFrames, 52, &self->animator, false, 0);
             self->scale.x = 0x200;
             self->scale.y = 0x200;
             self->drawFX &= ~FX_SCALE;
@@ -5729,7 +6247,7 @@ void Player_State_ReturnToPlayer(void)
         leader = RSDK_GET_ENTITY(SLOT_PLAYER1, Player);
 #if MANIA_USE_PLUS
     else
-        leader = (EntityPlayer *)&Zone->entityStorage[1];
+        leader = (EntityPlayer *)Zone->entityStorage[1];
 #endif
 
     RSDK.SetSpriteAnimation(self->aniFrames, ANI_JUMP, &self->animator, false, 0);
@@ -5872,6 +6390,7 @@ void Player_FinishedReturnToPlayer(EntityPlayer *player, EntityPlayer *leader)
 #if MANIA_USE_PLUS
             case ID_MIGHTY: player->aniFrames = Player->mightyFrames; break;
             case ID_RAY: player->aniFrames = Player->rayFrames; break;
+            case ID_AMY: player->aniFrames = Player->amyFrames; break;
 #endif
         }
 
@@ -6014,6 +6533,7 @@ void Player_State_Victory(void)
                     self->onGround = false;
                 }
                 break;
+            case ID_AMY: self->groundVel = 0; break;
 
 #if MANIA_USE_PLUS
             case ID_MIGHTY:
@@ -6387,6 +6907,147 @@ void Player_SfxUpdate_RaySwoop(int32 sfxID)
 }
 #endif
 
+void Player_JumpAbility_Amy(void)
+{
+    RSDK_THIS(Player);
+    self->timer = 0;
+
+    if (self->jumpPress && self->jumpAbilityState == 1
+        && (self->stateInput != Player_Input_P2_AI
+            || (self->up
+#if MANIA_USE_PLUS
+                && globals->gameMode != MODE_ENCORE
+#endif
+                ))
+#if GAME_VERSION == VER_100
+        && !Player_TryTransform(self, SaveGame->saveRAM->chaosEmeralds)
+#endif
+    ) {
+        if (globals->medalMods & MEDAL_AMYCDR) {
+            self->state = Player_State_AmyDoubleJump;
+        }
+        else {
+            if (!self->invertGravity) {
+                self->jumpAbilityState = 0;
+                self->abilitySpeed     = 0x1300;
+
+                if (self->velocity.y < 0)
+                    self->velocity.y = 0;
+
+                if (self->direction) {
+                    self->state      = Player_State_AmyHeliHammer_Left;
+                    self->velocity.x = (self->velocity.x - 0x15000);
+                    self->timer      = 0x100;
+                }
+                else {
+                    self->state      = Player_State_AmyHeliHammer_Right;
+                    self->velocity.x = (self->velocity.x + 0x15000);
+                    self->timer      = 0;
+                }
+
+                self->nextGroundState = StateMachine_None;
+                self->nextAirState    = StateMachine_None;
+                RSDK.SetSpriteAnimation(self->aniFrames, ANI_HELI_HAMMER, &self->animator, false, 0);
+            }
+        }
+    }
+#if GAME_VERSION != VER_100
+    else if (ControllerInfo[self->controllerID].keyY.press)
+        Player_TryTransform(self, SaveGame->saveRAM->collectedEmeralds);
+#endif
+}
+void Player_State_AmyDoubleJump(void)
+{
+    RSDK_THIS(Player);
+    self->timer = 0;
+
+    self->controlLock = 0;
+    bool32 dJump      = self->jumpAbilityState;
+
+    if (dJump == 1) {
+        int32 jumpForce        = self->gravityStrength + self->jumpStrength;
+        self->velocity.x       = (self->groundVel * RSDK.Cos256(self->angle) + jumpForce * RSDK.Sin256(self->angle)) >> 8;
+        self->velocity.y       = ((self->groundVel * RSDK.Sin256(self->angle) - jumpForce * RSDK.Cos256(self->angle)) >> 8) * 0.6;
+        self->jumpAbilityState = 0;
+
+        RSDK.SetSpriteAnimation(self->aniFrames, ANI_JUMP, &self->animator, false, 0);
+        self->animator.speed = ((abs(self->groundVel) * 0xF0) / 0x60000) + 0x30;
+
+        if (self->animator.speed > 0xF0)
+            self->animator.speed = 0xF0;
+
+        self->angle        = 0;
+        self->skidding     = 0;
+        self->applyJumpCap = true;
+
+        RSDK.PlaySfx(Player->sfxJump, false, 255);
+        self->state = Player_State_Air;
+    }
+#if GAME_VERSION != VER_100
+    else if (ControllerInfo[self->controllerID].keyY.press)
+        Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+#endif
+}
+
+void Player_State_Spindash_CD(void)
+{
+    RSDK_THIS(Player);
+
+    float chargeTimes[13]       = { 2.46f, 4.92f, 7.38f, 9.84f, 12.30f, 14.76f, 17.22f, 19.68f, 22.14f, 24.60f, 27.06f, 29.52f, 31.98f };
+    int32 averageSpeedperCharge = 0x7943;
+    int32 frameToSpeedRatio     = 0x2813;
+    // ^^ written-down calculations. does nothing; exists only for future reference ^^
+
+    self->timer = 0;
+
+    if (self->abilityTimer < 0x112520)
+        self->abilityTimer += 0x3516; // 1.599715606114469
+    
+    if (self->spindashCharge < 32)
+        self->spindashCharge += 1;
+    
+    RSDK.SetSpriteAnimation(self->aniFrames, ANI_JUMP_GROUND, &self->animator, false, 0);
+    self->animator.speed = 120;
+    
+    if (self->spindashCharge == 32) {
+        self->spindashCharge = 33;
+        EntityDust *dust = CREATE_ENTITY(Dust, self, self->position.x, self->position.y);
+        RSDK.SetSpriteAnimation(Dust->aniFrames, 1, &dust->animator, true, 0);
+        dust->state      = Dust_State_SpinDash_CD;
+        dust->drawGroup  = self->drawGroup;
+    }
+
+    if (self->spindashCharge < 0) // this probably isn't needed, but keeping it here just to be safe
+        self->spindashCharge = 0;
+
+    if (!self->down) {
+        RSDK.SetSpriteAnimation(self->aniFrames, ANI_JUMP, &self->animator, false, 0);
+
+        if (self->camera && !Zone->autoScrollSpeed) {
+            self->scrollDelay   = 15;
+            self->camera->state = Camera_State_FollowY;
+        }
+
+        int32 vel = 0;
+        if (self->superState == SUPERSTATE_SUPER)
+            vel = (((uint32)self->abilityTimer >> 1) & 0x7FFF8000) + 0x6E050;
+        else
+            vel = (((uint32)self->abilityTimer >> 1) & 0x7FFF8000) + 0x31994;
+
+        if (self->direction != FLIP_NONE)
+            self->groundVel = -vel;
+        else
+            self->groundVel = vel;
+
+        RSDK.StopSfx(Player->sfxCharge);
+        RSDK.PlaySfx(Player->sfxRelease, false, 0xFF);
+
+        RSDK.SetSpriteAnimation(self->aniFrames, ANI_JUMP, &self->animator, false, 0);
+
+        self->pushing = 0;
+        self->state   = Player_State_Roll;
+    }
+}
 void Player_Input_P1(void)
 {
     RSDK_THIS(Player);
@@ -6417,6 +7078,7 @@ void Player_Input_P1(void)
                 self->left  = false;
                 self->right = false;
             }
+            
             self->jumpPress = controller->keyA.press || controller->keyB.press || controller->keyC.press || controller->keyX.press;
             self->jumpHold  = controller->keyA.down || controller->keyB.down || controller->keyC.down || controller->keyX.down;
 
@@ -6542,7 +7204,8 @@ void Player_Input_P2_AI(void)
 {
     RSDK_THIS(Player);
 
-    EntityPlayer *leader = RSDK_GET_ENTITY(SLOT_PLAYER1, Player);
+    EntityPlayer *leader            = RSDK_GET_ENTITY(SLOT_PLAYER1, Player);
+    RSDKControllerState *controller = &ControllerInfo[self->controllerID];
     Player_Input_P2_Delay();
 
     if (self->state == Player_State_TailsFlight && leader->state == Player_State_FlyCarried) {
@@ -6552,6 +7215,8 @@ void Player_Input_P2_AI(void)
         self->right     = leader->right;
         self->jumpHold  = leader->jumpHold;
         self->jumpPress = leader->jumpPress;
+        controller->keyA.press = leader->jumpPress;
+        controller->keyB.press = leader->jumpPress;
     }
     else if (leader->classID == Player->classID && leader->state != Player_State_FlyCarried) {
         int32 leaderPos = Player->targetLeaderPosition.x;
@@ -6589,16 +7254,17 @@ void Player_Input_P2_AI(void)
 
         uint8 autoJump = 0;
         if (self->animator.animationID == ANI_PUSH) {
-            ++Player->autoJumpTimer;
             if (leader->direction == self->direction && leader->animator.animationID == ANI_PUSH)
                 Player->autoJumpTimer = 0;
-
-            autoJump = Player->autoJumpTimer < 30 ? 1 : 0;
+            else
+                autoJump = ++Player->autoJumpTimer < 30 ? 1 : 0;
         }
         else {
             if (self->position.y - Player->targetLeaderPosition.y <= 0x200000) {
                 Player->autoJumpTimer = 0;
-                autoJump = 2; // Skip autoJump
+                if (self->controlLock > 0 && abs(self->groundVel) < 0x8000)
+                    self->stateInput = Player_Input_AI_SpindashPt1;
+                autoJump = 2;
             }
             else {
                 ++Player->autoJumpTimer;
@@ -6731,7 +7397,7 @@ void Player_Input_P2_Player(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Player_EditorDraw(void)
 {
     RSDK_THIS(Player);
@@ -6753,6 +7419,7 @@ void Player_EditorLoad(void)
     RSDK_ENUM_VAR("Sonic & Knuckles", PLAYER_CHAR_SONIC_KNUX);
     RSDK_ENUM_VAR("Tails & Knuckles", PLAYER_CHAR_TAILS_KNUX);
     RSDK_ENUM_VAR("Sonic, Tails & Knuckles", PLAYER_CHAR_SONIC_TAILS_KNUX);
+    RSDK_ENUM_VAR("Amy", PLAYER_CHAR_AMY);
 }
 #endif
 

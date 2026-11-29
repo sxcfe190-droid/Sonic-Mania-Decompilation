@@ -38,7 +38,11 @@ typedef enum {
     ICEANI_RAYIDLE,
     ICEANI_RAYLEFT,
     ICEANI_RAYRIGHT,
-    ICEANI_RAYSHAKE
+    ICEANI_RAYSHAKE,
+    ICEANI_AMYIDLE,
+    ICEANI_AMYLEFT,
+    ICEANI_AMYRIGHT,
+    ICEANI_AMYSHAKE
 } IceAni;
 #else
 typedef enum {
@@ -141,7 +145,7 @@ void Ice_StaticUpdate(void);
 void Ice_Draw(void);
 void Ice_Create(void *data);
 void Ice_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Ice_EditorDraw(void);
 void Ice_EditorLoad(void);
 #endif

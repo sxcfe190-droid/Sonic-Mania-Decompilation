@@ -817,7 +817,7 @@ void Music_State_1UPJingle(void)
 }
 #endif
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Music_EditorDraw(void)
 {
     RSDK_THIS(Music);

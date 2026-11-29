@@ -10,6 +10,7 @@ typedef enum {
 #if MANIA_USE_PLUS
     UICHARBUTTON_MIGHTY,
     UICHARBUTTON_RAY,
+    UICHARBUTTON_AMY,
 #endif
 } UICharButtonCharacterIDs;
 
@@ -44,7 +45,7 @@ void UICharButton_StaticUpdate(void);
 void UICharButton_Draw(void);
 void UICharButton_Create(void *data);
 void UICharButton_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void UICharButton_EditorDraw(void);
 void UICharButton_EditorLoad(void);
 #endif

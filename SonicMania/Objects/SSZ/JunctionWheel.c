@@ -180,7 +180,7 @@ void JunctionWheel_StageLoad(void)
     JunctionWheel->hitboxEntryL.bottom = 40;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void JunctionWheel_EditorDraw(void)
 {
     RSDK_THIS(JunctionWheel);

@@ -26,7 +26,7 @@ void GHZCutsceneST_Update(void)
                                           GHZCutsceneST_Cutscene_SetupGHZ1, StateMachine_None);
 
 #if MANIA_USE_PLUS
-                CutsceneSeq_SetSkipTypeCallback(GHZCutsceneST_Cutscene_SkipCB);
+                CutsceneSeq_SetSkipType(SKIPTYPE_CALLBACK, GHZCutsceneST_Cutscene_SkipCB);
 #endif
 
                 self->activated = true;
@@ -327,7 +327,7 @@ bool32 GHZCutsceneST_Cutscene_SetupGHZ1(EntityCutsceneSeq *host)
     return true;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void GHZCutsceneST_EditorDraw(void)
 {
     RSDK_THIS(GHZCutsceneST);

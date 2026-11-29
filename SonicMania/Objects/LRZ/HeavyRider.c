@@ -1264,7 +1264,7 @@ void HeavyRider_StateJimmy_RevUp(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void HeavyRider_EditorDraw(void)
 {
     RSDK_THIS(HeavyRider);

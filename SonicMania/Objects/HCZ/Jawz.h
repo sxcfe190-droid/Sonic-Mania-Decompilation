@@ -35,7 +35,7 @@ void Jawz_StaticUpdate(void);
 void Jawz_Draw(void);
 void Jawz_Create(void *data);
 void Jawz_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Jawz_EditorDraw(void);
 void Jawz_EditorLoad(void);
 #endif

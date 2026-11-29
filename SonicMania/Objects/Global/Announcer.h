@@ -19,6 +19,7 @@ struct ObjectAnnouncer {
     uint16 sfxMightyWins;
     uint16 sfxRayWins;
 #endif
+    uint16 sfxAmyWins;
     uint16 sfxNewRecordTop;
     uint16 sfxNewRecordMid;
     uint16 sfxSonic;
@@ -28,6 +29,7 @@ struct ObjectAnnouncer {
     uint16 sfxMighty;
     uint16 sfxRay;
 #endif
+    uint16 sfxAmy;
     uint16 sfxTheWinnerIs;
     uint16 sfxPlayer1;
     uint16 sfxPlayer2;
@@ -63,7 +65,7 @@ void Announcer_StaticUpdate(void);
 void Announcer_Draw(void);
 void Announcer_Create(void *data);
 void Announcer_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Announcer_EditorDraw(void);
 void Announcer_EditorLoad(void);
 #endif

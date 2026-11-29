@@ -129,7 +129,7 @@ void COverlay_DrawTile(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void COverlay_EditorDraw(void) {}
 
 void COverlay_EditorLoad(void) {}

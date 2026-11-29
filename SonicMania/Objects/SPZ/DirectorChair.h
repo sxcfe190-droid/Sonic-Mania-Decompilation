@@ -64,7 +64,7 @@ void DirectorChair_StaticUpdate(void);
 void DirectorChair_Draw(void);
 void DirectorChair_Create(void *data);
 void DirectorChair_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void DirectorChair_EditorDraw(void);
 void DirectorChair_EditorLoad(void);
 #endif

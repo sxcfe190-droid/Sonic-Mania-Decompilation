@@ -45,14 +45,14 @@ void Animals_Create(void *data)
     self->updateRange.y = TO_FIXED(64);
     self->drawGroup     = Zone->objectDrawGroup[0];
 
-    int32 type = ANIMAL_RICKY + 1;
+    int32 type = ANIMAL_POCKY;
 #if MANIA_USE_PLUS
     if (!(globals->secrets & SECRET_RICKYMODE))
 #endif
         type = VOID_TO_INT(data);
 
     if (!self->type && ZONE_RAND(0, 256) == 21) {
-        type                      = ANIMAL_RICKY + 1;
+        type                      = ANIMAL_POCKY;
         self->velocity.y          = -TO_FIXED(4);
         self->type                = type - 1;
         self->state               = Animals_State_Fall;
@@ -286,7 +286,7 @@ void Animals_State_Placed(void)
         self->timer--;
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void Animals_EditorDraw(void)
 {
     RSDK_THIS(Animals);

@@ -17,6 +17,7 @@ typedef enum {
 #if MANIA_USE_PLUS
     SIGNPOSTANI_MIGHTY,
     SIGNPOSTANI_RAY,
+    SIGNPOSTANI_AMY,
 #endif
     SIGNPOSTANI_EGGMAN,
     SIGNPOSTANI_POST,
@@ -72,7 +73,7 @@ void SignPost_StaticUpdate(void);
 void SignPost_Draw(void);
 void SignPost_Create(void *data);
 void SignPost_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void SignPost_EditorDraw(void);
 void SignPost_EditorLoad(void);
 #endif

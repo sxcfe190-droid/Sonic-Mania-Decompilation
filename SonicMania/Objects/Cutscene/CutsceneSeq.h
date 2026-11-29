@@ -50,7 +50,7 @@ void CutsceneSeq_StaticUpdate(void);
 void CutsceneSeq_Draw(void);
 void CutsceneSeq_Create(void *data);
 void CutsceneSeq_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void CutsceneSeq_EditorDraw(void);
 void CutsceneSeq_EditorLoad(void);
 #endif
@@ -60,10 +60,8 @@ void CutsceneSeq_Serialize(void);
 // Initializes a new state with ID of `nextState`
 void CutsceneSeq_NewState(int32 nextState, EntityCutsceneSeq *seq);
 #if MANIA_USE_PLUS
-// Sets the cutscene's skip type (non-callback)
-void CutsceneSeq_SetSkipType(uint8 type);
-// Sets the cutscene's skip type to SKIPTYPE_CALLBACK and set the callback function
-void CutsceneSeq_SetSkipTypeCallback(void (*callback)(void));
+// Sets the cutscene's skip type (and callback if applicable)
+void CutsceneSeq_SetSkipType(uint8 type, void (*callback)(void));
 // Checks if the cutscene was skipped
 void CutsceneSeq_CheckSkip(uint8 skipType, EntityCutsceneSeq *seq, void (*skipCallback)(void));
 #endif

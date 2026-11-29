@@ -113,19 +113,11 @@ void CutsceneSeq_NewState(int32 nextState, EntityCutsceneSeq *seq)
     }
 }
 #if MANIA_USE_PLUS
-void CutsceneSeq_SetSkipType(uint8 type)
+void CutsceneSeq_SetSkipType(uint8 type, void (*callback)(void))
 {
     EntityCutsceneSeq *seq = RSDK_GET_ENTITY(SLOT_CUTSCENESEQ, CutsceneSeq);
     if (seq->classID) {
-        seq->skipType = type;
-    }
-}
-
-void CutsceneSeq_SetSkipTypeCallback(void (*callback)(void))
-{
-    EntityCutsceneSeq *seq = RSDK_GET_ENTITY(SLOT_CUTSCENESEQ, CutsceneSeq);
-    if (seq->classID) {
-        seq->skipType     = SKIPTYPE_CALLBACK;
+        seq->skipType     = type;
         seq->skipCallback = callback;
     }
 }
@@ -223,7 +215,7 @@ void CutsceneSeq_StartSequence(void *manager, ...)
     LogHelpers_Print("Starting sequence with %d states", count);
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void CutsceneSeq_EditorDraw(void) {}
 
 void CutsceneSeq_EditorLoad(void) {}

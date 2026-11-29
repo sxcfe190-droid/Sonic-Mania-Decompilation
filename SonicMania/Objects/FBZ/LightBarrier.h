@@ -32,7 +32,7 @@ void LightBarrier_StaticUpdate(void);
 void LightBarrier_Draw(void);
 void LightBarrier_Create(void *data);
 void LightBarrier_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void LightBarrier_EditorDraw(void);
 void LightBarrier_EditorLoad(void);
 #endif

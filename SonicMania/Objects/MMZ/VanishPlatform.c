@@ -83,7 +83,7 @@ void VanishPlatform_State_Disappear(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void VanishPlatform_EditorDraw(void)
 {
     RSDK_THIS(VanishPlatform);

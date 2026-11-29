@@ -49,6 +49,7 @@ struct ObjectMetalSonic {
 #if MANIA_USE_PLUS
     uint16 sfxMSTransform;
     uint16 sfxTransform2;
+    uint16 sfxAmySqueal;
 #endif
     Hitbox hitboxHover;
     Hitbox hitboxDash;
@@ -91,7 +92,7 @@ void MetalSonic_StaticUpdate(void);
 void MetalSonic_Draw(void);
 void MetalSonic_Create(void *data);
 void MetalSonic_StageLoad(void);
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void MetalSonic_EditorDraw(void);
 void MetalSonic_EditorLoad(void);
 #endif

@@ -25,7 +25,7 @@ void MetalSonic_Update(void)
         MetalSonic->invincibilityTimerPanel--;
 
 #if MANIA_USE_PLUS
-    foreach_active(StarPost, post) { post->bonusStageID = 0; }
+    foreach_active(StarPost, post) { post->starTimer = 0; }
 #endif
 }
 
@@ -119,6 +119,7 @@ void MetalSonic_StageLoad(void)
 #if MANIA_USE_PLUS
     MetalSonic->sfxMSTransform = RSDK.GetSfx("SSZ2/MSTransform.wav");
     MetalSonic->sfxTransform2  = RSDK.GetSfx("Stage/Transform2.wav");
+    MetalSonic->sfxAmySqueal   = RSDK.GetSfx("SSZ2/AmySqueal.wav");
 #endif
 }
 
@@ -462,6 +463,33 @@ void MetalSonic_State_WaitForHologram(void)
             self->visible    = true;
             RSDK.SetSpriteAnimation(MetalSonic->aniFrames, MS_ANI_ENTERPANEL, &self->metalSonicAnimator, false, 6);
             RSDK.SetSpriteAnimation(MetalSonic->aniFrames, MS_ANI_BOOSTER_INTRO, &self->boosterAnimator, false, 0);
+
+            EntityPlayer *player = RSDK_GET_ENTITY(SLOT_PLAYER1, Player);
+            EntityPlayer *sidekick = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+
+            if (player->characterID == ID_AMY) {
+                for (int32 i = 0; i < 1; ++i) {
+                    EntityPlayer *playerPtr = RSDK_GET_ENTITY(i, Player);
+                    playerPtr->state        = Player_State_Air;
+                    playerPtr->onGround     = false;
+                    playerPtr->velocity.y   = -0x38500;
+                    RSDK.SetSpriteAnimation(playerPtr->aniFrames, ANI_HURT, &playerPtr->animator, false, 0);
+                    RSDK.PlaySfx(MetalSonic->sfxAmySqueal, false, 255);
+                    break;
+                }
+            }
+
+            if (sidekick->characterID == ID_AMY) {
+                for (int32 i = 0; i < 1; ++i) {
+                    EntityPlayer *sidekickPtr = RSDK_GET_ENTITY((i) + 1, Player);
+                    sidekickPtr->state        = Player_State_Air;
+                    sidekickPtr->onGround     = false;
+                    sidekickPtr->velocity.y   = -0x38500;
+                    RSDK.SetSpriteAnimation(sidekickPtr->aniFrames, ANI_HURT, &sidekickPtr->animator, false, 0);
+                    RSDK.PlaySfx(MetalSonic->sfxAmySqueal, false, 255);
+                    break;
+                }
+            }
 
             self->direction                = FLIP_X;
             self->metalSonicAnimator.speed = 0;
@@ -2157,7 +2185,7 @@ void MetalSonic_StateWall_Move(void)
 }
 #endif
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void MetalSonic_EditorDraw(void)
 {
     RSDK_THIS(MetalSonic);

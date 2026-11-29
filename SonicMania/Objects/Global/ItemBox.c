@@ -18,7 +18,7 @@ void ItemBox_Update(void)
 #if MANIA_USE_PLUS
     if (self->type == ITEMBOX_STOCK) {
         if (self->contentsAnimator.animationID == 2 || self->contentsAnimator.animationID == 7 || self->contentsAnimator.animationID == 8) {
-            if (globals->characterFlags == 0x1F && globals->gameMode == MODE_ENCORE) {
+            if ((globals->characterFlags == 0x1F || GET_STOCK_ID(4)) && globals->gameMode == MODE_ENCORE) {
                 RSDK.SetSpriteAnimation(ItemBox->aniFrames, 8, &self->contentsAnimator, false, 0);
             }
             else {
@@ -26,7 +26,7 @@ void ItemBox_Update(void)
                 if (globals->gameMode == MODE_ENCORE) {
                     int32 id = 0;
                     while ((1 << self->contentsAnimator.frameID) & globals->characterFlags) {
-                        if (++self->contentsAnimator.frameID > 4)
+                        if (++self->contentsAnimator.frameID > 5) //Amy in item box?
                             self->contentsAnimator.frameID = 0;
                         if (++id > 5) {
                             RSDK.SetSpriteAnimation(ItemBox->aniFrames, 8, &self->contentsAnimator, false, 0);
@@ -104,13 +104,14 @@ void ItemBox_Create(void *data)
 #if MANIA_USE_PLUS
             case ITEMBOX_1UP_MIGHTY:
             case ITEMBOX_1UP_RAY:
+            case ITEMBOX_1UP_AMY:
 #endif
                 if (globals->gameMode == MODE_TIMEATTACK) {
                     self->type = ITEMBOX_RING;
                 }
 #if MANIA_USE_PLUS
                 else if (globals->gameMode == MODE_ENCORE) {
-                    self->type = ITEMBOX_STOCK;
+                    self->type = ITEMBOX_STOCK; //Look at this later
                 }
 #endif
                 else {
@@ -121,6 +122,7 @@ void ItemBox_Create(void *data)
 #if MANIA_USE_PLUS
                         case ID_MIGHTY: self->type = ITEMBOX_1UP_MIGHTY; break;
                         case ID_RAY: self->type = ITEMBOX_1UP_RAY; break;
+                        case ID_AMY: self->type = ITEMBOX_1UP_AMY; break;
 #endif
                         default: break;
                     }
@@ -423,6 +425,7 @@ void ItemBox_CheckHit(void)
                 case ID_KNUCKLES: attacking |= anim == ANI_GLIDE || anim == ANI_GLIDE_SLIDE; break;
 #if MANIA_USE_PLUS
                 case ID_MIGHTY: attacking |= anim == ANI_HAMMERDROP || player->jumpAbilityState > 1; break;
+                case ID_AMY: attacking |= anim == 49 || anim == 50 || anim == 52; break;
 #endif
             }
 
@@ -531,6 +534,7 @@ void ItemBox_GivePowerup(void)
 #if MANIA_USE_PLUS
         case ITEMBOX_1UP_MIGHTY:
         case ITEMBOX_1UP_RAY:
+        case ITEMBOX_1UP_AMY:
 #endif
             Player_GiveLife(player);
             break;
@@ -555,8 +559,15 @@ void ItemBox_GivePowerup(void)
 
                     if (GET_STOCK_ID(1)) {
                         charID <<= 8;
-                        if (GET_STOCK_ID(2))
+                        if (GET_STOCK_ID(2)) {
                             charID <<= 8;
+                            if (GET_STOCK_ID(3)) {
+                                charID <<= 8;
+                                if (GET_STOCK_ID(4)) {
+                                    charID <<= 8;
+                                }
+                            }
+                        }
                     }
                     globals->stock |= charID;
                     EntityExplosion *explosion = CREATE_ENTITY(Explosion, INT_TO_VOID(EXPLOSION_ENEMY), player->position.x, player->position.y);
@@ -578,8 +589,8 @@ void ItemBox_GivePowerup(void)
 
 #if MANIA_USE_PLUS
         case ITEMBOX_RANDOM: {
-            uint8 playerIDs[5]    = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
-            uint8 newPlayerIDs[5] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
+            uint8 playerIDs[6]    = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
+            uint8 newPlayerIDs[6] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
 
             if (player->animator.animationID == ANI_TRANSFORM) {
                 RSDK.PlaySfx(Player->sfxSwapFail, false, 255);
@@ -595,7 +606,7 @@ void ItemBox_GivePowerup(void)
                     RSDK.PlaySfx(Player->sfxSwapFail, false, 255);
                 }
                 else {
-                    for (int32 i = 1; i < 4; ++i) {
+                    for (int32 i = 1; i < 5; ++i) {
                         if (GET_STOCK_ID(i)) {
                             playerIDs[1 + i] = HUD_CharacterIndexFromID(GET_STOCK_ID(i));
                         }
@@ -605,12 +616,12 @@ void ItemBox_GivePowerup(void)
 
                     int32 tempStock = 0;
                     int32 p         = 0;
-                    for (; p < 5;) {
+                    for (; p < 6;) {
                         bool32 inc = true;
                         if (playerIDs[p] == 0xFF)
                             break;
 
-                        newPlayerIDs[p] = RSDK.Rand(0, 5);
+                        newPlayerIDs[p] = RSDK.Rand(0, 6);
                         if ((1 << newPlayerIDs[p]) & globals->characterFlags) {
                             while (true) {
                                 if (!((1 << newPlayerIDs[p]) & tempStock)) {
@@ -618,7 +629,7 @@ void ItemBox_GivePowerup(void)
                                         tempStock |= 1 << newPlayerIDs[p];
                                         break;
                                     }
-                                    else if (p == 4 || playerIDs[p + 1] == 0xFF) {
+                                    else if (p == 6 || playerIDs[p + 1] == 0xFF) {
                                         int32 slot         = RSDK.Rand(0, p);
                                         int32 id           = newPlayerIDs[slot];
                                         newPlayerIDs[slot] = newPlayerIDs[p];
@@ -628,7 +639,7 @@ void ItemBox_GivePowerup(void)
                                         break;
                                     }
                                     else {
-                                        newPlayerIDs[p] = RSDK.Rand(0, 5);
+                                        newPlayerIDs[p] = RSDK.Rand(0, 6);
                                         if (!((1 << newPlayerIDs[p]) & globals->characterFlags)) {
                                             inc = false;
                                             break;
@@ -636,7 +647,7 @@ void ItemBox_GivePowerup(void)
                                     }
                                 }
                                 else {
-                                    newPlayerIDs[p] = RSDK.Rand(0, 5);
+                                    newPlayerIDs[p] = RSDK.Rand(0, 6);
                                     if (!((1 << newPlayerIDs[p]) & globals->characterFlags)) {
                                         inc = false;
                                         break;
@@ -682,11 +693,11 @@ void ItemBox_GivePowerup(void)
         case ITEMBOX_STOCK: {
             if (self->contentsAnimator.animationID == 7) {
                 if (globals->gameMode == MODE_ENCORE) {
-                    if (!((1 << self->contentsAnimator.frameID) & globals->characterFlags) && globals->characterFlags != 0x1F && !GET_STOCK_ID(3)) {
+                    if (!((1 << self->contentsAnimator.frameID) & globals->characterFlags) && globals->characterFlags != 0x1F && !GET_STOCK_ID(4)) {
                         globals->characterFlags |= 1 << self->contentsAnimator.frameID;
                         EntityPlayer *player2 = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                         if (player2->classID) {
-                            for (int32 s = 0; s < 3; ++s) {
+                            for (int32 s = 0; s < 4; ++s) {
                                 int32 id = HUD_CharacterIndexFromID(GET_STOCK_ID(1 + s));
                                 if (id < 0) {
                                     globals->stock |= (1 << self->contentsAnimator.frameID) << (8 * s);
@@ -764,6 +775,7 @@ void ItemBox_GivePowerup(void)
                         case 2: Player_ChangeCharacter(player, ID_KNUCKLES); break;
                         case 3: Player_ChangeCharacter(player, ID_MIGHTY); break;
                         case 4: Player_ChangeCharacter(player, ID_RAY); break;
+                        case 5: Player_ChangeCharacter(player, ID_AMY); break;
                         default: break;
                     }
 
@@ -862,9 +874,9 @@ void ItemBox_Break(EntityItemBox *itemBox, EntityPlayer *player)
                             case ID_KNUCKLES: itemBox->type = ITEMBOX_1UP_KNUX; break;
 #if MANIA_USE_PLUS
                             case ID_MIGHTY: itemBox->type = ITEMBOX_1UP_MIGHTY; break;
-                            case ID_RAY: itemBox->type = ITEMBOX_1UP_RAY;
+                            case ID_RAY: itemBox->type = ITEMBOX_1UP_RAY; break;
+                            case ID_AMY: itemBox->type = ITEMBOX_1UP_AMY; break;
 #endif
-                                break;
                             default: break;
                         }
                         itemBox->contentsAnimator.frameID = itemBox->type;
@@ -875,6 +887,7 @@ void ItemBox_Break(EntityItemBox *itemBox, EntityPlayer *player)
 #if MANIA_USE_PLUS
                     case ITEMBOX_1UP_MIGHTY:
                     case ITEMBOX_1UP_RAY:
+                    case ITEMBOX_1UP_AMY:
 #endif
                         continue;
 
@@ -1188,7 +1201,7 @@ void ItemBox_HandleObjectCollisions(void)
     }
 }
 
-#if GAME_INCLUDE_EDITOR
+#if RETRO_INCLUDE_EDITOR
 void ItemBox_EditorDraw(void)
 {
     RSDK_THIS(ItemBox);
@@ -1205,7 +1218,6 @@ void ItemBox_EditorDraw(void)
     self->inkEffect = INK_ALPHA;
     self->alpha     = self->hidden ? 0x80 : 0x100;
 
-    RSDK.SetSpriteAnimation(ItemBox->aniFrames, 2, &self->contentsAnimator, true, self->type);
     RSDK.DrawSprite(&self->boxAnimator, NULL, false);
     RSDK.DrawSprite(&self->contentsAnimator, &self->contentsPos, false);
 
@@ -1235,6 +1247,7 @@ void ItemBox_EditorLoad(void)
 #if MANIA_USE_PLUS
     RSDK_ENUM_VAR("1UP Mighty", ITEMBOX_1UP_MIGHTY);
     RSDK_ENUM_VAR("1UP Ray", ITEMBOX_1UP_RAY);
+    RSDK_ENUM_VAR("1UP Amy", ITEMBOX_1UP_AMY);
     RSDK_ENUM_VAR("Change", ITEMBOX_STOCK);
 #endif
 
