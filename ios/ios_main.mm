@@ -1,5 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
+#import <AVFoundation/AVFoundation.h>
 #include <SDL.h>
 #include <unistd.h>
 #include "RSDK/Core/RetroEngine.hpp"
@@ -16,6 +17,13 @@
 #define LinkGameLogic LinkGameLogicDLL
 #endif
 
+static void ConfigureMixAudioSession(void) {
+    AVAudioSession *session = [AVAudioSession sharedInstance];
+    NSError *error = nil;
+    [session setCategory:AVAudioSessionCategoryAmbient error:&error];
+    [session setActive:YES error:&error];
+}
+
 extern "C" int SDL_main(int argc, char *argv[]) {
     @autoreleasepool {
         NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
@@ -31,6 +39,16 @@ extern "C" int SDL_main(int argc, char *argv[]) {
             [[NSFileManager defaultManager] createDirectoryAtPath:modsDir withIntermediateDirectories:YES attributes:nil error:nil];
         }
 
+        ConfigureMixAudioSession();
+
+        [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification
+                                                          object:nil
+                                                           queue:[NSOperationQueue mainQueue]
+                                                      usingBlock:^(NSNotification * _Nonnull note) {
+            ConfigureMixAudioSession();
+        }];
+
+        SDL_SetHint(SDL_HINT_AUDIO_CATEGORY, "ambient");
         SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
         SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
 
