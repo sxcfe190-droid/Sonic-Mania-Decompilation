@@ -83,6 +83,9 @@
 // -------------------------
 
 #include "GameLink.h"
+#ifndef ENTITY_SIZE
+#define ENTITY_SIZE (sizeof(Entity) + (0x100 * sizeof(void *)))
+#endif
 #include "GameVariables.h"
 #include "GameObjects.h"
 
