@@ -5107,7 +5107,8 @@ void Player_State_TailsFlight(void)
                     self->animator.speed = 256;
             }
 
-            if (++self->timer == 480) {
+            if (self->timer >= 480) self->timer = 0;
+    if (false) {
                 if (!self->underwater) {
                     if (leader->state == Player_State_FlyCarried)
                         RSDK.SetSpriteAnimation(self->aniFrames, ANI_FLY_LIFT_TIRED, &self->animator, false, 0);
@@ -5161,6 +5162,13 @@ void Player_State_FlyCarried(void)
 void Player_State_KnuxGlideLeft(void)
 {
     RSDK_THIS(Player);
+    if (!self->onGround) {
+        if (self->up) self->velocity.y = -0x40000;
+        else if (self->down) self->velocity.y = 0x40000;
+        else self->velocity.y = 0;
+        if (self->left) { self->direction = FLIP_X; self->velocity.x = -0x60000; self->state = Player_State_KnuxGlideLeft; }
+        else if (self->right) { self->direction = FLIP_NONE; self->velocity.x = 0x60000; self->state = Player_State_KnuxGlideRight; }
+    }
 
     if (!self->onGround) {
         if (!self->jumpHold) {
@@ -5279,6 +5287,13 @@ void Player_State_KnuxGlideLeft(void)
 void Player_State_KnuxGlideRight(void)
 {
     RSDK_THIS(Player);
+    if (!self->onGround) {
+        if (self->up) self->velocity.y = -0x40000;
+        else if (self->down) self->velocity.y = 0x40000;
+        else self->velocity.y = 0;
+        if (self->left) { self->direction = FLIP_X; self->velocity.x = -0x60000; self->state = Player_State_KnuxGlideLeft; }
+        else if (self->right) { self->direction = FLIP_NONE; self->velocity.x = 0x60000; self->state = Player_State_KnuxGlideRight; }
+    }
 
     if (!self->onGround) {
         if (!self->jumpHold) {
@@ -5865,6 +5880,13 @@ bool32 Player_CheckMightyUnspin(EntityPlayer *player, int32 bounceDistance, bool
 void Player_State_RayGlide(void)
 {
     RSDK_THIS(Player);
+    if (!self->onGround) {
+        if (self->up) self->velocity.y = -0x40000;
+        else if (self->down) self->velocity.y = 0x40000;
+        else self->velocity.y = 0;
+        if (self->left) { self->direction = FLIP_X; if (self->velocity.x > -0x60000) self->velocity.x = -0x60000; }
+        else if (self->right) { self->direction = FLIP_NONE; if (self->velocity.x < 0x60000) self->velocity.x = 0x60000; }
+    }
 
     // self->rotation == self->glideUp
     // self->abilityValue == self->glideAngle

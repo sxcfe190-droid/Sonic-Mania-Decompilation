@@ -41,26 +41,26 @@ void SuperFlicky_Update(void) {
 
 		int32 acceleration = 0;
 		if (target_pos.x < self->instancePos[i].x) {
-			acceleration = -0x2000;
+			acceleration = -0x6000;
 			if (self->instanceVel[i].x >= 0) acceleration *= 4;
 		} else {
-			acceleration = 0x2000;
+			acceleration = 0x6000;
 			if (self->instanceVel[i].x < 0) acceleration *= 4;
 		}
 		self->instanceVel[i].x += acceleration;
 
 		// TODO we could probably simplify this with CLAMP
 		bool32 flyUp = (target_pos.y - self->instancePos[i].y < 0);
-		if (self->instanceVel[i].y <= -0x100000) {
+		if (self->instanceVel[i].y <= -0x200000) {
 			flyUp = false;
-		} else if (self->instanceVel[i].y >= 0x100000) {
+		} else if (self->instanceVel[i].y >= 0x200000) {
 			flyUp = true;
 		}
 		if (flyUp) {
-			acceleration = -0x2000;
+			acceleration = -0x6000;
 			if (self->instanceVel[i].y >= 0) acceleration *= 4;
 		} else {
-			acceleration = 0x2000;
+			acceleration = 0x6000;
 			if (self->instanceVel[i].y < 0) acceleration *= 4;
 		}
 		self->instanceVel[i].y += acceleration;
@@ -262,7 +262,7 @@ void SuperFlicky_HandleAttack(int32 slot) {
 	const attackinfo_t* info = IsATKEntity(self->instanceTarget[slot], ATKFLAG_NONE, false);
 	if (self->instanceTarget[slot]->active == ACTIVE_DISABLED || !info || !info->checkVulnerable(self->instanceTarget[slot])) {
 		self->instanceTarget[slot] = NULL;
-		self->instanceCooldown[slot] = 120; // TODO is this even supposed to happen? make sure to check AIR code later
+		self->instanceCooldown[slot] = 12; // TODO is this even supposed to happen? make sure to check AIR code later
 	}
 }
 

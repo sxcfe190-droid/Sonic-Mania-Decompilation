@@ -376,7 +376,7 @@ bool32 Player_JumpAbility_Sonic_HOOK(bool32 skippedState) {
 	if (!Player_IsHyper(self)) return false;
 	PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
 
-	if (self->jumpAbilityState == 1 && self->jumpPress) Player_HyperSonicDash();
+	if (self->jumpAbilityState >= 1 && self->jumpPress) Player_HyperSonicDash();
 	ext->can_dash = false;
 	return false;
 }
