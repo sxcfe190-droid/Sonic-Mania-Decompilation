@@ -1,12 +1,12 @@
 with open("dependencies/RSDKv5/RSDKv5/RSDK/Core/ModAPI.cpp", "r", encoding="utf-8") as f:
     modapi = f.read()
 
-if 'Link::GetSymbol(gameLogicHandle, "HyperMania_LinkModLogic")' not in modapi:
+if 'Link::GetSymbol(::gameLogicHandle, "HyperMania_LinkModLogic")' not in modapi:
     decl_marker = "bool32 RSDK::LoadMod("
     assert decl_marker in modapi, "LoadMod decl not found"
     modapi = modapi.replace(
         decl_marker,
-        'namespace RSDK { extern Link::Handle gameLogicHandle; }\n\nbool32 RSDK::LoadMod(',
+        'extern RSDK::Link::Handle gameLogicHandle;\n\nbool32 RSDK::LoadMod(',
         1
     )
 
@@ -15,7 +15,7 @@ if 'Link::GetSymbol(gameLogicHandle, "HyperMania_LinkModLogic")' not in modapi:
     modapi = modapi.replace(
         open_marker,
         'if (buf == "hypermania") {\n'
-        '                    modLink hmLink = (modLink)Link::GetSymbol(gameLogicHandle, "HyperMania_LinkModLogic");\n'
+        '                    modLink hmLink = (modLink)Link::GetSymbol(::gameLogicHandle, "HyperMania_LinkModLogic");\n'
         '                    if (hmLink) {\n'
         '                        info->linkModLogic.push_back(hmLink);\n'
         '                        linked = true;\n'
