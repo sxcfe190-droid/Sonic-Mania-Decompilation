@@ -179,6 +179,7 @@ void Player_LateUpdate(void)
 
     if (self->superState == SUPERSTATE_FADEIN && self->state != Player_State_Transform)
         Player_TryTransform(self, 0x7F);
+
     if (!self->sidekick) {
         EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
         if (sk && sk->classID == Player->classID) {
@@ -189,7 +190,6 @@ void Player_LateUpdate(void)
             }
         }
     }
-
     if (self->state == Player_State_FlyCarried) {
         self->flyCarryLeaderPos.x = self->position.x & 0xFFFF0000;
         self->flyCarryLeaderPos.y = self->position.y & 0xFFFF0000;
