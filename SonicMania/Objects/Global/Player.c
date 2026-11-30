@@ -5897,7 +5897,7 @@ void Player_State_RayGlide(void)
     RSDK_THIS(Player);
     if (!self->onGround) {
         int32 mc = (self->superState == SUPERSTATE_SUPER) ? 0x90000 : 0x50000;
-        if (self->abilityValues < mc) self->abilityValues = mc;
+        if (self->abilityValues[0] < mc) self->abilityValues[0] = mc;
         if (self->superState == SUPERSTATE_SUPER) { if (self->left && self->velocity.x > -0xA0000) self->velocity.x -= 0x3000; if (self->right && self->velocity.x < 0xA0000) self->velocity.x += 0x3000; if (self->up && self->velocity.y < 0) self->velocity.y -= 0x1800; if (self->down && self->velocity.y > 0) self->velocity.y += 0x1800; }
     }
 
