@@ -282,6 +282,7 @@ void Player_Update_OVERLOAD() {
 
 	// extra abilities -----------------------------------------------------
 	if (self->superState == SUPERSTATE_SUPER) {
+        ext->is_hyper = true;
 		self->drownTimer = 0;
 
 		if (self->characterID == ID_SONIC && ext->can_dash && self->jumpPress && self->state == Player_State_Air) {

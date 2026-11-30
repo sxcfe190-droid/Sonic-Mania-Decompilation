@@ -179,6 +179,16 @@ void Player_LateUpdate(void)
 
     if (self->superState == SUPERSTATE_FADEIN && self->state != Player_State_Transform)
         Player_TryTransform(self, 0x7F);
+    if (!self->sidekick) {
+        EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+        if (sk && sk->classID == Player->classID) {
+            if (self->superState == SUPERSTATE_SUPER && sk->superState == SUPERSTATE_NONE) {
+                Player_TryTransform(sk, 0xFF);
+            } else if ((self->superState == SUPERSTATE_NONE || self->superState == SUPERSTATE_FADEOUT) && sk->superState == SUPERSTATE_SUPER) {
+                sk->superState = SUPERSTATE_FADEOUT;
+            }
+        }
+    }
 
     if (self->state == Player_State_FlyCarried) {
         self->flyCarryLeaderPos.x = self->position.x & 0xFFFF0000;
@@ -1289,14 +1299,14 @@ bool32 Player_TryTransform(EntityPlayer *player, uint8 emeraldMasks)
 #endif
 
 #if MANIA_USE_PLUS
-    if ((player->superState >= SUPERSTATE_SUPER || emeralds != 0b01111111 || player->rings < 50) && emeraldMasks != 0xFF)
+    if ((player->superState >= SUPERSTATE_SUPER || emeralds != 0b01111111 ) && emeraldMasks != 0xFF)
         return false;
 
     RSDK.StopSfx(Player->sfxSwapFail);
     if (globals->secrets & SECRET_SUPERDASH)
         player->stateAbility = ERZStart_Player_StartSuperFly;
 #else
-    if (player->superState >= SUPERSTATE_SUPER || emeralds != 0b01111111 || player->rings < 50)
+    if (player->superState >= SUPERSTATE_SUPER || emeralds != 0b01111111 )
         return false;
 #endif
 
@@ -3834,8 +3844,12 @@ bool32 Player_SwapMainPlayer(bool32 forceSwap)
     sidekick->playerID        = RSDK.GetEntitySlot(sidekick);
     Player_UpdatePhysicsState(sidekick);
 
-    if (sidekick->superState == SUPERSTATE_SUPER)
-        Player_TryTransform(self, 0xFF);
+    if (sidekick->superState == SUPERSTATE_SUPER || self->superState == SUPERSTATE_SUPER) {
+        if (self->superState == SUPERSTATE_NONE)
+            Player_TryTransform(self, 0xFF);
+        if (sidekick->superState == SUPERSTATE_NONE)
+            Player_TryTransform(sidekick, 0xFF);
+    }
 
     globals->playerID = self->characterID + (sidekick->characterID << 8);
     RSDK.PlaySfx(Player->sfxSwap, false, 255);
@@ -6759,7 +6773,19 @@ void Player_JumpAbility_Sonic(void)
 #if GAME_VERSION != VER_100
             else {
                 if (ControllerInfo[self->controllerID].keyY.press)
+                    {
+                if (self->superState >= SUPERSTATE_SUPER) {
+                    self->superState = SUPERSTATE_FADEOUT;
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
+                        sk->superState = SUPERSTATE_FADEOUT;
+                } else {
                     Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && self->superState >= SUPERSTATE_SUPER && sk->superState == SUPERSTATE_NONE)
+                        Player_TryTransform(sk, 0xFF);
+                }
+            }
             }
 #endif
             return;
@@ -6808,7 +6834,19 @@ void Player_JumpAbility_Tails(void)
     }
 #if GAME_VERSION != VER_100
     else if (ControllerInfo[self->controllerID].keyY.press)
-        Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+        {
+                if (self->superState >= SUPERSTATE_SUPER) {
+                    self->superState = SUPERSTATE_FADEOUT;
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
+                        sk->superState = SUPERSTATE_FADEOUT;
+                } else {
+                    Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && self->superState >= SUPERSTATE_SUPER && sk->superState == SUPERSTATE_NONE)
+                        Player_TryTransform(sk, 0xFF);
+                }
+            }
 #endif
 }
 void Player_JumpAbility_Knux(void)
@@ -6851,7 +6889,19 @@ void Player_JumpAbility_Knux(void)
     }
 #if GAME_VERSION != VER_100
     else if (ControllerInfo[self->controllerID].keyY.press)
-        Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+        {
+                if (self->superState >= SUPERSTATE_SUPER) {
+                    self->superState = SUPERSTATE_FADEOUT;
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
+                        sk->superState = SUPERSTATE_FADEOUT;
+                } else {
+                    Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && self->superState >= SUPERSTATE_SUPER && sk->superState == SUPERSTATE_NONE)
+                        Player_TryTransform(sk, 0xFF);
+                }
+            }
 #endif
 }
 #if MANIA_USE_PLUS
@@ -6883,7 +6933,19 @@ void Player_JumpAbility_Mighty(void)
             }
         }
         else if (ControllerInfo[self->controllerID].keyY.press)
-            Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+            {
+                if (self->superState >= SUPERSTATE_SUPER) {
+                    self->superState = SUPERSTATE_FADEOUT;
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
+                        sk->superState = SUPERSTATE_FADEOUT;
+                } else {
+                    Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && self->superState >= SUPERSTATE_SUPER && sk->superState == SUPERSTATE_NONE)
+                        Player_TryTransform(sk, 0xFF);
+                }
+            }
     }
     else if (--self->jumpAbilityState == 1)
         self->jumpAbilityState = 0;
@@ -6935,7 +6997,19 @@ void Player_JumpAbility_Ray(void)
         }
     }
     else if (ControllerInfo[self->controllerID].keyY.press)
-        Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+        {
+                if (self->superState >= SUPERSTATE_SUPER) {
+                    self->superState = SUPERSTATE_FADEOUT;
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
+                        sk->superState = SUPERSTATE_FADEOUT;
+                } else {
+                    Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && self->superState >= SUPERSTATE_SUPER && sk->superState == SUPERSTATE_NONE)
+                        Player_TryTransform(sk, 0xFF);
+                }
+            }
 }
 
 bool32 Player_SfxCheck_RayDive(void) { return Player->rayDiveTimer > 0; }
@@ -7029,7 +7103,19 @@ void Player_State_AmyDoubleJump(void)
     }
 #if GAME_VERSION != VER_100
     else if (ControllerInfo[self->controllerID].keyY.press)
-        Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+        {
+                if (self->superState >= SUPERSTATE_SUPER) {
+                    self->superState = SUPERSTATE_FADEOUT;
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
+                        sk->superState = SUPERSTATE_FADEOUT;
+                } else {
+                    Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);
+                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                    if (sk && sk->classID == Player->classID && self->superState >= SUPERSTATE_SUPER && sk->superState == SUPERSTATE_NONE)
+                        Player_TryTransform(sk, 0xFF);
+                }
+            }
 #endif
 }
 
