@@ -30,12 +30,14 @@ jobs:
           cmake --build build-sdl2 --config Release -- -sdk iphoneos CODE_SIGNING_ALLOWED=NO
 
       - name: Fetch libogg and libtheora sources
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git clone https://github.com dependencies/RSDKv5/dependencies/libogg --depth 1 --branch v1.3.5
+          gh repo clone xiph/ogg dependencies/RSDKv5/dependencies/libogg -- --depth 1 --branch v1.3.5
           cmake -S dependencies/RSDKv5/dependencies/libogg -B build-ogg -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
           cp build-ogg/include/ogg/config_types.h dependencies/RSDKv5/dependencies/libogg/include/ogg/config_types.h
           mkdir -p dependencies/RSDKv5/dependencies/android
-          git clone https://github.com dependencies/RSDKv5/dependencies/android/libtheora --depth 1 --branch v1.1.1
+          gh repo clone xiph/theora dependencies/RSDKv5/dependencies/android/libtheora -- --depth 1 --branch v1.1.1
 
       - name: Link iOS platform config to RSDKv5
         run: |
