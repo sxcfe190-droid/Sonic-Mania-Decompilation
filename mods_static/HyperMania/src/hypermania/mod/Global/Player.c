@@ -382,6 +382,7 @@ bool32 Player_JumpAbility_Sonic_HOOK(bool32 skippedState) {
 }
 
 bool32 Player_JumpAbility_Mighty_HOOK(bool32 skippedState) {
+    if (!skippedState) { RSDK_THIS(Player); if (!self->onGround && self->jumpPress && self->jumpAbilityState >= 1) { int32 s = Player_IsHyper(self) ? 0x98000 : 0x70000; int32 vx = self->left ? -s : (self->right ? s : 0); int32 vy = self->up ? -s : (self->down ? s : (vx == 0 ? s : 0)); if (self->left) self->direction = FLIP_X; else if (self->right) self->direction = FLIP_NONE; self->velocity.x = vx; self->velocity.y = vy; self->groundVel = vx; self->jumpAbilityState = 1; PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self)); if (ext) ext->can_dash = true; RSDK.SetSpriteAnimation(self->aniFrames, ANI_ABILITY_0, &self->animator, false, 0); RSDK.PlaySfx(Player->sfxMightyDrill, false, 0xFF); self->state = Player_State_MightyHammerDrop; return true; } }
 	if (skippedState) return true;
 	RSDK_THIS(Player);
 	if (!Player_IsHyper(self)) return false;

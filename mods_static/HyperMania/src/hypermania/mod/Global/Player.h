@@ -54,6 +54,7 @@ extern void (*Player_JumpAbility_Mighty)();
 extern void (*Player_State_Static)();
 extern void (*Player_State_Transform)();
 extern void (*Player_State_Ground)();
+extern StateHook Player_State_MightyHammerDrop;
 
 bool32 Player_State_Ground_HOOK(bool32);
 bool32 Player_JumpAbility_Sonic_HOOK(bool32);

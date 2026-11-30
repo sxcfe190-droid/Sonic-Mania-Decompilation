@@ -5107,8 +5107,9 @@ void Player_State_TailsFlight(void)
                     self->animator.speed = 256;
             }
 
-            if (self->timer >= 480) self->timer = 0;
-    if (false) {
+            if (self->timer >= 400) self->timer = 0;
+    if (self->superState == SUPERSTATE_SUPER) { if (self->left && self->velocity.x > -0x70000) self->velocity.x -= 0x4000; if (self->right && self->velocity.x < 0x70000) self->velocity.x += 0x4000; if (self->up && self->velocity.y > -0x50000) self->velocity.y -= 0x3000; }
+    if (++self->timer == 480) {
                 if (!self->underwater) {
                     if (leader->state == Player_State_FlyCarried)
                         RSDK.SetSpriteAnimation(self->aniFrames, ANI_FLY_LIFT_TIRED, &self->animator, false, 0);
@@ -5163,11 +5164,11 @@ void Player_State_KnuxGlideLeft(void)
 {
     RSDK_THIS(Player);
     if (!self->onGround) {
-        if (self->up) self->velocity.y = -0x40000;
-        else if (self->down) self->velocity.y = 0x40000;
-        else self->velocity.y = 0;
-        if (self->left) { self->direction = FLIP_X; self->velocity.x = -0x60000; self->state = Player_State_KnuxGlideLeft; }
-        else if (self->right) { self->direction = FLIP_NONE; self->velocity.x = 0x60000; self->state = Player_State_KnuxGlideRight; }
+        int32 vy = (self->superState == SUPERSTATE_SUPER) ? 0x50000 : 0x38000;
+        int32 vx = (self->superState == SUPERSTATE_SUPER) ? 0x80000 : 0x58000;
+        if (self->up) self->velocity.y = -vy; else if (self->down) self->velocity.y = vy; else self->velocity.y = 0;
+        if (self->left) { self->direction = FLIP_X; self->velocity.x = -vx; self->state = Player_State_KnuxGlideLeft; return; }
+        else if (self->right) { self->direction = FLIP_NONE; self->velocity.x = vx; self->state = Player_State_KnuxGlideRight; return; }
     }
 
     if (!self->onGround) {
@@ -5288,11 +5289,11 @@ void Player_State_KnuxGlideRight(void)
 {
     RSDK_THIS(Player);
     if (!self->onGround) {
-        if (self->up) self->velocity.y = -0x40000;
-        else if (self->down) self->velocity.y = 0x40000;
-        else self->velocity.y = 0;
-        if (self->left) { self->direction = FLIP_X; self->velocity.x = -0x60000; self->state = Player_State_KnuxGlideLeft; }
-        else if (self->right) { self->direction = FLIP_NONE; self->velocity.x = 0x60000; self->state = Player_State_KnuxGlideRight; }
+        int32 vy = (self->superState == SUPERSTATE_SUPER) ? 0x50000 : 0x38000;
+        int32 vx = (self->superState == SUPERSTATE_SUPER) ? 0x80000 : 0x58000;
+        if (self->up) self->velocity.y = -vy; else if (self->down) self->velocity.y = vy; else self->velocity.y = 0;
+        if (self->left) { self->direction = FLIP_X; self->velocity.x = -vx; self->state = Player_State_KnuxGlideLeft; return; }
+        else if (self->right) { self->direction = FLIP_NONE; self->velocity.x = vx; self->state = Player_State_KnuxGlideRight; return; }
     }
 
     if (!self->onGround) {
@@ -5881,11 +5882,9 @@ void Player_State_RayGlide(void)
 {
     RSDK_THIS(Player);
     if (!self->onGround) {
-        if (self->up) self->velocity.y = -0x40000;
-        else if (self->down) self->velocity.y = 0x40000;
-        else self->velocity.y = 0;
-        if (self->left) { self->direction = FLIP_X; if (self->velocity.x > -0x60000) self->velocity.x = -0x60000; }
-        else if (self->right) { self->direction = FLIP_NONE; if (self->velocity.x < 0x60000) self->velocity.x = 0x60000; }
+        int32 mc = (self->superState == SUPERSTATE_SUPER) ? 0x90000 : 0x50000;
+        if (self->abilityValues < mc) self->abilityValues = mc;
+        if (self->superState == SUPERSTATE_SUPER) { if (self->left && self->velocity.x > -0xA0000) self->velocity.x -= 0x3000; if (self->right && self->velocity.x < 0xA0000) self->velocity.x += 0x3000; if (self->up && self->velocity.y < 0) self->velocity.y -= 0x1800; if (self->down && self->velocity.y > 0) self->velocity.y += 0x1800; }
     }
 
     // self->rotation == self->glideUp
