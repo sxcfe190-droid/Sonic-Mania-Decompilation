@@ -5700,6 +5700,11 @@ void Player_State_KnuxLedgePullUp(void)
 void Player_State_MightyHammerDrop(void)
 {
     RSDK_THIS(Player);
+    if (self->jumpPress) {
+        self->jumpAbilityState = 1;
+        Player_JumpAbility_Mighty();
+        return;
+    }
 
     if (self->onGround) {
         self->controlLock = 0;
@@ -6915,7 +6920,10 @@ void Player_JumpAbility_Mighty(void)
             if (!self->invertGravity) {
                 self->velocity.x >>= 1;
                 self->velocity.y       = self->underwater ? 0x80000 : 0xC0000;
-                self->jumpAbilityState = 0;
+                self->jumpAbilityState = 1;
+            if (self->left) self->velocity.x = -0x60000;
+            else if (self->right) self->velocity.x = 0x60000;
+            if (self->up) self->velocity.y = -0x80000;
                 RSDK.SetSpriteAnimation(self->aniFrames, ANI_HAMMERDROP, &self->animator, false, 2);
                 self->nextAirState    = StateMachine_None;
                 self->nextGroundState = StateMachine_None;
