@@ -177,6 +177,19 @@ void Player_LateUpdate(void)
 {
     RSDK_THIS(Player);
 
+    if (!self->sidekick && !self->onGround && ControllerInfo[self->controllerID].keyY.press && self->state != Player_State_Transform) {
+        if (self->superState >= SUPERSTATE_SUPER) {
+            self->superState = SUPERSTATE_FADEOUT;
+            EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+            if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
+                sk->superState = SUPERSTATE_FADEOUT;
+        } else {
+            Player_TryTransform(self, 0x7F);
+            EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+            if (sk && sk->classID == Player->classID && self->superState >= SUPERSTATE_SUPER && sk->superState == SUPERSTATE_NONE)
+                Player_TryTransform(sk, 0xFF);
+        }
+    }
     if (self->superState == SUPERSTATE_FADEIN && self->state != Player_State_Transform)
         Player_TryTransform(self, 0x7F);
 
@@ -7228,7 +7241,7 @@ void Player_Input_P1(void)
                     Zone_StartFadeOut(64, 0xF0F0F0);
                 }
 
-                if (globals->gameMode == MODE_ENCORE && controller->keyY.press) {
+                if (globals->gameMode == MODE_ENCORE && self->onGround && controller->keyY.press) {
                     if (HUD->swapCooldown || !Player_CheckValidState(self) || !Player_SwapMainPlayer(false)) {
                         RSDK.PlaySfx(Player->sfxSwapFail, false, 0xFF);
                     }
