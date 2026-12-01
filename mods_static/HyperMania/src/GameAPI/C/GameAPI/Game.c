@@ -93,19 +93,19 @@ DLLExport void LinkGameLogicDLL(EngineInfo *info)
 
     memset(&RSDK, 0, sizeof(RSDKFunctionTable));
 
-    if (info.functionTable)
-        memcpy(&RSDK, info.functionTable, sizeof(RSDKFunctionTable));
+    if (info->functionTable)
+        memcpy(&RSDK, info->functionTable, sizeof(RSDKFunctionTable));
 
 #if RETRO_USE_MOD_LOADER
-    if (info.modTable)
-        memcpy(&Mod, info.modTable, sizeof(ModFunctionTable));
+    if (info->modTable)
+        memcpy(&Mod, info->modTable, sizeof(ModFunctionTable));
 #endif
 
-    GameInfo         = info.gameInfo;
-    SceneInfo        = info.sceneInfo;
-    ControllerInfo   = info.controllerInfo;
-    AnalogStickInfoL = info.stickInfoL;
-    TouchInfo        = info.touchInfo;
-    ScreenInfo       = info.screenInfo;
+    GameInfo         = info->gameInfo;
+    SceneInfo        = info->sceneInfo;
+    ControllerInfo   = info->controllerInfo;
+    AnalogStickInfoL = info->stickInfoL;
+    TouchInfo        = info->touchInfo;
+    ScreenInfo       = info->screenInfo;
 }
 #endif
