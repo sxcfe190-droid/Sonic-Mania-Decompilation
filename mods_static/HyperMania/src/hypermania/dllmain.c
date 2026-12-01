@@ -11,6 +11,7 @@ void StageSetup(void* data) {
 	UNUSED(data);
 
 	// loading save file ---------------------------------------------------
+	if (!globals) return;
 	if (globals->saveSlotID == NO_SAVE_SLOT) {
 		HM_globals->currentSave = &HM_globals->noSaveSlot;
 	} else {
@@ -94,7 +95,9 @@ void InitModAPI() {
 	);
 	printf(" loaded\n");
 
+	RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 1. InitModAPI enter");
 	AddAPIFunctions();
+	RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 2. AddAPIFunctions ok");
 	HM_globals = calloc(1, sizeof(HM_global_t));
 
 	Mod.AddModCallback(MODCB_ONSTAGELOAD, StageSetup);
@@ -123,8 +126,9 @@ void InitModAPI() {
 	Mod.SetSettingsBool("Config:JEAjank", HM_globals->config.JEAjank);
 	Mod.SetSettingsBool("Config:superTailsOnly", HM_globals->config.superTailsOnly);
 	Mod.SetSettingsInteger("Config:hyperMusicLoopPoint", HM_globals->config.hyperMusicLoopPoint);
-	Mod.SaveSettings();
+	RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 3. Config loaded (skipping startup SaveSettings)");
 
+	RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 4. Starting Boilerplate hooks");
 	// Boilerplate ---------------------------------------------------------
 	OBJ_MUSIC_SETUP;
 	OBJ_RING_SETUP;
@@ -163,6 +167,7 @@ void InitModAPI() {
 	MOD_REGISTER_OBJECT_HOOK(ERZStart);
 	MOD_REGISTER_OBJECT_HOOK(BSS_Setup);
 
+	RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 5. Starting Mod hooks");
 	// Mod ------------------------------------------------------------
 	OBJ_SAVE_SETUP;
 	OBJ_PLAYER_SETUP;
@@ -177,6 +182,7 @@ void InitModAPI() {
 	MOD_REGISTER_OBJ_OVERLOAD(ImageTrail, NULL, ImageTrail_LateUpdate_OVERLOAD, NULL, ImageTrail_Draw_OVERLOAD, ImageTrail_Create_OVERLOAD, NULL, NULL, NULL, NULL);
 	MOD_REGISTER_OBJ_OVERLOAD(HPZEmerald, HPZEmerald_Update_Hook, NULL, NULL, HPZEmerald_Draw_Hook, HPZEmerald_Create_Hook, HPZEmerald_StageLoad_Hook, NULL, NULL, NULL);
 
+	RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 6. Registering New objects");
 	// New --------------------------------------------------------------------
 	RSDK_REGISTER_OBJECT(SuperFlicky);
 	RSDK_REGISTER_OBJECT(HyperStars);
@@ -184,18 +190,17 @@ void InitModAPI() {
 	RSDK_REGISTER_OBJECT(HPZSetup);
 	RSDK_REGISTER_OBJECT(HPZIntro);
 	RSDK_REGISTER_OBJECT(HPZBeam);
+	RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 7. InitModAPI COMPLETE!");
 }
 
 #if RETRO_USE_MOD_LOADER
 void InitModAPI();
 
 bool32 LinkModLogic(EngineInfo *info, const char *id) {
-  #if MANIA_USE_PLUS
+	if (!info) return false;
 	LinkGameLogicDLL(info);
-  #else
-	LinkGameLogicDLL(*info);
-  #endif
-	globals = Mod.GetGlobals();
+	if (RSDK.PrintLog) RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 0. LinkGameLogicDLL ok");
+	globals = Mod.GetGlobals ? Mod.GetGlobals() : NULL;
 	modID = id;
 	InitModAPI();
 	return true;
