@@ -19,7 +19,7 @@
 #define ScreenInfo HM_ScreenInfo
 #define globals HM_globals
 #define LinkGameLogicDLL HM_LinkGameLogicDLL
-#define LinkModLogic DLLExport HyperMania_LinkModLogic
+#define LinkModLogic HyperMania_LinkModLogic
 
 #include "GameAPI/Game.c"
 #include "hypermania/dllmain.c"

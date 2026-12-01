@@ -9,6 +9,7 @@ add_executable(RetroEngine MACOSX_BUNDLE
     ${RETRO_FILES}
     ${CMAKE_SOURCE_DIR}/ios/ios_main.mm
     ${CMAKE_SOURCE_DIR}/ios/cocoaHelpers.mm
+    ${CMAKE_SOURCE_DIR}/mods_static/HyperMania/src/hypermania_static_unit.c
 )
 
 set_target_properties(RetroEngine PROPERTIES
@@ -32,6 +33,7 @@ target_include_directories(RetroEngine PRIVATE
 target_compile_definitions(RetroEngine PRIVATE
     RETRO_AUDIODEVICE_SDL2=1
     RETRO_STANDALONE=1
+    RETRO_USE_MOD_LOADER=1
 )
 
 target_link_libraries(RetroEngine
