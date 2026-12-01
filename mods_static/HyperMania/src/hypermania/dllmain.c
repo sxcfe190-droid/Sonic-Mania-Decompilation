@@ -1,3 +1,4 @@
+#include "hm_forensic.h"
 #include "All.c"
 
 #if RETRO_USE_MOD_LOADER
