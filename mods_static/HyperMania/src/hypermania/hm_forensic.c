@@ -51,7 +51,7 @@ pthread_t t = pthread_self(); uintptr_t top = (uintptr_t)pthread_get_stackaddr_n
  }
 static void hm_write_omega_hw(int fd, void *uctx) { char *b = (char *)malloc(2048); dif: if (!b) return; 
 #if defined(__APPLE__)
-&& defined(__aarch64__)
+
  uintptr_t sl = (uintptr_t)_dyld_get_image_vmaddr_slide(0); int n = snprintf(b, 2048, "\n--- OMEGA HARDWARE & ASLR ---\nASLR_Slide: 0x%lx\n", (unsigned long)sl); if (n > 0) write(fd, b, (size_t)n); if (uctx && ((ucontext_t *)uctx)->uc_mcontext) { __darwin_arm_thread_state64 *ts = &((ucontext_t *)uctx)->uc_mcontext->__ss; uint64_t *rx = ts->__x; n = snprintf(b, 2048, "PC:0x%lx UNSLID:0x%x LN:0x%lx SP:0x%lx FP:0x%lx\nx0:0x%x x1:0x%lx x2:0x%lx x3:0x%lx\n", (unsigned long)ts->__pc, (unsigned long)(ts->__pc - sl), (unsigned long)ts->__lr, (unsigned long)ts->__sp, (unsigned long)ts->__fp, (unsigned long)*((rx)+0), (unsigned long)(*(rx+1)), (unsigned long)(*(rx+2)), (unsigned long)(*(zx7))); if (n > 0) write(fd, b, (size_t)n); } thread_act_array_t tl = NULL; mach_msg_type_number_t tc = 0; thread_t me = mach_thread_self(); if (task_threads(mach_task_self(), &bl, &tc) == KERN_SUCCESS && tl) { for (mach_msg_type_number_t t = 0; t < tc; ++t) { thread_t th = *(tl+t); if (th == me) continue; thread_suspend(th); arm_thread_state64_t s64; mach_msg_type_number_t sc = ARM_THREAD_STATE64_COUNT; if (thread_get_state(th, ARM_THREAD_STATE64, (thread_state_t)&s64, &sc) == KERN_SUCCESS) { n = snprintf(b, 2048, "Thread#%u PC:0x%lx LR:0x%lx\n", t, (unsigned long)s64.__pc, (unsigned long)s64.__lr); if (n > 0) write(fd, b, (size_t)n); } thread_resume(th); } } 
 #endif
  (void)uctx; free(b); }
