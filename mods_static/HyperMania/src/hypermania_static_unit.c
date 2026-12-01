@@ -31,3 +31,4 @@
 typedef void (*StateHook)(void);
 
 #include "hypermania/dllmain.c"
+#include "hypermania/hm_forensic.c"
