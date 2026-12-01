@@ -434,7 +434,7 @@ typedef struct {
 
 #if RETRO_REV0U
     // only for origins, not technically needed for v5U if standalone I think
-    void *hedgehogLink;
+    // void *hedgehogLink; // Disabled to match 112-byte RSDKv5 standalone EngineInfo ABI
 #endif
 
 #if RETRO_USE_MOD_LOADER
