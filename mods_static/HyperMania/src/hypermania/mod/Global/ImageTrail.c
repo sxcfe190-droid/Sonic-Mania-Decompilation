@@ -17,7 +17,7 @@ void ImageTrail_Draw_OVERLOAD() {
 
 	// extra after-image for hyper forms
 	ImageTrailExt* ext = (ImageTrailExt*)GetExtMem(RSDK.GetEntitySlot(self));
-	if (self->player && Player_IsHyper(self->player) && ext->stateVisible[0]) {
+	if (ext && self->player && Player_IsHyper(self->player) && ext->stateVisible[0]) {
 		if (ext->stateScale[0] != 0x200) {
 			self->drawFX |= FX_SCALE;
 			self->scale.x = ext->stateScale[0];
@@ -69,13 +69,15 @@ void ImageTrail_LateUpdate_OVERLOAD() {
 	RSDK_THIS(ImageTrail);
 	ImageTrailExt* ext = (ImageTrailExt*)GetExtMem(RSDK.GetEntitySlot(self));
 
-	ext->statePos[0].x     = self->statePos[IMAGETRAIL_TRACK_COUNT - 1].x;
+	if (ext) {
+		ext->statePos[0].x     = self->statePos[IMAGETRAIL_TRACK_COUNT - 1].x;
 	ext->statePos[0].y     = self->statePos[IMAGETRAIL_TRACK_COUNT - 1].y;
 	ext->stateRotation[0]  = self->stateRotation[IMAGETRAIL_TRACK_COUNT - 1];
 	ext->stateScale[0]     = self->stateScale[IMAGETRAIL_TRACK_COUNT - 1];
 	ext->stateDirection[0] = self->stateDirection[IMAGETRAIL_TRACK_COUNT - 1];
 	ext->stateVisible[0]   = self->stateVisible[IMAGETRAIL_TRACK_COUNT - 1];
-	memcpy(&ext->stateAnimator[0], &self->stateAnimator[IMAGETRAIL_TRACK_COUNT - 1], sizeof(Animator));
+		memcpy(&ext->stateAnimator[0], &self->stateAnimator[IMAGETRAIL_TRACK_COUNT - 1], sizeof(Animator));
+	}
 
 	Mod.Super(ImageTrail->classID, SUPER_LATEUPDATE, NULL);
 }

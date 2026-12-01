@@ -29,11 +29,14 @@ void UISaveSlot_Create_OVERLOAD(void* data) {
 	Mod.Super(UISaveSlot->classID, SUPER_CREATE, data);
 	RSDK_THIS(UISaveSlot);
 
+	UISaveSlotExt* uiExt = (UISaveSlotExt*)AllocExtMem(RSDK.GetEntitySlot(self), sizeof(UISaveSlotExt));
+	if (uiExt) {
 #if MANIA_USE_PLUS
-	((UISaveSlotExt*)AllocExtMem(RSDK.GetEntitySlot(self), sizeof(UISaveSlotExt*)))->save = HM_Save_GetDataPtr(self->slotID, self->encoreMode);
+		uiExt->save = HM_Save_GetDataPtr(self->slotID, self->encoreMode);
 #else
-	((UISaveSlotExt*)AllocExtMem(RSDK.GetEntitySlot(self), sizeof(UISaveSlotExt*)))->save = HM_Save_GetDataPtr(self->slotID, false);
+		uiExt->save = HM_Save_GetDataPtr(self->slotID, false);
 #endif
+	}
 }
 
 void UISaveSlot_Draw_OVERLOAD() {
@@ -112,10 +115,11 @@ void UISaveSlot_Draw_OVERLOAD() {
 		else {
 			RSDK.DrawRect(self->position.x - 0x2D0000, self->position.y + 0x3D0000, 0x5A0000, 0x100000, 0x000000, 0xFF, INK_NONE, false);
 
-			HM_SaveRAM* save = ((UISaveSlotExt*)GetExtMem(RSDK.GetEntitySlot(self)))->save;
+			UISaveSlotExt* uiExt = (UISaveSlotExt*)GetExtMem(RSDK.GetEntitySlot(self));
+			HM_SaveRAM* save = uiExt ? uiExt->save : NULL;
 			drawPos.x = self->position.x - 0x240000;
 			drawPos.y = 0x450000 + self->position.y;
-			for (int32 i = 0; i < 7; ++i) {
+			for (int32 i = 0; save && i < 7; ++i) {
 				if (save->transferedEmeralds & 1 << i) {
 					UISaveSlotStaticExt.SEAnimator.frameID = (save->superEmeralds & 1 << i) ? i + 1 : 8;
 					if (UISaveSlotStaticExt.SEAnimator.frameID != 8 && timer & 1) {

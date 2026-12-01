@@ -61,9 +61,10 @@ static void HM_Save_LoadCB(int32 status) {
 
 
 HM_SaveRAM* HM_Save_GetDataPtr(int32 slot, bool32 encore) {
+	if (!HM_globals) return NULL;
+	if (slot < 0) return &HM_globals->noSaveSlot;
 	if (encore) return &HM_globals->saveRAM[slot % 3 + 8];
-	else        return &HM_globals->saveRAM[slot % 8];
-	return &HM_globals->noSaveSlot;
+	return &HM_globals->saveRAM[slot % 8];
 }
 
 void HM_Save_SaveFile() {
