@@ -105,7 +105,7 @@ void* AllocExtMem(int32 owner_id, uint32 bytes) {
 		MOD_PRINT(PRINT_ERROR, "max extended memory objects already reached", "");
 		return NULL;
 	}
-	if (owner_id >= ENTITY_COUNT - TEMPENTITY_COUNT) {
+	if (owner_id < 0 || owner_id >= ENTITY_COUNT - TEMPENTITY_COUNT) {
 		MOD_PRINT(PRINT_ERROR, "temporary entitities are invalid", "");
 		return NULL;
 	}
@@ -130,14 +130,18 @@ void* AllocExtMem(int32 owner_id, uint32 bytes) {
 }
 
 void* GetExtMem(int32 owner_id) {
+	if (owner_id < 0 || owner_id >= ENTITY_COUNT - TEMPENTITY_COUNT) return NULL;
 	const int32 index = ExtMemoryIndex[owner_id];
-	return (index == EXTMEM_FREE_ID) ? NULL : ExtMemory[index].mem;
+	return (index < 0 || index >= MAX_EXTMEM_ENTITIES) ? NULL : ExtMemory[index].mem;
 }
 
 void FreeExtMem(int32 owner_id) {
-	ExtMemoryRevIndex[ExtMemoryIndex[owner_id]] = EXTMEM_FREE_ID;
+	if (owner_id < 0 || owner_id >= ENTITY_COUNT - TEMPENTITY_COUNT) return;
+	const int32 index = ExtMemoryIndex[owner_id];
+	if (index < 0 || index >= MAX_EXTMEM_ENTITIES) return;
+	ExtMemoryRevIndex[index] = EXTMEM_FREE_ID;
 	ExtMemoryIndex[owner_id] = EXTMEM_FREE_ID;
-	--ExtMemory_size;
+	if (ExtMemory_size > 0) --ExtMemory_size;
 }
 
 
@@ -222,11 +226,11 @@ void Generic_BadnikBreak(EntityPlayer* player, Entity* badnik, bool32 spawnAnima
 
 #if MANIA_USE_PLUS
 		StatInfo info;
-		TimeAttackData_TrackEnemyDefeat(&info, Zone_GetZoneID(), Zone->actID, characterID, SceneInfo->filter == (FILTER_BOTH | FILTER_ENCORE),
+		if (TimeAttackData_TrackEnemyDefeat) TimeAttackData_TrackEnemyDefeat(&info, Zone_GetZoneID(), Zone->actID, characterID, SceneInfo->filter == (FILTER_BOTH | FILTER_ENCORE),
 		                                FROM_FIXED(badnik->position.x), FROM_FIXED(badnik->position.y));
 		API.TryTrackStat(&info);
 #else
-		APICallback_TrackEnemyDefeat(Zone_GetZoneID(), Zone->actID, characterID, FROM_FIXED(badnik->position.x), FROM_FIXED(badnik->position.y));
+		if (APICallback_TrackEnemyDefeat) APICallback_TrackEnemyDefeat(Zone_GetZoneID(), Zone->actID, characterID, FROM_FIXED(badnik->position.x), FROM_FIXED(badnik->position.y));
 #endif
 	}
 
@@ -271,11 +275,11 @@ void Generic_BadnikBreak_NoEntity(EntityPlayer* player, Vector2 position, bool32
 
 #if MANIA_USE_PLUS
 		StatInfo info;
-		TimeAttackData_TrackEnemyDefeat(&info, Zone_GetZoneID(), Zone->actID, characterID, SceneInfo->filter == (FILTER_BOTH | FILTER_ENCORE),
+		if (TimeAttackData_TrackEnemyDefeat) TimeAttackData_TrackEnemyDefeat(&info, Zone_GetZoneID(), Zone->actID, characterID, SceneInfo->filter == (FILTER_BOTH | FILTER_ENCORE),
 		                                FROM_FIXED(position.x), FROM_FIXED(position.y));
 		API.TryTrackStat(&info);
 #else
-		APICallback_TrackEnemyDefeat(Zone_GetZoneID(), Zone->actID, characterID, FROM_FIXED(position.x), FROM_FIXED(position.y));
+		if (APICallback_TrackEnemyDefeat) APICallback_TrackEnemyDefeat(Zone_GetZoneID(), Zone->actID, characterID, FROM_FIXED(position.x), FROM_FIXED(position.y));
 #endif
 	}
 
