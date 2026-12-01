@@ -1,5 +1,9 @@
 name: Build Sonic Mania iOS IPA
 
+concurrency:
+  group: ios-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [ master, main ]
@@ -57,7 +61,7 @@ jobs:
             -DRETRO_REVISION=3 \
             -DSDL2_INCLUDE_DIRS="$PWD/SDL2-2.30.9/include" \
             -DSDL2_LIBRARIES="$PWD/build-sdl2/Release-iphoneos/libSDL2.a;$PWD/build-sdl2/Release-iphoneos/libSDL2main.a"
-          cmake --build build-ios --config Release -- -sdk iphoneos CODE_SIGNING_ALLOWED=NO
+          cmake --build build-ios --config Release -j4 -- -sdk iphoneos CODE_SIGNING_ALLOWED=NO
 
       - name: Package IPA (iOS Standard Bundle Fix)
         run: |
