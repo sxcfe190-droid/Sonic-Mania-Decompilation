@@ -16,13 +16,12 @@
 #define TouchInfo HM_TouchInfo
 #define UnknownInfo HM_UnknownInfo
 #define ScreenInfo HM_ScreenInfo
+#define globals HM_EngineGlobals
 #define LinkGameLogicDLL HM_LinkGameLogicDLL
 #define LinkModLogic HyperMania_LinkModLogic
 
 #include "GameAPI/C/GameAPI/Game.h"
-#define globals HM_dummy_globals
 #include "GameAPI/C/GameAPI/Game.c"
-#undef globals
 
 typedef void (*StateHook)(void);
 

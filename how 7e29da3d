@@ -1,0 +1,73 @@
+[33mcommit 7e29da3d7995a846dbca975e69f161258b500f1d[m
+Author: sxcfe190-droid <sxcfe190@gmail.com>
+Date:   Mon Nov 30 17:24:19 2026 +0000
+
+    Add 0-ring airborne transform/detransform, 2P partner sync & Encore swap Hyper persistence
+
+[1mdiff --git a/SonicMania/Objects/Global/Player.c b/SonicMania/Objects/Global/Player.c[m
+[1mindex ae85cb31..b38a0eba 100644[m
+[1m--- a/SonicMania/Objects/Global/Player.c[m
+[1m+++ b/SonicMania/Objects/Global/Player.c[m
+[36m@@ -179,6 +179,16 @@[m [mvoid Player_LateUpdate(void)[m
+ [m
+     if (self->superState == SUPERSTATE_FADEIN && self->state != Player_State_Transform)[m
+         Player_TryTransform(self, 0x7F);[m
+[32m+[m[32m    if (!self->sidekick) {[m
+[32m+[m[32m        EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);[m
+[32m+[m[32m        if (sk && sk->classID == Player->classID) {[m
+[32m+[m[32m            if (self->superState == SUPERSTATE_SUPER && sk->superState == SUPERSTATE_NONE) {[m
+[32m+[m[32m                Player_TryTransform(sk, 0xFF);[m
+[32m+[m[32m            } else if ((self->superState == SUPERSTATE_NONE || self->superState == SUPERSTATE_FADEOUT) && sk->superState == SUPERSTATE_SUPER) {[m
+[32m+[m[32m                sk->superState = SUPERSTATE_FADEOUT;[m
+[32m+[m[32m            }[m
+[32m+[m[32m        }[m
+[32m+[m[32m    }[m
+ [m
+     if (self->state == Player_State_FlyCarried) {[m
+         self->flyCarryLeaderPos.x = self->position.x & 0xFFFF0000;[m
+[36m@@ -1289,14 +1299,14 @@[m [mbool32 Player_TryTransform(EntityPlayer *player, uint8 emeraldMasks)[m
+ #endif[m
+ [m
+ #if MANIA_USE_PLUS[m
+[31m-    if ((player->superState >= SUPERSTATE_SUPER || emeralds != 0b01111111 || player->rings < 50) && emeraldMasks != 0xFF)[m
+[32m+[m[32m    if ((player->superState >= SUPERSTATE_SUPER || emeralds != 0b01111111 ) && emeraldMasks != 0xFF)[m
+         return false;[m
+ [m
+     RSDK.StopSfx(Player->sfxSwapFail);[m
+     if (globals->secrets & SECRET_SUPERDASH)[m
+         player->stateAbility = ERZStart_Player_StartSuperFly;[m
+ #else[m
+[31m-    if (player->superState >= SUPERSTATE_SUPER || emeralds != 0b01111111 || player->rings < 50)[m
+[32m+[m[32m    if (player->superState >= SUPERSTATE_SUPER || emeralds != 0b01111111 )[m
+         return false;[m
+ #endif[m
+ [m
+[36m@@ -3834,8 +3844,12 @@[m [mbool32 Player_SwapMainPlayer(bool32 forceSwap)[m
+     sidekick->playerID        = RSDK.GetEntitySlot(sidekick);[m
+     Player_UpdatePhysicsState(sidekick);[m
+ [m
+[31m-    if (sidekick->superState == SUPERSTATE_SUPER)[m
+[31m-        Player_TryTransform(self, 0xFF);[m
+[32m+[m[32m    if (sidekick->superState == SUPERSTATE_SUPER || self->superState == SUPERSTATE_SUPER) {[m
+[32m+[m[32m        if (self->superState == SUPERSTATE_NONE)[m
+[32m+[m[32m            Player_TryTransform(self, 0xFF);[m
+[32m+[m[32m        if (sidekick->superState == SUPERSTATE_NONE)[m
+[32m+[m[32m            Player_TryTransform(sidekick, 0xFF);[m
+[32m+[m[32m    }[m
+ [m
+     globals->playerID = self->characterID + (sidekick->characterID << 8);[m
+     RSDK.PlaySfx(Player->sfxSwap, false, 255);[m
+[36m@@ -6759,7 +6773,19 @@[m [mvoid Player_JumpAbility_Sonic(void)[m
+ #if GAME_VERSION != VER_100[m
+             else {[m
+                 if (ControllerInfo[self->controllerID].keyY.press)[m
+[32m+[m[32m                    {[m
+[32m+[m[32m                if (self->superState >= SUPERSTATE_SUPER) {[m
+[32m+[m[32m                    self->superState = SUPERSTATE_FADEOUT;[m
+[32m+[m[32m                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);[m
+[32m+[m[32m                    if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)[m
+[32m+[m[32m                        sk->superState = SUPERSTATE_FADEOUT;[m
+[32m+[m[32m                } else {[m
+                     Player_TryTransform(self, SaveGame_GetSaveRAM()->collectedEmeralds);[m
+[32m+[m[32m                    EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);[m
+[32m+[m[32m                  
