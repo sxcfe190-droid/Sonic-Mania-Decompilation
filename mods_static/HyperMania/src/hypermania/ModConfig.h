@@ -21,3 +21,6 @@ typedef struct {
 extern ModConfig_t ModConfig;
 
 #endif //! MOD_CONFIG_H
+
+#include <stdio.h>
+static inline void HM_WriteTrace(const char *m){FILE *f=fopen("hm_trace.txt","a");if(f){fprintf(f,"%s\n",m);fflush(f);fclose(f);}}
