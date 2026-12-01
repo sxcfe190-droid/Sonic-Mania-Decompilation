@@ -84,7 +84,7 @@ void LinkGameLogicDLL(EngineInfo *info)
     ScreenInfo  = info->screenInfo;
 }
 #else
-void LinkGameLogicDLL(EngineInfo info)
+DLLExport void LinkGameLogicDLL(EngineInfo info)
 {
     // Actual params are:
     // void LinkGameLogicDLL(void *functionTable, RSDKGameInfo *gameInfo, RSDKSceneInfo *sceneInfo, RSDKControllerState *controllerInfo,
