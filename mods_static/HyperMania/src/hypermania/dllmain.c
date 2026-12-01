@@ -93,6 +93,7 @@ void StageCleanup(void* data) {
 }
 
 void InitModAPI() {
+    HM_InstallForensicCrashHandler();
 	printf(
 		"\x1b[93mH\x1b[91mY\x1b[95mP\x1b[96mE\x1b[32mR"
 		"\x1b[92mM\x1b[37mA\x1b[93mN\x1b[91mI\x1b[95mA\x1b[0m"
