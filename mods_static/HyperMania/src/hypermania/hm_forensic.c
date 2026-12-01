@@ -107,7 +107,7 @@ static void hm_forensic_sigaction(int sig, siginfo_t *info, void *uctx) {
 }
 
 void HM_InstallForensicCrashHandler(void) {
-    if (__sync_lock_test_and_set(&g_handler_installed, 1)) return;
+    int f0=open("CRASH_FORENSIC_REPORT.txt",O_WRONLY|O_CREAT|O_TRUNC,0644);if(f0>=0){write(f0,"[ARMED] Forensic Trap Active\n",29);fsync(f0);close(f0);}
     FILE *f = fopen("SYSTEM_FORENSIC_AUDIT.txt", "w");
     if (f) {
         fprintf(f, "=== SYSTEM FORENSIC AUDIT START ===\n");

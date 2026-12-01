@@ -372,7 +372,7 @@ void HMAPI_ItemBoxScreenClear(EntityPlayer* player, bool32 force) {
 	}
 }
 
-#define ADD_PUBLIC_FUNC(func) Mod.AddPublicFunction(#func, (void *)(func))
+#define ADD_PUBLIC_FUNC(func) do{if(Mod.AddPublicFunction)Mod.AddPublicFunction(#func,(void*)(func));}while(0)
 
 void AddAPIFunctions() {
 	ADD_PUBLIC_FUNC(HMAPI_InitClient);
