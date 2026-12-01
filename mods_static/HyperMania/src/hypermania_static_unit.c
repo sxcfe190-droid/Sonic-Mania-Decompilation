@@ -1,5 +1,4 @@
-#include "GameAPI/Game.h"
-
+#define RETRO_USE_MOD_LOADER 1
 #define RSDK HM_RSDK
 #define API HM_API
 #define Mod HM_Mod
@@ -17,9 +16,14 @@
 #define TouchInfo HM_TouchInfo
 #define UnknownInfo HM_UnknownInfo
 #define ScreenInfo HM_ScreenInfo
-#define globals HM_globals
 #define LinkGameLogicDLL HM_LinkGameLogicDLL
 #define LinkModLogic HyperMania_LinkModLogic
 
-#include "GameAPI/Game.c"
+#include "GameAPI/C/GameAPI/Game.h"
+#define globals HM_dummy_globals
+#include "GameAPI/C/GameAPI/Game.c"
+#undef globals
+
+typedef void (*StateHook)(void);
+
 #include "hypermania/dllmain.c"

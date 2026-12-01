@@ -1,3 +1,4 @@
+include_directories(${CMAKE_SOURCE_DIR}/mods_static/HyperMania/src ${CMAKE_SOURCE_DIR}/mods_static/HyperMania/src/GameAPI/C ${CMAKE_SOURCE_DIR}/mods_static/HyperMania/src/hypermania)
 set(RETRO_SUBSYSTEM "SDL2" CACHE STRING "The subsystem to use" FORCE)
 set(COMPILE_OGG TRUE)
 set(COMPILE_THEORA TRUE)
@@ -33,7 +34,7 @@ target_include_directories(RetroEngine PRIVATE
 target_compile_definitions(RetroEngine PRIVATE
     RETRO_AUDIODEVICE_SDL2=1
     RETRO_STANDALONE=1
-    RETRO_USE_MOD_LOADER=1
+    
 )
 
 target_link_libraries(RetroEngine
