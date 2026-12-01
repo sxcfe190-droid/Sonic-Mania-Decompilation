@@ -208,7 +208,7 @@ bool32 LinkModLogic(EngineInfo *info, const char *id) {
 	HM_InstallForensicCrashHandler();
 	HM_FlightRecord("HM_CORE", "LinkModLogic", id, info, NULL);
 	HM_WriteAuditLine("[AUDIT][LinkModLogic] id=%s info=%p", id ? id : "NULL", info);
-	if (!info) return false;
+	static int hm_linked=0; if (hm_linked) return true; if (!info) return false; hm_linked=1;
 	LinkGameLogicDLL(info);
 	if (RSDK.PrintLog) RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 0. LinkGameLogicDLL ok");
 	globals = Mod.GetGlobals ? Mod.GetGlobals() : NULL;
