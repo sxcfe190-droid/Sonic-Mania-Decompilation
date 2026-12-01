@@ -29,7 +29,7 @@ void HM_WriteAuditLine(const char *fmt, ...) {
 #include <pthread.h>
 #include <sys/stat.h>
 
-#if defined(__APPLE__)
+#if defined(__APPLE__) && defined(__aarch64__)
 #include <mach/mach.h>
 #include <mach/vm_map.h>
 #include <mach-o/dyld.h>
@@ -39,18 +39,18 @@ void HM_WriteAuditLine(const char *fmt, ...) {
 
 void HM_AuditCheckFile(const char *p) { struct stat st; if (stat(p, &st) == 0) HM_WriteAuditLine("[ASSET_CHECK] OK | %s (%dd bytes)", p, (long long)st.st_size); else HM_WriteAuditLine("[ASSET_CHECK] MISSING | %s (NOT FOUND)", p); }
 int HM_CheckPtrValid(const void *ptr, const char *label) { if (!ptr) { HM_WriteAuditLine("[VM_PTR] NULL | %s", label?label:"?"); return 0; } 
-#if defined(__APPLE__)
+#if defined(__APPLE__) && defined(__aarch64__)
 vm_address_t a = (vm_address_t)ptr; vm_size_t sz = 0; vm_region_basic_info_data_64_t inf; mach_msg_type_number_t c = VM_REGION_BASIC_INFO_COUNT_64; mach_port_t o = MACH_PORT_NULL; if (vm_region_64(mach_task_self(), &a, &sz, VM_REGION_BASIC_INFO_64, (vm_region_info_t)&inf, &c, &o) != KERN_SUCCESS || (vm_address_t)ptr < a || !(inf.protection & VM_PROT_READ)) { HM_WriteAuditLine("[VM_PTR] INVALID | %s=%p", label?label:"?", ptr); return 0; } 
 #endif
  return 1; }
 size_t HM_CheckStackMargin(const char *w) { 
-#if defined(__APPLE__)
+#if defined(__APPLE__) && defined(__aarch64__)
 pthread_t t = pthread_self(); uintptr_t top = (uintptr_t)pthread_get_stackaddr_np(t); size_t sz = pthread_get_stacksize_np(t); uintptr_t sp = (uintptr_t)&t; size_t m = (sp > (top - sz)) ? (size_t)(sp - (top - sz)) : 0; if (m < 65536) HM_WriteAuditLine("[STACK_WARN] margin=%zu at %s", m, w?w:"?"); return m; #else
 (void)w; return 0; 
 #endif
  }
 static void hm_write_omega_hw(int fd, void *uctx) { char *b = (char *)malloc(2048); dif: if (!b) return; 
-#if defined(__APPLE__)
+#if defined(__APPLE__) && defined(__aarch64__)
 
  uintptr_t sl = (uintptr_t)_dyld_get_image_vmaddr_slide(0); int n = snprintf(b, 2048, "\n--- OMEGA HARDWARE & ASLR ---\nASLR_Slide: 0x%lx\n", (unsigned long)sl); if (n > 0) write(fd, b, (size_t)n); if (uctx && ((ucontext_t *)uctx)->uc_mcontext) { __darwin_arm_thread_state64 *ts = &((ucontext_t *)uctx)->uc_mcontext->__ss; uint64_t *rx = ts->__x; n = snprintf(b, 2048, "PC:0x%lx UNSLID:0x%x LN:0x%lx SP:0x%lx FP:0x%lx\nx0:0x%x x1:0x%lx x2:0x%lx x3:0x%lx\n", (unsigned long)ts->__pc, (unsigned long)(ts->__pc - sl), (unsigned long)ts->__lr, (unsigned long)ts->__sp, (unsigned long)ts->__fp, (unsigned long)*((rx)+0), (unsigned long)(*(rx+1)), (unsigned long)(*(rx+2)), (unsigned long)(*(zx7))); if (n > 0) write(fd, b, (size_t)n); } thread_act_array_t tl = NULL; mach_msg_type_number_t tc = 0; thread_t me = mach_thread_self(); if (task_threads(mach_task_self(), &bl, &tc) == KERN_SUCCESS && tl) { for (mach_msg_type_number_t t = 0; t < tc; ++t) { thread_t th = *(tl+t); if (th == me) continue; thread_suspend(th); arm_thread_state64_t s64; mach_msg_type_number_t sc = ARM_THREAD_STATE64_COUNT; if (thread_get_state(th, ARM_THREAD_STATE64, (thread_state_t)&s64, &sc) == KERN_SUCCESS) { n = snprintf(b, 2048, "Thread#%u PC:0x%lx LR:0x%lx\n", t, (unsigned long)s64.__pc, (unsigned long)s64.__lr); if (n > 0) write(fd, b, (size_t)n); } thread_resume(th); } } 
 #endif
