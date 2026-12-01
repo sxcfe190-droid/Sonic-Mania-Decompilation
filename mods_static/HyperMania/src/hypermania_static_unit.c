@@ -1,4 +1,8 @@
+#define RETRO_REV02 1
 #define RETRO_USE_MOD_LOADER 1
+#define MANIA_USE_PLUS 1
+#define GAME_IS_MANIA 1
+
 #define RSDK HM_RSDK
 #define API HM_API
 #define Mod HM_Mod
