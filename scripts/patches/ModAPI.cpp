@@ -1,3 +1,5 @@
+extern "C" void HM_FlightRecord(const char *, const char *, const char *, void *, void *);
+extern "C" void HM_WriteAuditLine(const char *, ...);
 extern "C" bool HyperMania_LinkModLogic(void *, const char *);
 #include "RSDK/Core/RetroEngine.hpp"
 #include <algorithm>
@@ -277,6 +279,7 @@ void RSDK::LoadModSettings()
 
 void RSDK::ApplyModChanges()
 {
+    HM_FlightRecord("CPP_ENGINE", "ApplyModChanges", "Enter", NULL, NULL);
 #if RETRO_REV0U
     uint32 category                      = sceneInfo.activeCategory;
     uint32 scene                         = sceneInfo.listPos;
@@ -505,6 +508,7 @@ void RSDK::UnloadMods()
 
 void RSDK::LoadMods(bool newOnly, bool32 getVersion)
 {
+    HM_FlightRecord("CPP_ENGINE", "LoadMods", newOnly ? "newOnly=1" : "newOnly=0", (void*)(size_t)getVersion, NULL);
     if (modList.capacity() < 64) modList.reserve(64);
     if (!newOnly) {
         UnloadMods();
@@ -1786,6 +1790,7 @@ void RSDK::ModRegisterObject_STD(Object **staticVars, Object **modStaticVars, co
         info->inherited = inherit;
 
         if (HASH_MATCH_MD5(info->hash, inherit->hash)) {
+            HM_WriteAuditLine("[AUDIT][ModRegisterObject] Override %s | modStatic=%p baseStatic=%p baseVal=%p", name, staticVars, inherit->staticVars, inherit->staticVars ? *inherit->staticVars : NULL);
             // Preserve original staticVars pointer so base game staticVars never becomes NULL
             if (staticVars && inherit->staticVars && staticVars != inherit->staticVars) {
                 *staticVars = *inherit->staticVars;

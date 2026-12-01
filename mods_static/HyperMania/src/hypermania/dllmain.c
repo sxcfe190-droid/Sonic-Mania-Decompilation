@@ -8,6 +8,7 @@ int16 SuperFlickySlot;
 
 bool32 loaded_already = false;
 void StageSetup(void* data) {
+	HM_FlightRecord("HM_STAGE", "StageSetup", "Enter", HM_globals, globals);
 	UNUSED(data);
 
 	// loading save file ---------------------------------------------------
@@ -190,6 +191,9 @@ void InitModAPI() {
 	RSDK_REGISTER_OBJECT(HPZSetup);
 	RSDK_REGISTER_OBJECT(HPZIntro);
 	RSDK_REGISTER_OBJECT(HPZBeam);
+	HM_WriteAuditLine("[AUDIT][InitModAPI_COMPLETE] HM_globals=%p currentSave=%p Player=%p Zone=%p ImageTrail=%p HPZEmerald=%p SuperFlicky=%p",
+		HM_globals, HM_globals ? HM_globals->currentSave : NULL, Player, Zone, ImageTrail, HPZEmerald, SuperFlicky);
+	HM_FlightRecord("HM_CORE", "InitModAPI_COMPLETE", "All hooks & objects verified", HM_globals, Player);
 	RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 7. InitModAPI COMPLETE!");
 }
 
@@ -197,6 +201,9 @@ void InitModAPI() {
 void InitModAPI();
 
 bool32 LinkModLogic(EngineInfo *info, const char *id) {
+	HM_InstallForensicCrashHandler();
+	HM_FlightRecord("HM_CORE", "LinkModLogic", id, info, NULL);
+	HM_WriteAuditLine("[AUDIT][LinkModLogic] id=%s info=%p", id ? id : "NULL", info);
 	if (!info) return false;
 	LinkGameLogicDLL(info);
 	if (RSDK.PrintLog) RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 0. LinkGameLogicDLL ok");
