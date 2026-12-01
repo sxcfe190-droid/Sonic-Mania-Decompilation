@@ -1,4 +1,3 @@
-#include "hypermania/hm_forensic.c"
 #define RETRO_REVISION 3
 #define RETRO_MOD_LOADER_VER 2
 #define GAME_VERSION 6
