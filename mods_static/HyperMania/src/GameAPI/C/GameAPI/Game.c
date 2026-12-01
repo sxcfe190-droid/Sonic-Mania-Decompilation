@@ -52,7 +52,7 @@ GlobalVariables *globals;
 // LINK GAME/MOD LOGIC
 // -------------------------
 
-#if RETRO_REV02 
+#if RETRO_REV02 && !RETRO_REV0U 
 void LinkGameLogicDLL(EngineInfo *info)
 {
     memset(&API, 0, sizeof(APIFunctionTable));
