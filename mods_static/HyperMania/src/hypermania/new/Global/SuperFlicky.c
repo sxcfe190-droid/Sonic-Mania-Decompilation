@@ -83,7 +83,7 @@ void SuperFlicky_Update(void) {
 					info->onHit(self->player, self->instanceTarget[i]);
 					self->instanceTarget[i]->position = old_pos;
 					self->instanceTarget[i] = NULL;
-					self->instanceCooldown[i] = 120;
+					self->instanceCooldown[i] = 6;
 				}
 				if (self->instanceTarget[i]) self->instanceTarget[i]->position = old_pos;
 			}
@@ -262,7 +262,7 @@ void SuperFlicky_HandleAttack(int32 slot) {
 	const attackinfo_t* info = IsATKEntity(self->instanceTarget[slot], ATKFLAG_NONE, false);
 	if (self->instanceTarget[slot]->active == ACTIVE_DISABLED || !info || !info->checkVulnerable(self->instanceTarget[slot])) {
 		self->instanceTarget[slot] = NULL;
-		self->instanceCooldown[slot] = 12; // TODO is this even supposed to happen? make sure to check AIR code later
+		self->instanceCooldown[slot] = 2; // TODO is this even supposed to happen? make sure to check AIR code later
 	}
 }
 

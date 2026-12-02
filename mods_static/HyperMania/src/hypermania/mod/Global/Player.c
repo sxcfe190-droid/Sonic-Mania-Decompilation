@@ -171,9 +171,54 @@ void Player_Update_OVERLOAD() {
 
 	// hyper transformation ------------------------------------------------
 	RSDKControllerState* controller = &ControllerInfo[self->controllerID];
-	if (!ext->is_hyper
-	&& (HM_globals->currentSave->superEmeralds == 0b01111111 || SceneInfo->debugMode)
-	&& ((!HM_globals->config.twoHeavensMode && HM_globals->currentSave->superEmeralds == 0b01111111) || (self->superState == SUPERSTATE_SUPER && self->up && controller->keyY.press))) {
+	    bool32 hasEmeralds = SceneInfo->debugMode;
+    if (HM_globals && HM_globals->currentSave && (HM_globals->currentSave->superEmeralds == 0x7F)) hasEmeralds = true;
+    if (SaveGame && SaveGame->saveRAM && (SaveGame->saveRAM->collectedEmeralds == 0x7F)) hasEmeralds = true;
+    if (!self->onGround && controller->keyY.press) {
+        if (self->up && hasEmeralds) {
+            if (self->superState != SUPERSTATE_SUPER) Player_TryTransform(self, 0);
+            self->superState = SUPERSTATE_SUPER;
+            ext->is_hyper = true;
+            ext->can_dash = true;
+        } else if (!self->up) {
+            if (self->superState == SUPERSTATE_SUPER) {
+                self->superState = SUPERSTATE_NONE;
+                ext->is_hyper = false;
+            } else if (hasEmeralds) {
+                ext->is_hyper = false;
+                Player_TryTransform(self, 0);
+                self->superState = SUPERSTATE_SUPER;
+            }
+        }
+    }
+    if (ext->is_hyper && self->superState == SUPERSTATE_SUPER) {
+        if (self->topSpeed < 0xB8000) self->topSpeed = 0xB8000;
+        if (self->acceleration < 0x3000) self->acceleration = 0x3000;
+        if (self->airAcceleration < 0x4800) self->airAcceleration = 0x4800;
+        if (self->jumpStrength < 0x88000) self->jumpStrength = 0x88000;
+        if (self->characterID == ID_SONIC) ext->can_dash = true;
+    }
+    if (self == RSDK_GET_ENTITY(SLOT_PLAYER1, Player)) {
+        EntityPlayer *p2 = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+        PlayerExt *ext2 = p2 ? (PlayerExt *)GetExtMem(SLOT_PLAYER2) : NULL;
+        if (p2 && p2->classID == Player->classID && ext2) {
+            if (self->superState == SUPERSTATE_SUPER) {
+                if (p2->superState != SUPERSTATE_SUPER) p2->superState = SUPERSTATE_SUPER;
+                ext2->is_hyper = ext->is_hyper;
+                if (ext2->is_hyper) {
+                    if (p2->topSpeed < 0xB8000) p2->topSpeed = 0xB8000;
+                    if (p2->acceleration < 0x3000) p2->acceleration = 0x3000;
+                    if (p2->airAcceleration < 0x4800) p2->airAcceleration = 0x4800;
+                    if (p2->jumpStrength < 0x88000) p2->jumpStrength = 0x88000;
+                    if (p2->characterID == ID_SONIC) ext2->can_dash = true;
+                }
+            } else if (p2->superState == SUPERSTATE_SUPER) {
+                p2->superState = SUPERSTATE_NONE;
+                ext2->is_hyper = false;
+            }
+        }
+    }
+    if (!ext->is_hyper && hasEmeralds && self->superState == SUPERSTATE_SUPER && self->up && controller->keyY.press) {
 		ext->blend.state = HYPERBLEND_FADEIN;
 		ext->blend.amount = 0;
 		ext->is_hyper = true;

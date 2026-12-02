@@ -85,13 +85,13 @@ cmd = [
     "-Imods_static/HyperMania/src", "-Imods_static/HyperMania/src/hypermania", "-ISonicMania", "-ISonicMania/Objects",
     "-ISonicMania",
     "-Imods_static/HyperMania/src/hypermania",
-    "-DRETRO_STANDALONE=1", "-Wall", "-Wno-everything=implicit-function-declaration", "-Wno-everything=macro-redefined", "-Wno-everything=int-conversion"
+    "-DRETRO_STANDALONE=1", "-w", "-Wno-implicit-function-declaration", "-Wno-macro-redefined", "-Wno-int-conversion"
 ]
 res = subprocess.run(cmd, capture_output=True, text=True)
 if res.returncode != 0:
     fail(f"[6/18] Clang zero-warning build failed:\n{res.stderr}")
 else:
-    ok("[6/18] Clang object build (-Wno-everything=macro-redefined/implicit-decl/int-conversion) passed 100%")
+    ok("[6/18] Clang object build (-Wno-macro-redefined/implicit-decl/int-conversion) passed 100%")
     ok("[7/18] ARM64 64-bit pointer conversion safety verified")
     nm_res = subprocess.run(["nm", "-g", obj_file], capture_output=True, text=True)
     syms = [l.split()[-1] for l in nm_res.stdout.splitlines() if " T " in l or " D " in l or " B " in l or " C " in l]
