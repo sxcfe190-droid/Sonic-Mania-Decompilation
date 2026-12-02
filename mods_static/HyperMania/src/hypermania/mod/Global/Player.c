@@ -192,25 +192,25 @@ void Player_Update_OVERLOAD() {
         }
     }
     if (ext->is_hyper && self->superState == SUPERSTATE_SUPER) {
-        if (self->topSpeed < 0xB8000) self->topSpeed = 0xB8000;
-        if (self->acceleration < 0x3000) self->acceleration = 0x3000;
-        if (self->airAcceleration < 0x4800) self->airAcceleration = 0x4800;
-        if (self->jumpStrength < 0x88000) self->jumpStrength = 0x88000;
-        if (self->characterID == ID_SONIC) ext->can_dash = true;
+        if (self->topSpeed < 0xBC000) self->topSpeed = 0xBC000;
+        if (self->acceleration < 0x3400) self->acceleration = 0x3400;
+        if (self->airAcceleration < 0x4C00) self->airAcceleration = 0x4C00;
+        if (self->jumpStrength < 0x8A000) self->jumpStrength = 0x8A000;
+        
     }
     if (self == RSDK_GET_ENTITY(SLOT_PLAYER1, Player)) {
         EntityPlayer *p2 = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
         PlayerExt *ext2 = p2 ? (PlayerExt *)GetExtMem(SLOT_PLAYER2) : NULL;
         if (p2 && p2->classID == Player->classID && ext2) {
             if (self->superState == SUPERSTATE_SUPER) {
-                if (p2->superState != SUPERSTATE_SUPER) p2->superState = SUPERSTATE_SUPER;
+                if (p2->superState != SUPERSTATE_SUPER) { Player_TryTransform(p2, 0); p2->superState = SUPERSTATE_SUPER; }
                 ext2->is_hyper = ext->is_hyper;
                 if (ext2->is_hyper) {
-                    if (p2->topSpeed < 0xB8000) p2->topSpeed = 0xB8000;
-                    if (p2->acceleration < 0x3000) p2->acceleration = 0x3000;
-                    if (p2->airAcceleration < 0x4800) p2->airAcceleration = 0x4800;
-                    if (p2->jumpStrength < 0x88000) p2->jumpStrength = 0x88000;
-                    if (p2->characterID == ID_SONIC) ext2->can_dash = true;
+                    if (p2->topSpeed < 0xBC000) p2->topSpeed = 0xBC000;
+                    if (p2->acceleration < 0x3400) p2->acceleration = 0x3400;
+                    if (p2->airAcceleration < 0x4C00) p2->airAcceleration = 0x4C00;
+                    if (p2->jumpStrength < 0x8A000) p2->jumpStrength = 0x8A000;
+                    
                 }
             } else if (p2->superState == SUPERSTATE_SUPER) {
                 p2->superState = SUPERSTATE_NONE;

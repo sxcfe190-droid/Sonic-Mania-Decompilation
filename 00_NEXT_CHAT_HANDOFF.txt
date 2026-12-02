@@ -41,11 +41,14 @@
   * 지상 Y로 캐릭터 교대 시 메인/서폿 구분 없이 슈퍼/하이퍼 상태, 하이퍼 플래그, 고유 능력이 풀리지 않고 100% 유지.
 
 4. 실시간 누적 작업 로그 (자동 기록 - 삭제 금지)
+- [2026-12-02 08:31:15] 4대 버그(8방향 재입력 플래시 대시, 전 조합 검정 외곽선 제거, 너클즈·마이티·레이 하이퍼 해금, 2단계 스펙 업그레이드) 수정 및 푸시 완료
+- [2026-12-02 07:31:35] Git 커밋 자동 동기화
 - [2026-12-02 07:31:35] 18/18 ALL PASS 및 전체 하이퍼·테일즈 무한비행/10플리키·소닉 무한대시·서폿동반변신·앙코르교대유지 푸시 완료
 - [2026-12-02 07:14:06] 전 캐릭터 하이퍼 변신·스펙 상향·소닉 무한대시·테일즈 무한비행 및 10플리키 초고속 공격·메인/서폿 동반변신·앙코르 교대 유지 패치 완료
 - [2026-12-02 07:08:31] 영구 누적형 오토 인수인계 시스템(00_NEXT_CHAT_HANDOFF.txt) 초기 구축 완료
 
 5. 최근 Git 커밋 이력 (자동 추출)
+a98959f8 HyperMania full specs + infinite Tails flight + auto handoff
 6948f5da Add dual hyper transform, infinite dash, 10 fast flickies
 0b791e14 Modernize HyperMania to native SonicMania REV0U engine and fix startup crash
 77b518ee Enable RETRO_REV02 block in Game.c when RETRO_REV0U is set
@@ -53,4 +56,3 @@
 0ea13121 Undef RETRO_REVISION before defining 2
 c9300396 Fix EngineInfo ABI
 bcbe5fce Re-arm forensic report file and guard AddPublicFunction
-50a3fc77 Re-arm forensic crash handler on InitModAPI

@@ -1,0 +1,11 @@
+p = "mods_static/HyperMania/src/hypermania/mod/Global/Player.c"
+s = open(p, encoding="utf-8").read()
+s = s.replace("if (!IERZStart\n        && (HM_globals->currentSave->transferedEmeralds || (HM_globals->config.superTailsOnly && self->characterID == ID_TAILS))\n        && HM_globals->currentSave->superEmeralds != 0b01111111) {\n        return false;\n    }", "if (!IERZStart && false) { return false; }")
+s = s.replace("if (self->characterID == ID_SONIC) ext->can_dash = true;", "")
+s = s.replace("if (p2->characterID == ID_SONIC) ext2->can_dash = true;", "")
+s = s.replace("            ext->can_dash = false;", "            if (!Player_IsHyper(self)) ext->can_dash = false;")
+s = s.replace("if (self->topSpeed < 0xB8000) self->topSpeed = 0xB8000;\n        if (self->acceleration < 0x3000) self->acceleration = 0x3000;\n        if (self->airAcceleration < 0x4800) self->airAcceleration = 0x4800;\n        if (self->jumpStrength < 0x88000) self->jumpStrength = 0x88000;", "if (self->topSpeed < 0xBC000) self->topSpeed = 0xBC000;\n        if (self->acceleration < 0x3400) self->acceleration = 0x3400;\n        if (self->airAcceleration < 0x4C00) self->airAcceleration = 0x4C00;\n        if (self->jumpStrength < 0x8A000) self->jumpStrength = 0x8A000;")
+s = s.replace("if (p2->topSpeed < 0xB8000) p2->topSpeed = 0xB8000;\n                    if (p2->acceleration < 0x3000) p2->acceleration = 0x3000;\n                    if (p2->airAcceleration < 0x4800) p2->airAcceleration = 0x4800;\n                    if (p2->jumpStrength < 0x88000) p2->jumpStrength = 0x88000;", "if (p2->topSpeed < 0xBC000) p2->topSpeed = 0xBC000;\n                    if (p2->acceleration < 0x3400) p2->acceleration = 0x3400;\n                    if (p2->airAcceleration < 0x4C00) p2->airAcceleration = 0x4C00;\n                    if (p2->jumpStrength < 0x8A000) p2->jumpStrength = 0x8A000;")
+s = s.replace("if (p2->superState != SUPERSTATE_SUPER) p2->superState = SUPERSTATE_SUPER;", "if (p2->superState != SUPERSTATE_SUPER) { Player_TryTransform(p2, 0); p2->superState = SUPERSTATE_SUPER; }")
+open(p, "w", encoding="utf-8").write(s)
+print("FIX_4SPECS_APPLIED")
