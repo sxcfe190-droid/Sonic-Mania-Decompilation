@@ -2,9 +2,8 @@
 
 #if MANIA_USE_PLUS
   extern ObjectGigaMetal* GigaMetal;
-
-  extern void (*GigaMetal_StateBody_Marching)();
-  extern void (*GigaMetal_Hit)();
+// [Modernized: uses native GigaMetal_StateBody_Marching]
+// [Modernized: uses native GigaMetal_Hit]
 
   void GigaMetal_EnemyInfoHook();
 

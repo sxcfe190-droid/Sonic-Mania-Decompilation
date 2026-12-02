@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectScarab* Scarab;
-
-extern void (*Scarab_HandlePlayerRelease)();
+// [Modernized: uses native Scarab_HandlePlayerRelease]
 
 void Scarab_EnemyInfoHook();
 

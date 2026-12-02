@@ -1,7 +1,7 @@
 #include "Motobug.h"
 
 ObjectMotobug* Motobug;
-void (*Motobug_State_Smoke)();
+// [Modernized native C def: Motobug_State_Smoke]
 
 bool32 Motobug_CheckVulnerable(Entity* self) {
 	return (((EntityMotobug*)self)->state != Motobug_State_Smoke);

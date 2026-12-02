@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectClucker* Clucker;
-
-extern void (*Clucker_State_Destroyed)();
-extern void (*Clucker_State_Egg)();
+// [Modernized: uses native Clucker_State_Destroyed]
+// [Modernized: uses native Clucker_State_Egg]
 
 void Clucker_EnemyInfoHook();
 

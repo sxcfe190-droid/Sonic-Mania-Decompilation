@@ -1,10 +1,10 @@
 #include "Rexon.h"
 
 ObjectRexon *Rexon;
-void (*Rexon_State_Hidden)();
-void (*Rexon_State_Rising)();
-void (*Rexon_State_Shooting)();
-void (*Rexon_State_Destroyed)();
+// [Modernized native C def: Rexon_State_Hidden]
+// [Modernized native C def: Rexon_State_Rising]
+// [Modernized native C def: Rexon_State_Shooting]
+// [Modernized native C def: Rexon_State_Destroyed]
 
 bool32 Rexon_CheckVulnerable(Entity* self) {
 	return (

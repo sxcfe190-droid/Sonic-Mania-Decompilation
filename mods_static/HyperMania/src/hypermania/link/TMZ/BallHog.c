@@ -1,7 +1,7 @@
 #include "BallHog.h"
 
 ObjectBallHog *BallHog;
-void (*BallHog_State_Bomb)();
+// [Modernized native C def: BallHog_State_Bomb]
 
 bool32 BallHog_CheckVulnerable(Entity* self) {
 	return (((EntityBallHog*)self)->state != BallHog_State_Bomb);

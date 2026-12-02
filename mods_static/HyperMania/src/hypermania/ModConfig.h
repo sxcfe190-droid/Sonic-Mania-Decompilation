@@ -1,7 +1,7 @@
 #ifndef MOD_CONFIG_H
 #define MOD_CONFIG_H
 
-#include "GameAPI/Game.h"
+#include "HM_ModernObjects.h"
 
 typedef struct {
 	int32 hyperStyle; /* 0 - rainbow sonic, brighter super palettes for everyone else

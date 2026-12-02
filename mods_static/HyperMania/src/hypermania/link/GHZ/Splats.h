@@ -1,12 +1,11 @@
 #pragma once
 
 extern ObjectSplats* Splats;
-
-extern void (*Splats_State_BounceAround)();
-extern void (*Splats_State_JumpOutOfJar)();
-extern void (*Splats_State_HandleBouncing)();
-extern void (*Splats_State_HandleLanding)();
-extern void (*Splats_State_NoMoreJumps)();
+// [Modernized: uses native Splats_State_BounceAround]
+// [Modernized: uses native Splats_State_JumpOutOfJar]
+// [Modernized: uses native Splats_State_HandleBouncing]
+// [Modernized: uses native Splats_State_HandleLanding]
+// [Modernized: uses native Splats_State_NoMoreJumps]
 
 void Splats_EnemyInfoHook();
 

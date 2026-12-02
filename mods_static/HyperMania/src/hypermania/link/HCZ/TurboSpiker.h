@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectTurboSpiker* TurboSpiker;
-
-extern void (*TurboSpiker_State_Spike)();
-extern void (*TurboSpiker_State_Ember)();
+// [Modernized: uses native TurboSpiker_State_Spike]
+// [Modernized: uses native TurboSpiker_State_Ember]
 
 void TurboSpiker_EnemyInfoHook();
 

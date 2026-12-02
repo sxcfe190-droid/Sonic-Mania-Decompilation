@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectJellygnite* Jellygnite;
-
-extern void (*Jellygnite_State_Init)();
+// [Modernized: uses native Jellygnite_State_Init]
 
 void Jellygnite_EnemyInfoHook();
 

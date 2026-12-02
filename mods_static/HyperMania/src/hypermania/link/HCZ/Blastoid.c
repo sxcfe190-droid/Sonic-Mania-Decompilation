@@ -1,7 +1,7 @@
 #include "Blastoid.h"
 
 ObjectBlastoid* Blastoid;
-void (*Blastoid_State_Projectile)();
+// [Modernized native C def: Blastoid_State_Projectile]
 
 bool32 Blastoid_CheckVulnerable(Entity* self) {
 	return (((EntityBlastoid*)self)->state != Blastoid_State_Projectile);

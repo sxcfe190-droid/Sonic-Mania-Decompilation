@@ -1,13 +1,12 @@
 #pragma once
 
 extern ObjectSentryBug* SentryBug;
-
-extern void (*SentryBug_State_AwaitPlayer)();
-extern void (*SentryBug_State_DropOrbs)();
-extern void (*SentryBug_State_NetAppear)();
-extern void (*SentryBug_State_NetShrink)();
-extern void (*SentryBug_State_NetFlash)();
-extern void (*SentryBug_State_ReturnToSlots)();
+// [Modernized: uses native SentryBug_State_AwaitPlayer]
+// [Modernized: uses native SentryBug_State_DropOrbs]
+// [Modernized: uses native SentryBug_State_NetAppear]
+// [Modernized: uses native SentryBug_State_NetShrink]
+// [Modernized: uses native SentryBug_State_NetFlash]
+// [Modernized: uses native SentryBug_State_ReturnToSlots]
 
 void SentryBug_EnemyInfoHook();
 

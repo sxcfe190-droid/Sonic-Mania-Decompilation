@@ -1,10 +1,10 @@
 #include "DDWrecker.h"
 
 ObjectDDWrecker* DDWrecker;
-void (*DDWrecker_StateBall_Vulnerable)();
-void (*DDWrecker_StateBall_Spiked)();
-void (*DDWrecker_StateBall_Partnerless)();
-void (*DDWrecker_Hit)();
+// [Modernized native C def: DDWrecker_StateBall_Vulnerable]
+// [Modernized native C def: DDWrecker_StateBall_Spiked]
+// [Modernized native C def: DDWrecker_StateBall_Partnerless]
+// [Modernized native C def: DDWrecker_Hit]
 
 bool32 DDWrecker_CheckVulnerable(Entity* self) {
 	if (((EntityDDWrecker*)self)->invincibilityTimer) return false;

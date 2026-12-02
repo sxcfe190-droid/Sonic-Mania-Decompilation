@@ -1,17 +1,17 @@
 #include "MegaOctus.h"
 
 ObjectMegaOctus* MegaOctus;
-void (*MegaOctus_State_EnterMegaOctus)();
-void (*MegaOctus_State_OpenHatchAndLaugh)();
-void (*MegaOctus_State_CloseHatch)();
-void (*MegaOctus_State_DiveIntoOil)();
-void (*MegaOctus_State_SpawnWeapons)();
-void (*MegaOctus_State_CannonThenSpawnOrbs)();
-void (*MegaOctus_StateOrb_Wait)();
-void (*MegaOctus_StateOrb_FireShot)();
-void (*MegaOctus_StateOrb_Idle)();
-void (*MegaOctus_StateOrb_Destroyed)();
-void (*MegaOctus_Hit)();
+// [Modernized native C def: MegaOctus_State_EnterMegaOctus]
+// [Modernized native C def: MegaOctus_State_OpenHatchAndLaugh]
+// [Modernized native C def: MegaOctus_State_CloseHatch]
+// [Modernized native C def: MegaOctus_State_DiveIntoOil]
+// [Modernized native C def: MegaOctus_State_SpawnWeapons]
+// [Modernized native C def: MegaOctus_State_CannonThenSpawnOrbs]
+// [Modernized native C def: MegaOctus_StateOrb_Wait]
+// [Modernized native C def: MegaOctus_StateOrb_FireShot]
+// [Modernized native C def: MegaOctus_StateOrb_Idle]
+// [Modernized native C def: MegaOctus_StateOrb_Destroyed]
+// [Modernized native C def: MegaOctus_Hit]
 Hitbox hitbox;
 
 bool32 MegaOctus_CheckVulnerable(Entity* self) {

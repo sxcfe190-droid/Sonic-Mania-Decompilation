@@ -1,11 +1,10 @@
 #pragma once
 
 extern ObjectMusic *Music;
-
-extern void (*Music_PlayTrack)(uint8 trackID);
-extern void (*Music_SetMusicTrack)(const char* path, uint8 track, uint32 loopPoint);
-extern void (*Music_FadeOut)(float fadeSpeed);
-extern void (*Music_PlayJingle)(uint8 trackID);
+// [Modernized: uses native Music_PlayTrack]
+// [Modernized: uses native Music_SetMusicTrack]
+// [Modernized: uses native Music_FadeOut]
+// [Modernized: uses native Music_PlayJingle]
 
 #define OBJ_MUSIC_SETUP \
   IMPORT_PUBLIC_FUNC(Music_PlayTrack); \

@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectAquis* Aquis;
-
-extern void (*Aquis_State_Shot)();
+// [Modernized: uses native Aquis_State_Shot]
 
 void Aquis_EnemyInfoHook();
 

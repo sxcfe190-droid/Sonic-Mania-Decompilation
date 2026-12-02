@@ -4,9 +4,9 @@ extern ObjectMetalSonic* MetalSonic;
 
 // hopefully this works because i dont feel like compiling a pre-mania Game.so to test it lol
 #if !MANIA_USE_PLUS
-  extern void (*MetalSonic_State_Hover_Phase2)();
-  extern void (*MetalSonic_State_FinishAttack_Phase2)();
-  extern void (*MetalSonic_Hit)();
+// [Modernized: uses native MetalSonic_State_Hover_Phase2]
+// [Modernized: uses native MetalSonic_State_FinishAttack_Phase2]
+// [Modernized: uses native MetalSonic_Hit]
 
   void MetalSonic_EnemyInfoHook();
 

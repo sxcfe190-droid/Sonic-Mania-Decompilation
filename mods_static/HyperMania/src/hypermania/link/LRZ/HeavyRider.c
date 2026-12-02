@@ -2,9 +2,9 @@
 
 ObjectHeavyRider* HeavyRider;
 
-void (*HeavyRider_State_Moving)();
-void (*HeavyRider_State_Turning)();
-void (*HeavyRider_Hit)();
+// [Modernized native C def: HeavyRider_State_Moving]
+// [Modernized native C def: HeavyRider_State_Turning]
+// [Modernized native C def: HeavyRider_Hit]
 
 bool32 HeavyRider_CheckVulnerable(Entity* self) {
 	if (HeavyRider->invincibilityTimer) return false;

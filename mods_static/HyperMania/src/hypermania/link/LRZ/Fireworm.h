@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectFireworm* Fireworm;
-
-extern void (*Fireworm_State_FlyAround)();
+// [Modernized: uses native Fireworm_State_FlyAround]
 
 void Fireworm_EnemyInfoHook();
 

@@ -1,18 +1,17 @@
 #pragma once
 
 extern ObjectDrillerdroid* Drillerdroid;
-
-extern void (*Drillerdroid_State_SetupArena)();
-extern void (*Drillerdroid_State_AwaitPlayer)();
-extern void (*Drillerdroid_State_FinishDrilling)();
-extern void (*Drillerdroid_State_JumpTargeting)();
-extern void (*Drillerdroid_State_DecidingDropPos)();
-extern void (*Drillerdroid_State_DropFailReset)();
-extern void (*Drillerdroid_State_Destroyed)();
-extern void (*Drillerdroid_State_Finish)();
-extern void (*Drillerdroid_State_DropSignPost)();
-extern void (*Drillerdroid_State_Target)();
-extern void (*Drillerdroid_Hit)();
+// [Modernized: uses native Drillerdroid_State_SetupArena]
+// [Modernized: uses native Drillerdroid_State_AwaitPlayer]
+// [Modernized: uses native Drillerdroid_State_FinishDrilling]
+// [Modernized: uses native Drillerdroid_State_JumpTargeting]
+// [Modernized: uses native Drillerdroid_State_DecidingDropPos]
+// [Modernized: uses native Drillerdroid_State_DropFailReset]
+// [Modernized: uses native Drillerdroid_State_Destroyed]
+// [Modernized: uses native Drillerdroid_State_Finish]
+// [Modernized: uses native Drillerdroid_State_DropSignPost]
+// [Modernized: uses native Drillerdroid_State_Target]
+// [Modernized: uses native Drillerdroid_Hit]
 
 void Drillerdroid_EnemyInfoHook();
 

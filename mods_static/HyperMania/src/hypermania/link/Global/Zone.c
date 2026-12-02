@@ -1,6 +1,6 @@
 #include "Zone.h"
 
 ObjectZone *Zone;
-int32 (*Zone_GetZoneID)(void);
-void (*Zone_StartFadeIn)(int32, int32);
-void (*Zone_StartFadeOut)(int32, int32);
+// [Modernized native C def: Zone_GetZoneID]
+// [Modernized native C def: Zone_StartFadeIn]
+// [Modernized native C def: Zone_StartFadeOut]

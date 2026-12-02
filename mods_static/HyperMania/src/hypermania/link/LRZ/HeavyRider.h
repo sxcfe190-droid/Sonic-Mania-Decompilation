@@ -1,20 +1,19 @@
 #pragma once
 
 extern ObjectHeavyKing* HeavyKing;
-
-extern void (*HeavyKing_State_JumpToTargetEmerald)();
-extern void (*HeavyKing_State_Leaping)();
-extern void (*HeavyKing_State_LeapToMasterEmerald)();
-extern void (*HeavyKing_State_LandedOnMasterEmerald)();
-extern void (*HeavyKing_State_ChargeStart)();
-extern void (*HeavyKing_State_ChargeStop)();
-extern void (*HeavyKing_State_PrepareHover)();
-extern void (*HeavyKing_State_StartHovering)();
-extern void (*HeavyKing_State_Hovering)();
-extern void (*HeavyKing_State_LaserAttack)();
-extern void (*HeavyKing_State_ExpandRingAttack)();
-extern void (*HeavyKing_State_TwinChargeAttack)();
-extern void (*HeavyKing_Hit)();
+// [Modernized: uses native HeavyKing_State_JumpToTargetEmerald]
+// [Modernized: uses native HeavyKing_State_Leaping]
+// [Modernized: uses native HeavyKing_State_LeapToMasterEmerald]
+// [Modernized: uses native HeavyKing_State_LandedOnMasterEmerald]
+// [Modernized: uses native HeavyKing_State_ChargeStart]
+// [Modernized: uses native HeavyKing_State_ChargeStop]
+// [Modernized: uses native HeavyKing_State_PrepareHover]
+// [Modernized: uses native HeavyKing_State_StartHovering]
+// [Modernized: uses native HeavyKing_State_Hovering]
+// [Modernized: uses native HeavyKing_State_LaserAttack]
+// [Modernized: uses native HeavyKing_State_ExpandRingAttack]
+// [Modernized: uses native HeavyKing_State_TwinChargeAttack]
+// [Modernized: uses native HeavyKing_Hit]
 
 void HeavyKing_EnemyInfoHook();
 

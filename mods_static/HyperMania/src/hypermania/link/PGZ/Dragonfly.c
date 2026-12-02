@@ -1,7 +1,7 @@
 #include "Dragonfly.h"
 
 ObjectDragonfly* Dragonfly;
-void (*Dragonfly_State_Move)();
+// [Modernized native C def: Dragonfly_State_Move]
 
 bool32 Dragonfly_CheckVulnerable(Entity* self) {
 	return (((EntityDragonfly*)self)->state == Dragonfly_State_Move);

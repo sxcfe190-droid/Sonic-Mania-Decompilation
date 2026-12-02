@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectKabasira* Kabasira;
-
-extern void (*Kabasira_State_Moving)();
+// [Modernized: uses native Kabasira_State_Moving]
 
 void Kabasira_EnemyInfoHook();
 

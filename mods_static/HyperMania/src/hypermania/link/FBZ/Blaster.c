@@ -1,9 +1,9 @@
 #include "Blaster.h"
 
 ObjectBlaster* Blaster;
-void (*Blaster_State_BeginShot)();
-void (*Blaster_State_Shot)();
-void (*Blaster_State_Shell)();
+// [Modernized native C def: Blaster_State_BeginShot]
+// [Modernized native C def: Blaster_State_Shot]
+// [Modernized native C def: Blaster_State_Shell]
 
 bool32 Blaster_CheckVulnerable(Entity* self) {
 	return (

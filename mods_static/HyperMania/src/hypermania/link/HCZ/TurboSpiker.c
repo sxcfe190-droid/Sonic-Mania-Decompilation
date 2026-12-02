@@ -2,8 +2,8 @@
 
 ObjectTurboSpiker* TurboSpiker;
 
-void (*TurboSpiker_State_Spike)();
-void (*TurboSpiker_State_Ember)();
+// [Modernized native C def: TurboSpiker_State_Spike]
+// [Modernized native C def: TurboSpiker_State_Ember]
 
 bool32 TurboSpiker_CheckVulnerable(Entity* self) {
 	return (

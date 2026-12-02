@@ -1,7 +1,7 @@
 #include "RockDrill.h"
 
 ObjectRockDrill* RockDrill;
-void (*RockDrill_State_Drilling)();
+// [Modernized native C def: RockDrill_State_Drilling]
 
 bool32 RockDrill_CheckVulnerable(Entity* self) {
 	return (!((EntityRockDrill*)self)->invincibilityTimer && ((EntityRockDrill*)self)->state == RockDrill_State_Drilling);

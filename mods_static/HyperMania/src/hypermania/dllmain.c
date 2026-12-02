@@ -1,7 +1,7 @@
 #include "hm_forensic.h"
 #include <sys/stat.h>
 
-#include "All.c"
+// All.c included in static unit
 
 #if RETRO_USE_MOD_LOADER
 DLLExport bool32 LinkModLogic(EngineInfo *info, const char *id);
@@ -140,19 +140,19 @@ void InitModAPI() {
 	OBJ_UFO_SETUP_SETUP;
 	OBJ_PAUSEMENU_SETUP;
 	OBJ_FARPLANE_SETUP;
-	Camera_State_FollowXY = Mod.GetPublicFunction(NULL, "Camera_State_FollowXY");
-	Camera_State_FollowY = Mod.GetPublicFunction(NULL, "Camera_State_FollowY");
-	Camera_ShakeScreen = Mod.GetPublicFunction(NULL, "Camera_ShakeScreen");
+	// [Modernized native] Camera_State_FollowXY = Mod.GetPublicFunction(NULL, "Camera_State_FollowXY");
+	// [Modernized native] Camera_State_FollowY = Mod.GetPublicFunction(NULL, "Camera_State_FollowY");
+	// [Modernized native] Camera_ShakeScreen = Mod.GetPublicFunction(NULL, "Camera_ShakeScreen");
 	IMPORT_PUBLIC_FUNC(Camera_SetupLerp);
-	Debris_State_Move = Mod.GetPublicFunction(NULL, "Debris_State_Move");
-	Debris_State_FallAndFlicker = Mod.GetPublicFunction(NULL, "Debris_State_FallAndFlicker");
-	FXFade_State_FadeIn = Mod.GetPublicFunction(NULL, "FXFade_State_FadeIn");
-	FXFade_State_FadeOut = Mod.GetPublicFunction(NULL, "FXFade_State_FadeOut");
-	ItemBox_State_Broken = Mod.GetPublicFunction(NULL, "ItemBox_State_Broken");
-	ItemBox_Break = Mod.GetPublicFunction(NULL, "ItemBox_Break");
-	Zone_GetZoneID = Mod.GetPublicFunction(NULL, "Zone_GetZoneID");
-	Zone_StartFadeIn = Mod.GetPublicFunction(NULL, "Zone_StartFadeIn");
-	Zone_StartFadeOut = Mod.GetPublicFunction(NULL, "Zone_StartFadeOut");
+	// [Modernized native] Debris_State_Move = Mod.GetPublicFunction(NULL, "Debris_State_Move");
+	// [Modernized native] Debris_State_FallAndFlicker = Mod.GetPublicFunction(NULL, "Debris_State_FallAndFlicker");
+	// [Modernized native] FXFade_State_FadeIn = Mod.GetPublicFunction(NULL, "FXFade_State_FadeIn");
+	// [Modernized native] FXFade_State_FadeOut = Mod.GetPublicFunction(NULL, "FXFade_State_FadeOut");
+	// [Modernized native] ItemBox_State_Broken = Mod.GetPublicFunction(NULL, "ItemBox_State_Broken");
+	// [Modernized native] ItemBox_Break = Mod.GetPublicFunction(NULL, "ItemBox_Break");
+	// [Modernized native] Zone_GetZoneID = Mod.GetPublicFunction(NULL, "Zone_GetZoneID");
+	// [Modernized native] Zone_StartFadeIn = Mod.GetPublicFunction(NULL, "Zone_StartFadeIn");
+	// [Modernized native] Zone_StartFadeOut = Mod.GetPublicFunction(NULL, "Zone_StartFadeOut");
 	MOD_REGISTER_OBJECT_HOOK(Animals);
 	MOD_REGISTER_OBJECT_HOOK(Camera);
 	MOD_REGISTER_OBJECT_HOOK(CollapsingPlatform);
@@ -201,19 +201,4 @@ void InitModAPI() {
 	RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 7. InitModAPI COMPLETE!");
 }
 
-#if RETRO_USE_MOD_LOADER
-void InitModAPI();
 
-bool32 LinkModLogic(EngineInfo *info, const char *id) {
-	HM_InstallForensicCrashHandler();
-	HM_FlightRecord("HM_CORE", "LinkModLogic", id, info, NULL);
-	HM_WriteAuditLine("[AUDIT][LinkModLogic] id=%s info=%p", id ? id : "NULL", info);
-	static int hm_linked=0; if (hm_linked) return true; if (!info) return false; hm_linked=1;
-	LinkGameLogicDLL(info);
-	if (RSDK.PrintLog) RSDK.PrintLog(PRINT_NORMAL, "[HM_TRACE] 0. LinkGameLogicDLL ok");
-	globals = Mod.GetGlobals ? Mod.GetGlobals() : NULL;
-	modID = id;
-	InitModAPI();
-	return true;
-}
-#endif

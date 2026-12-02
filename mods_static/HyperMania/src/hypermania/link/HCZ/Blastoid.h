@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectBlastoid* Blastoid;
-
-extern void (*Blastoid_State_Projectile)();
+// [Modernized: uses native Blastoid_State_Projectile]
 
 void Blastoid_EnemyInfoHook();
 

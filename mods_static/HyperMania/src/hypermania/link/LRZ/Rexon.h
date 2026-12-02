@@ -1,11 +1,10 @@
 #pragma once
 
 extern ObjectRexon* Rexon;
-
-extern void (*Rexon_State_Hidden)();
-extern void (*Rexon_State_Rising)();
-extern void (*Rexon_State_Shooting)();
-extern void (*Rexon_State_Destroyed)();
+// [Modernized: uses native Rexon_State_Hidden]
+// [Modernized: uses native Rexon_State_Rising]
+// [Modernized: uses native Rexon_State_Shooting]
+// [Modernized: uses native Rexon_State_Destroyed]
 
 void Rexon_EnemyInfoHook();
 

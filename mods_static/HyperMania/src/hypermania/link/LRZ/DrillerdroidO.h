@@ -1,20 +1,19 @@
 #pragma once
 
 extern ObjectDrillerdroidO* DrillerdroidO;
-
-extern void (*DrillerdroidO_State_Dropping)();
-extern void (*DrillerdroidO_State_Landed)();
-extern void (*DrillerdroidO_State_LandRecoil)();
-extern void (*DrillerdroidO_State_BeginDrilling)();
-extern void (*DrillerdroidO_State_Drilling)();
-extern void (*DrillerdroidO_State_FinishDrilling)();
-extern void (*DrillerdroidO_State_Overheat)();
-extern void (*DrillerdroidO_State_OverheatRecoil)();
-extern void (*DrillerdroidO_State_JumpTargetDelay)();
-extern void (*DrillerdroidO_State_OverheatRecoil_DestroyedSegment)();
-extern void (*DrillerdroidO_State_Cooldown)();
-extern void (*DrillerdroidO_State_ResetFromCooldown)();
-extern void (*DrillerdroidO_State_Destroyed)();
+// [Modernized: uses native DrillerdroidO_State_Dropping]
+// [Modernized: uses native DrillerdroidO_State_Landed]
+// [Modernized: uses native DrillerdroidO_State_LandRecoil]
+// [Modernized: uses native DrillerdroidO_State_BeginDrilling]
+// [Modernized: uses native DrillerdroidO_State_Drilling]
+// [Modernized: uses native DrillerdroidO_State_FinishDrilling]
+// [Modernized: uses native DrillerdroidO_State_Overheat]
+// [Modernized: uses native DrillerdroidO_State_OverheatRecoil]
+// [Modernized: uses native DrillerdroidO_State_JumpTargetDelay]
+// [Modernized: uses native DrillerdroidO_State_OverheatRecoil_DestroyedSegment]
+// [Modernized: uses native DrillerdroidO_State_Cooldown]
+// [Modernized: uses native DrillerdroidO_State_ResetFromCooldown]
+// [Modernized: uses native DrillerdroidO_State_Destroyed]
 
 void DrillerdroidO_EnemyInfoHook();
 

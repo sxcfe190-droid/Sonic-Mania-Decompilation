@@ -1,7 +1,7 @@
 #include "Armadiloid.h"
 
 ObjectArmadiloid *Armadiloid;
-void (*Armadiloid_State_Rider)();
+// [Modernized native C def: Armadiloid_State_Rider]
 
 bool32 Armadiloid_CheckVulnerable(Entity* self) {
 	return (((EntityArmadiloid*)self)->state == Armadiloid_State_Rider);

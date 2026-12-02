@@ -1,15 +1,15 @@
 #include "AmoebaDroid.h"
 
 ObjectAmoebaDroid *AmoebaDroid;
-void (*AmoebaDroid_State_DropIn)();
-void (*AmoebaDroid_State_DropIntoPool)();
-void (*AmoebaDroid_State_SurfaceFromPool)();
-void (*AmoebaDroid_State_ChooseAttack)();
-void (*AmoebaDroid_State_ExitPool)();
-void (*AmoebaDroid_State_BounceAttack)();
-void (*AmoebaDroid_State_GatherBlobs)();
-void (*AmoebaDroid_State_SpinBlobs)();
-void (*AmoebaDroid_Hit)();
+// [Modernized native C def: AmoebaDroid_State_DropIn]
+// [Modernized native C def: AmoebaDroid_State_DropIntoPool]
+// [Modernized native C def: AmoebaDroid_State_SurfaceFromPool]
+// [Modernized native C def: AmoebaDroid_State_ChooseAttack]
+// [Modernized native C def: AmoebaDroid_State_ExitPool]
+// [Modernized native C def: AmoebaDroid_State_BounceAttack]
+// [Modernized native C def: AmoebaDroid_State_GatherBlobs]
+// [Modernized native C def: AmoebaDroid_State_SpinBlobs]
+// [Modernized native C def: AmoebaDroid_Hit]
 
 bool32 AmoebaDroid_CheckVulnerable(Entity* self) {
 	if (((EntityAmoebaDroid*)self)->invincibleTimer) return false;

@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectBallHog *BallHog;
-
-extern void (*BallHog_State_Bomb)();
+// [Modernized: uses native BallHog_State_Bomb]
 
 void BallHog_EnemyInfoHook();
 

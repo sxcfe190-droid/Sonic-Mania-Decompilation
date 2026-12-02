@@ -1,7 +1,7 @@
 #include "Kabasira.h"
 
 ObjectKabasira* Kabasira;
-void (*Kabasira_State_Moving)();
+// [Modernized native C def: Kabasira_State_Moving]
 
 bool32 Kabasira_CheckVulnerable(Entity* self) {
 	return (((EntityKabasira*)self)->state == Kabasira_State_Moving);

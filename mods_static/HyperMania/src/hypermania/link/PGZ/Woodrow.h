@@ -1,10 +1,9 @@
 #pragma once
 
 extern ObjectWoodrow* Woodrow;
-
-extern void (*Woodrow_State_Idle)();
-extern void (*Woodrow_State_MoveUp)();
-extern void (*Woodrow_State_MoveDown)();
+// [Modernized: uses native Woodrow_State_Idle]
+// [Modernized: uses native Woodrow_State_MoveUp]
+// [Modernized: uses native Woodrow_State_MoveDown]
 
 void Woodrow_EnemyInfoHook();
 

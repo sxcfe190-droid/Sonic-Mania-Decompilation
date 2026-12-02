@@ -1,19 +1,19 @@
 #include "HeavyKing.h"
 
 ObjectHeavyKing* HeavyKing;
-void (*HeavyKing_State_JumpToTargetEmerald)();
-void (*HeavyKing_State_Leaping)();
-void (*HeavyKing_State_LeapToMasterEmerald)();
-void (*HeavyKing_State_LandedOnMasterEmerald)();
-void (*HeavyKing_State_ChargeStart)();
-void (*HeavyKing_State_ChargeStop)();
-void (*HeavyKing_State_PrepareHover)();
-void (*HeavyKing_State_StartHovering)();
-void (*HeavyKing_State_Hovering)();
-void (*HeavyKing_State_LaserAttack)();
-void (*HeavyKing_State_ExpandRingAttack)();
-void (*HeavyKing_State_TwinChargeAttack)();
-void (*HeavyKing_Hit)();
+// [Modernized native C def: HeavyKing_State_JumpToTargetEmerald]
+// [Modernized native C def: HeavyKing_State_Leaping]
+// [Modernized native C def: HeavyKing_State_LeapToMasterEmerald]
+// [Modernized native C def: HeavyKing_State_LandedOnMasterEmerald]
+// [Modernized native C def: HeavyKing_State_ChargeStart]
+// [Modernized native C def: HeavyKing_State_ChargeStop]
+// [Modernized native C def: HeavyKing_State_PrepareHover]
+// [Modernized native C def: HeavyKing_State_StartHovering]
+// [Modernized native C def: HeavyKing_State_Hovering]
+// [Modernized native C def: HeavyKing_State_LaserAttack]
+// [Modernized native C def: HeavyKing_State_ExpandRingAttack]
+// [Modernized native C def: HeavyKing_State_TwinChargeAttack]
+// [Modernized native C def: HeavyKing_Hit]
 
 bool32 HeavyKing_CheckVulnerable(Entity* self) {
 	if (((EntityHeavyKing*)self)->invincibilityTimer) return false;

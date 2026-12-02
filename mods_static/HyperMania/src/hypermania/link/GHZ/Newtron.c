@@ -1,9 +1,9 @@
 #include "Newtron.h"
 
 ObjectNewtron* Newtron;
-void (*Newtron_State_StartFly)();
-void (*Newtron_State_Fly)();
-void (*Newtron_State_Shoot)();
+// [Modernized native C def: Newtron_State_StartFly]
+// [Modernized native C def: Newtron_State_Fly]
+// [Modernized native C def: Newtron_State_Shoot]
 
 bool32 Newtron_CheckVulnerable(Entity* self) {
 	return (

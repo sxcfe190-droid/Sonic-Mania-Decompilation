@@ -1,9 +1,9 @@
 #include "Woodrow.h"
 
 ObjectWoodrow *Woodrow;
-void (*Woodrow_State_Idle)();
-void (*Woodrow_State_MoveUp)();
-void (*Woodrow_State_MoveDown)();
+// [Modernized native C def: Woodrow_State_Idle]
+// [Modernized native C def: Woodrow_State_MoveUp]
+// [Modernized native C def: Woodrow_State_MoveDown]
 
 bool32 Woodrow_CheckVulnerable(Entity* self) {
 	return (

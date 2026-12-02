@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectHotaruMKII* HotaruMKII;
-
-extern void (*HotaruMKII_State_Charging)();
-extern void (*HotaruMKII_State_LaserAttack)();
+// [Modernized: uses native HotaruMKII_State_Charging]
+// [Modernized: uses native HotaruMKII_State_LaserAttack]
 
 void HotaruMKII_EnemyInfoHook();
 

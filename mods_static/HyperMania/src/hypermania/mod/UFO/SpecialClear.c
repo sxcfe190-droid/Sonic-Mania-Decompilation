@@ -5,11 +5,11 @@
 ObjectSpecialClear *SpecialClear;
 SpecialClearStaticExt_t SpecialClearStaticExt;
 
-void (*SpecialClear_State_EnterText)();
-void (*SpecialClear_State_TallyScore)();
-void (*SpecialClear_State_ExitFinishMessage)();
-void (*SpecialClear_State_ExitResults)();
-void (*SpecialClear_DrawNumbers)(Vector2 *pos, int32 value);
+// [Modernized native C def: SpecialClear_State_EnterText]
+// [Modernized native C def: SpecialClear_State_TallyScore]
+// [Modernized native C def: SpecialClear_State_ExitFinishMessage]
+// [Modernized native C def: SpecialClear_State_ExitResults]
+// [Modernized native C def: SpecialClear_DrawNumbers]
 
 // -----------------------------------------------------------------------------
 bool32 SpecialClear_State_TallyScore_HOOK(bool32 skippedState) {
@@ -149,7 +149,7 @@ void SpecialClear_Create_OVERLOAD(void* data) {
 			self->score      = saveRAM->score;
 			self->score1UP   = saveRAM->score1UP;
 			self->lives      = saveRAM->lives;
-			if ((UFO_Setup && saveRAM->chaosEmeralds == 0b01111111) || (!UFO_Setup && HM_globals->currentSave->superEmeralds == 0b01111111)) {
+			if ((UFO_Setup && saveRAM->collectedEmeralds == 0b01111111) || (!UFO_Setup && HM_globals->currentSave->superEmeralds == 0b01111111)) {
 				self->messageType = SC_MSG_ALLEMERALDS;
 			} else {
 				if (UFO_Setup) {
@@ -282,7 +282,7 @@ void SpecialClear_Draw_OVERLOAD() {
 		SaveRAM *saveRAM = GetSaveRAM_Safe();
 		for (int32 i = 0; i < 7; ++i) {
 			int32 frame = 7;
-			if ((saveRAM->chaosEmeralds >> i) & 1)
+			if ((saveRAM->collectedEmeralds >> i) & 1)
 				frame = i;
 			self->emeraldsAnimator.frameID = frame;
 			drawPos.y                      = self->emeraldPositions[i];

@@ -1,7 +1,7 @@
 #include "Chopper.h"
 
 ObjectChopper* Chopper;
-void (*Chopper_State_Jump)();
+// [Modernized native C def: Chopper_State_Jump]
 
 Hitbox* Chopper_GetHitbox(Entity* self) {
 	if (((EntityChopper*)self)->state == Chopper_State_Jump) return &(Chopper->hitboxJump);

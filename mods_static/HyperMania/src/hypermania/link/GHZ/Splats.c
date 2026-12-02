@@ -1,11 +1,11 @@
 #include "Splats.h"
 
 ObjectSplats* Splats;
-void (*Splats_State_BounceAround)();
-void (*Splats_State_JumpOutOfJar)();
-void (*Splats_State_HandleBouncing)();
-void (*Splats_State_HandleLanding)();
-void (*Splats_State_NoMoreJumps)();
+// [Modernized native C def: Splats_State_BounceAround]
+// [Modernized native C def: Splats_State_JumpOutOfJar]
+// [Modernized native C def: Splats_State_HandleBouncing]
+// [Modernized native C def: Splats_State_HandleLanding]
+// [Modernized native C def: Splats_State_NoMoreJumps]
 
 bool32 Splats_CheckVulnerable(Entity* self) {
 	return (

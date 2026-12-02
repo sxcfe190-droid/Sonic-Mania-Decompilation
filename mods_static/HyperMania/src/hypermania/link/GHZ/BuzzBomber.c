@@ -1,9 +1,9 @@
 #include "BuzzBomber.h"
 
 ObjectBuzzBomber* BuzzBomber;
-void (*BuzzBomber_State_Flying)();
-void (*BuzzBomber_State_Idle)();
-void (*BuzzBomber_State_DetectedPlayer)();
+// [Modernized native C def: BuzzBomber_State_Flying]
+// [Modernized native C def: BuzzBomber_State_Idle]
+// [Modernized native C def: BuzzBomber_State_DetectedPlayer]
 
 bool32 BuzzBomber_CheckVulnerable(Entity* self) {
 	return (

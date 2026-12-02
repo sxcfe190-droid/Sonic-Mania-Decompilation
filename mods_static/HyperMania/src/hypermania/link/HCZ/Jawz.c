@@ -1,7 +1,7 @@
 #include "Jawz.h"
 
 ObjectJawz* Jawz;
-void (*Jawz_State_Triggered)();
+// [Modernized native C def: Jawz_State_Triggered]
 
 bool32 Jawz_CheckVulnerable(Entity* self) {
 	return (

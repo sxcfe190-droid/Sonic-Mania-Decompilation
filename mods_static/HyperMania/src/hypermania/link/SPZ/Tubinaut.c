@@ -1,7 +1,7 @@
 #include "Tubinaut.h"
 
 ObjectTubinaut* Tubinaut;
-void (*Tubinaut_State_Move)();
+// [Modernized native C def: Tubinaut_State_Move]
 
 Hitbox* Tubinaut_GetHitbox(Entity* self) { return &(Tubinaut->hitboxFace); }
 

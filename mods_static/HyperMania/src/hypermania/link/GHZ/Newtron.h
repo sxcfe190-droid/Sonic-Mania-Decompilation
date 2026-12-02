@@ -1,10 +1,9 @@
 #pragma once
 
 extern ObjectNewtron* Newtron;
-
-extern void (*Newtron_State_StartFly)();
-extern void (*Newtron_State_Fly)();
-extern void (*Newtron_State_Shoot)();
+// [Modernized: uses native Newtron_State_StartFly]
+// [Modernized: uses native Newtron_State_Fly]
+// [Modernized: uses native Newtron_State_Shoot]
 
 void Newtron_EnemyInfoHook();
 

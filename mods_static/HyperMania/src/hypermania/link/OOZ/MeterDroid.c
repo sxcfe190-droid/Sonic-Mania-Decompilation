@@ -1,12 +1,12 @@
 #include "MeterDroid.h"
 
 ObjectMeterDroid* MeterDroid;
-void (*MeterDroid_State_TurningValve)();
-void (*MeterDroid_State_StopTurningValve)();
-void (*MeterDroid_State_WatchPlatformsPopUp)();
-void (*MeterDroid_State_Destroyed)();
-void (*MeterDroid_State_FinishAct)();
-void (*MeterDroid_Hit)();
+// [Modernized native C def: MeterDroid_State_TurningValve]
+// [Modernized native C def: MeterDroid_State_StopTurningValve]
+// [Modernized native C def: MeterDroid_State_WatchPlatformsPopUp]
+// [Modernized native C def: MeterDroid_State_Destroyed]
+// [Modernized native C def: MeterDroid_State_FinishAct]
+// [Modernized native C def: MeterDroid_Hit]
 
 bool32 MeterDroid_CheckVulnerable(Entity* self) {
 	if (((EntityMeterDroid*)self)->invincibilityTimer) return false;

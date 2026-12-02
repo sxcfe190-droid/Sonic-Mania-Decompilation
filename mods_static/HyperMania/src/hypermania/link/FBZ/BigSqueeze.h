@@ -1,10 +1,9 @@
 #pragma once
 
 extern ObjectBigSqueeze* BigSqueeze;
-
-extern void (*BigSqueeze_StateBoss_Idle)();
-extern void (*BigSqueeze_StateBoss_Electrified)();
-extern void (*BigSqueeze_Hit)();
+// [Modernized: uses native BigSqueeze_StateBoss_Idle]
+// [Modernized: uses native BigSqueeze_StateBoss_Electrified]
+// [Modernized: uses native BigSqueeze_Hit]
 
 void BigSqueeze_EnemyInfoHook();
 

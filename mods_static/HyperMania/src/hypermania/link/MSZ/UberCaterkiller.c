@@ -1,10 +1,10 @@
 #include "UberCaterkiller.h"
 
 ObjectUberCaterkiller* UberCaterkiller;
-void (*UberCaterkiller_State_HorizontalJump)();
-void (*UberCaterkiller_State_FirstJump)();
-void (*UberCaterkiller_State_RepeatedJumps)();
-void (*UberCaterkiller_Hit)();
+// [Modernized native C def: UberCaterkiller_State_HorizontalJump]
+// [Modernized native C def: UberCaterkiller_State_FirstJump]
+// [Modernized native C def: UberCaterkiller_State_RepeatedJumps]
+// [Modernized native C def: UberCaterkiller_Hit]
 Hitbox hitboxSegment;
 
 bool32 UberCaterkiller_CheckVulnerable(Entity* self) {

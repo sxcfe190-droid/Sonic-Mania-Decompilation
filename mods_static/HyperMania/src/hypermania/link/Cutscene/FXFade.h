@@ -1,5 +1,5 @@
 #pragma once
 
 extern ObjectFXFade* FXFade;
-extern void (*FXFade_State_FadeIn)();
-extern void (*FXFade_State_FadeOut)();
+// [Modernized: uses native FXFade_State_FadeIn]
+// [Modernized: uses native FXFade_State_FadeOut]

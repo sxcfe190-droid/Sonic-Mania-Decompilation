@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectOctus* Octus;
-
-extern void (*Octus_State_Shot)();
+// [Modernized: uses native Octus_State_Shot]
 
 void Octus_EnemyInfoHook();
 

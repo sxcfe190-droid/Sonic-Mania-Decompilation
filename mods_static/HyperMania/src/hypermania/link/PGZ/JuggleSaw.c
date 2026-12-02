@@ -1,8 +1,8 @@
 #include "JuggleSaw.h"
 
 ObjectJuggleSaw *JuggleSaw;
-void (*JuggleSaw_StateCrab_Handle)();
-void (*JuggleSaw_StateCrab_ThrowSaw)();
+// [Modernized native C def: JuggleSaw_StateCrab_Handle]
+// [Modernized native C def: JuggleSaw_StateCrab_ThrowSaw]
 
 bool32 JuggleSaw_CheckVulnerable(Entity* self) {
 	return (

@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectFarPlane* FarPlane;
-
-extern void (*FarPlane_SetupEntities)();
-extern void (*FarPlane_SetEntityActivities)(uint8 active);
+// [Modernized: uses native FarPlane_SetupEntities]
+// [Modernized: uses native FarPlane_SetEntityActivities]
 
 void FarPlane_LateUpdate_OVERLOAD();
 

@@ -2,12 +2,12 @@
 
 ObjectPhantomShield* PhantomShield;
 ObjectPhantomEgg* PhantomEgg;
-void (*PhantomEgg_State_MoveAround)();
-void (*PhantomEgg_State_Attack_Jumped)();
-void (*PhantomEgg_State_Attack_JumpLand)();
-void (*PhantomEgg_State_Attack_JumpAttack)();
-void (*PhantomEgg_State_Attack_CableShock)();
-void (*PhantomEgg_Hit)();
+// [Modernized native C def: PhantomEgg_State_MoveAround]
+// [Modernized native C def: PhantomEgg_State_Attack_Jumped]
+// [Modernized native C def: PhantomEgg_State_Attack_JumpLand]
+// [Modernized native C def: PhantomEgg_State_Attack_JumpAttack]
+// [Modernized native C def: PhantomEgg_State_Attack_CableShock]
+// [Modernized native C def: PhantomEgg_Hit]
 
 bool32 PhantomEgg_CheckVulnerable(Entity* self) {
 	if (((EntityPhantomEgg*)self)->invincibilityTimer || RSDK.GetEntityCount(PhantomShield->classID, true) > 0) return false;

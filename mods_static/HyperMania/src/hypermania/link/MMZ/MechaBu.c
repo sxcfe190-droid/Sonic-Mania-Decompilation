@@ -1,9 +1,9 @@
 #include "MechaBu.h"
 
 ObjectMechaBu* MechaBu;
-void (*MechaBu_State_Moving)();
-void (*MechaBu_State_Stopped)();
-void (*MechaBu_State_Falling)();
+// [Modernized native C def: MechaBu_State_Moving]
+// [Modernized native C def: MechaBu_State_Stopped]
+// [Modernized native C def: MechaBu_State_Falling]
 
 bool32 MechaBu_CheckVulnerable(Entity* self) {
 	return (

@@ -1,11 +1,11 @@
 #include "Gachapandora.h"
 
 ObjectGachapandora* Gachapandora;
-void (*Gachapandora_StatePrize_DrillerMove)();
-void (*Gachapandora_StatePrize_FireDropperMove)();
-void (*Gachapandora_StatePrize_AmyWalk)();
-void (*Gachapandora_StatePrize_AmyIdle)();
-void (*Gachapandora_StatePrize_Destroyed)();
+// [Modernized native C def: Gachapandora_StatePrize_DrillerMove]
+// [Modernized native C def: Gachapandora_StatePrize_FireDropperMove]
+// [Modernized native C def: Gachapandora_StatePrize_AmyWalk]
+// [Modernized native C def: Gachapandora_StatePrize_AmyIdle]
+// [Modernized native C def: Gachapandora_StatePrize_Destroyed]
 
 bool32 Gachapandora_CheckVulnerable(Entity* self) {
 	if (((EntityGachapandora*)self)->invincibilityTimer) return false;

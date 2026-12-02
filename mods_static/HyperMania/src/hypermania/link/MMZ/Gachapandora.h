@@ -1,12 +1,11 @@
 #pragma once
 
 extern ObjectGachapandora* Gachapandora;
-
-extern void (*Gachapandora_StatePrize_DrillerMove)();
-extern void (*Gachapandora_StatePrize_FireDropperMove)();
-extern void (*Gachapandora_StatePrize_AmyWalk)();
-extern void (*Gachapandora_StatePrize_AmyIdle)();
-extern void (*Gachapandora_StatePrize_Destroyed)();
+// [Modernized: uses native Gachapandora_StatePrize_DrillerMove]
+// [Modernized: uses native Gachapandora_StatePrize_FireDropperMove]
+// [Modernized: uses native Gachapandora_StatePrize_AmyWalk]
+// [Modernized: uses native Gachapandora_StatePrize_AmyIdle]
+// [Modernized: uses native Gachapandora_StatePrize_Destroyed]
 
 void Gachapandora_EnemyInfoHook();
 

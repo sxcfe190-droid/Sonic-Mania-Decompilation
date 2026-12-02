@@ -1,8 +1,8 @@
 #include "RollerMKII.h"
 
 ObjectRollerMKII* RollerMKII;
-void (*RollerMKII_State_Idle)();
-void (*RollerMKII_State_SpinUp)();
+// [Modernized native C def: RollerMKII_State_Idle]
+// [Modernized native C def: RollerMKII_State_SpinUp]
 
 bool32 RollerMKII_CheckVulnerable(Entity* self) {
 	return (

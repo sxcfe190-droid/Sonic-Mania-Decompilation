@@ -1,7 +1,7 @@
 #include "Aquis.h"
 
 ObjectAquis* Aquis;
-void (*Aquis_State_Shot)();
+// [Modernized native C def: Aquis_State_Shot]
 
 bool32 Aquis_CheckVulnerable(Entity* self) {
 	return (((EntityAquis*)self)->state != Aquis_State_Shot);

@@ -1,10 +1,10 @@
 #include "Sol.h"
 
 ObjectSol* Sol;
-void (*Sol_State_Moving)();
-void (*Sol_State_ShootingOrbs)();
-void (*Sol_State_NoOrbs)();
-void (*Sol_State_ActiveFireball)();
+// [Modernized native C def: Sol_State_Moving]
+// [Modernized native C def: Sol_State_ShootingOrbs]
+// [Modernized native C def: Sol_State_NoOrbs]
+// [Modernized native C def: Sol_State_ActiveFireball]
 
 bool32 Sol_CheckVulnerable(Entity* self) {
 	return (

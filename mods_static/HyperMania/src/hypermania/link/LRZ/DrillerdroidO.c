@@ -1,19 +1,19 @@
 #include "DrillerdroidO.h"
 
 ObjectDrillerdroidO* DrillerdroidO;
-void (*DrillerdroidO_State_Dropping)();
-void (*DrillerdroidO_State_Landed)();
-void (*DrillerdroidO_State_LandRecoil)();
-void (*DrillerdroidO_State_BeginDrilling)();
-void (*DrillerdroidO_State_Drilling)();
-void (*DrillerdroidO_State_FinishDrilling)();
-void (*DrillerdroidO_State_Overheat)();
-void (*DrillerdroidO_State_OverheatRecoil)();
-void (*DrillerdroidO_State_JumpTargetDelay)();
-void (*DrillerdroidO_State_OverheatRecoil_DestroyedSegment)();
-void (*DrillerdroidO_State_Cooldown)();
-void (*DrillerdroidO_State_ResetFromCooldown)();
-void (*DrillerdroidO_State_Destroyed)();
+// [Modernized native C def: DrillerdroidO_State_Dropping]
+// [Modernized native C def: DrillerdroidO_State_Landed]
+// [Modernized native C def: DrillerdroidO_State_LandRecoil]
+// [Modernized native C def: DrillerdroidO_State_BeginDrilling]
+// [Modernized native C def: DrillerdroidO_State_Drilling]
+// [Modernized native C def: DrillerdroidO_State_FinishDrilling]
+// [Modernized native C def: DrillerdroidO_State_Overheat]
+// [Modernized native C def: DrillerdroidO_State_OverheatRecoil]
+// [Modernized native C def: DrillerdroidO_State_JumpTargetDelay]
+// [Modernized native C def: DrillerdroidO_State_OverheatRecoil_DestroyedSegment]
+// [Modernized native C def: DrillerdroidO_State_Cooldown]
+// [Modernized native C def: DrillerdroidO_State_ResetFromCooldown]
+// [Modernized native C def: DrillerdroidO_State_Destroyed]
 
 bool32 DrillerdroidO_CheckVulnerable(Entity* self) {
 	if (((EntityDrillerdroidO*)self)->invincibilityTimer) return false;

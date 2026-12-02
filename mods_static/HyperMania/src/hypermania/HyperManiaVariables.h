@@ -1,8 +1,7 @@
 #ifndef HYPERMANIAVARIABLES_H
 #define HYPERMANIAVARIABLES_H
 
-#include "GameAPI/Game.h"
-#include "Mania/All.h"
+#include "HM_ModernObjects.h"
 
 // =============================================================================
 
@@ -19,15 +18,8 @@
   }
 #endif
 
-#define IMPORT_PUBLIC_FUNC(name) { \
-  name = Mod.GetPublicFunction(NULL, #name); \
-  if (name == NULL) MOD_PRINT(PRINT_ERROR, #name" is not a public function\n", ""); \
-}
-#define HOOK_STATE(name, priority) { \
-  void (*name##_fn) = Mod.GetPublicFunction(NULL, #name); \
-  if (name##_fn == NULL) MOD_PRINT(PRINT_ERROR, #name" is not a public function\n", "") \
-  else Mod.RegisterStateHook(name##_fn, name##_HOOK, priority); \
-}
+#define IMPORT_PUBLIC_FUNC(name) ((void)0)
+#define HOOK_STATE(name, priority) Mod.RegisterStateHook(name, name##_HOOK, priority)
 #define HOOK_IMPORTED_STATE(name, priority) Mod.RegisterStateHook(name, name##_HOOK, priority)
 
 
@@ -109,3 +101,20 @@ typedef struct {
 extern HM_global_t* HM_globals;
 
 #endif //! HYPERMANIAVARIABLES_H
+
+// Modernized Object Registration Macros (11 arguments matching SonicMania/GameLink.h)
+#undef MOD_REGISTER_OBJ_OVERLOAD
+#define MOD_REGISTER_OBJ_OVERLOAD(object, update, lateUpdate, staticUpdate, draw, create, stageLoad, editorLoad, editorDraw, serialize) \
+    MOD_REGISTER_OBJECT(object, #object, update, lateUpdate, staticUpdate, draw, create, stageLoad, editorLoad, editorDraw, serialize)
+
+#undef MOD_REGISTER_OBJ_OVERLOAD_NOCLASS
+#define MOD_REGISTER_OBJ_OVERLOAD_NOCLASS(object, update, lateUpdate, staticUpdate, draw, create, stageLoad, editorLoad, editorDraw, serialize) \
+    Mod.RegisterObject(NULL, #object, sizeof(Entity##object), 0, 0, update, lateUpdate, staticUpdate, draw, create, stageLoad, editorLoad, editorDraw, serialize, NULL)
+
+#undef MOD_REGISTER_OBJ_OVERLOAD_MSV
+#define MOD_REGISTER_OBJ_OVERLOAD_MSV(object, modSVars, update, lateUpdate, staticUpdate, draw, create, stageLoad, editorLoad, editorDraw, serialize) \
+    Mod.RegisterObject((void **)&object, (void **)&modSVars, #object, sizeof(Entity##object), sizeof(Object##object), sizeof(ModObject##object), update, lateUpdate, staticUpdate, draw, create, stageLoad, editorLoad, editorDraw, serialize, NULL)
+
+#undef MOD_REGISTER_OBJ_OVERLOAD_MSV_NOCLASS
+#define MOD_REGISTER_OBJ_OVERLOAD_MSV_NOCLASS(object, modSVars, update, lateUpdate, staticUpdate, draw, create, stageLoad, editorLoad, editorDraw, serialize) \
+    Mod.RegisterObject(NULL, (void **)&modSVars, #object, sizeof(Entity##object), 0, sizeof(ModObject##object), update, lateUpdate, staticUpdate, draw, create, stageLoad, editorLoad, editorDraw, serialize, NULL)

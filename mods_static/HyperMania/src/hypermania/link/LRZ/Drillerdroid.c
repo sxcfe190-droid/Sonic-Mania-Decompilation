@@ -1,17 +1,17 @@
 #include "Drillerdroid.h"
 
 ObjectDrillerdroid* Drillerdroid;
-void (*Drillerdroid_State_SetupArena)();
-void (*Drillerdroid_State_AwaitPlayer)();
-void (*Drillerdroid_State_FinishDrilling)();
-void (*Drillerdroid_State_JumpTargeting)();
-void (*Drillerdroid_State_DecidingDropPos)();
-void (*Drillerdroid_State_DropFailReset)();
-void (*Drillerdroid_State_Destroyed)();
-void (*Drillerdroid_State_Finish)();
-void (*Drillerdroid_State_DropSignPost)();
-void (*Drillerdroid_State_Target)();
-void (*Drillerdroid_Hit)();
+// [Modernized native C def: Drillerdroid_State_SetupArena]
+// [Modernized native C def: Drillerdroid_State_AwaitPlayer]
+// [Modernized native C def: Drillerdroid_State_FinishDrilling]
+// [Modernized native C def: Drillerdroid_State_JumpTargeting]
+// [Modernized native C def: Drillerdroid_State_DecidingDropPos]
+// [Modernized native C def: Drillerdroid_State_DropFailReset]
+// [Modernized native C def: Drillerdroid_State_Destroyed]
+// [Modernized native C def: Drillerdroid_State_Finish]
+// [Modernized native C def: Drillerdroid_State_DropSignPost]
+// [Modernized native C def: Drillerdroid_State_Target]
+// [Modernized native C def: Drillerdroid_Hit]
 
 bool32 Drillerdroid_CheckVulnerable(Entity* self) {
 	if (((EntityDrillerdroid*)self)->invincibilityTimer || Drillerdroid->armorHealth > 1) return false;

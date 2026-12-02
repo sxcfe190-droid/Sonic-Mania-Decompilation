@@ -1,7 +1,7 @@
 #include "Jellygnite.h"
 
 ObjectJellygnite* Jellygnite;
-void (*Jellygnite_State_Init)();
+// [Modernized native C def: Jellygnite_State_Init]
 
 bool32 Jellygnite_CheckVulnerable(Entity* self) {
 	return (((EntityJellygnite*)self)->state != Jellygnite_State_Init && self->classID == Jellygnite->classID);

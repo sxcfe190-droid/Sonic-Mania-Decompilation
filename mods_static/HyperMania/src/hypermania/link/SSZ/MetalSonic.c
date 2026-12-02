@@ -4,9 +4,9 @@ ObjectMetalSonic* MetalSonic;
 
 #if !MANIA_USE_PLUS
 
-void (*MetalSonic_State_Hover_Phase2)();
-void (*MetalSonic_State_FinishAttack_Phase2)();
-void (*MetalSonic_Hit)();
+// [Modernized native C def: MetalSonic_State_Hover_Phase2]
+// [Modernized native C def: MetalSonic_State_FinishAttack_Phase2]
+// [Modernized native C def: MetalSonic_Hit]
 
 bool32 MetalSonic_CheckVulnerable(Entity* self) {
 	if (((EntityMetalSonic*)self)->invincibilityTimer) return false;

@@ -1,18 +1,17 @@
 #pragma once
 
 extern ObjectMegaOctus* MegaOctus;
-
-extern void (*MegaOctus_State_EnterMegaOctus)();
-extern void (*MegaOctus_State_OpenHatchAndLaugh)();
-extern void (*MegaOctus_State_CloseHatch)();
-extern void (*MegaOctus_State_DiveIntoOil)();
-extern void (*MegaOctus_State_SpawnWeapons)();
-extern void (*MegaOctus_State_CannonThenSpawnOrbs)();
-extern void (*MegaOctus_StateOrb_Wait)();
-extern void (*MegaOctus_StateOrb_FireShot)();
-extern void (*MegaOctus_StateOrb_Idle)();
-extern void (*MegaOctus_StateOrb_Destroyed)();
-extern void (*MegaOctus_Hit)();
+// [Modernized: uses native MegaOctus_State_EnterMegaOctus]
+// [Modernized: uses native MegaOctus_State_OpenHatchAndLaugh]
+// [Modernized: uses native MegaOctus_State_CloseHatch]
+// [Modernized: uses native MegaOctus_State_DiveIntoOil]
+// [Modernized: uses native MegaOctus_State_SpawnWeapons]
+// [Modernized: uses native MegaOctus_State_CannonThenSpawnOrbs]
+// [Modernized: uses native MegaOctus_StateOrb_Wait]
+// [Modernized: uses native MegaOctus_StateOrb_FireShot]
+// [Modernized: uses native MegaOctus_StateOrb_Idle]
+// [Modernized: uses native MegaOctus_StateOrb_Destroyed]
+// [Modernized: uses native MegaOctus_Hit]
 
 void MegaOctus_EnemyInfoHook();
 

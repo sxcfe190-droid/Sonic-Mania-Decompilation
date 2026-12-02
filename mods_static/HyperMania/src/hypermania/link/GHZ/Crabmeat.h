@@ -2,8 +2,7 @@
 #define OBJ_CRABMEAT_LINK_H
 
 extern ObjectCrabmeat* Crabmeat;
-
-extern void (*Crabmeat_State_Projectile)();
+// [Modernized: uses native Crabmeat_State_Projectile]
 
 void Crabmeat_EnemyInfoHook();
 

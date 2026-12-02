@@ -12,8 +12,8 @@ extern ObjectSpecialRing* SpecialRing;
 // Functions -------------------------------------------------------------------
 
 // =============================================================================
-extern void (*SpecialRing_State_Flash)();
-extern void (*SpecialRing_State_Warp)();
+// [Modernized: uses native SpecialRing_State_Flash]
+// [Modernized: uses native SpecialRing_State_Warp]
 
 void SpecialRing_State_HPZ_Warp();
 

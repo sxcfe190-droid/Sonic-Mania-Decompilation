@@ -33,12 +33,11 @@ extern SpecialClearStaticExt_t SpecialClearStaticExt;
 bool32 SpecialClear_State_TallyScore_HOOK(bool32);
 bool32 SpecialClear_State_ShowTotalScore_Continues_HOOK(bool32);
 bool32 SpecialClear_State_ShowTotalScore_NoContinues_HOOK(bool32);
-
-extern void (*SpecialClear_State_EnterText)();
-extern void (*SpecialClear_State_TallyScore)();
-extern void (*SpecialClear_State_ExitFinishMessage)();
-extern void (*SpecialClear_State_ExitResults)();
-extern void (*SpecialClear_DrawNumbers)(Vector2 *pos, int32 value);
+// [Modernized: uses native SpecialClear_State_EnterText]
+// [Modernized: uses native SpecialClear_State_TallyScore]
+// [Modernized: uses native SpecialClear_State_ExitFinishMessage]
+// [Modernized: uses native SpecialClear_State_ExitResults]
+// [Modernized: uses native SpecialClear_DrawNumbers]
 
 void SpecialClear_Update_OVERLOAD();
 void SpecialClear_Draw_OVERLOAD();

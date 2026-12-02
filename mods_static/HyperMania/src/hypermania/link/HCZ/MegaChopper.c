@@ -1,8 +1,8 @@
 #include "MegaChopper.h"
 
 ObjectMegaChopper* MegaChopper;
-void (*MegaChopper_State_InWater)();
-void (*MegaChopper_State_OutOfWater)();
+// [Modernized native C def: MegaChopper_State_InWater]
+// [Modernized native C def: MegaChopper_State_OutOfWater]
 
 bool32 MegaChopper_CheckVulnerable(Entity* self) {
 	return (

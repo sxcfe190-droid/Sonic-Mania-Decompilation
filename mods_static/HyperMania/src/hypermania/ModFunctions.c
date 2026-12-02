@@ -69,7 +69,7 @@ HM_SaveRAM* HM_Save_GetDataPtr(int32 slot, bool32 encore) {
 
 void HM_Save_SaveFile() {
 	SaveRAM* save = GetSaveRAM_Safe();
-	if (save && save->chaosEmeralds == 0b00000000) {
+	if (save && save->collectedEmeralds == 0b00000000) {
 		MOD_PRINT(PRINT_NORMAL, "erased save game detected! deleting super emerald data", "");
 		HM_globals->currentSave->transferedEmeralds = 0b00000000;
 		HM_globals->currentSave->superEmeralds      = 0b00000000;
@@ -150,8 +150,8 @@ void FreeExtMem(int32 owner_id) {
 // -----------------------------------------------------------------------------
 
 // =============================================================================
-void (*APICallback_TrackEnemyDefeat)(uint8 zoneID, uint8 actID, uint8 playerID, int32 x, int32 y);
-void (*TimeAttackData_TrackEnemyDefeat)(StatInfo* stat, uint8 zoneID, uint8 actID, uint8 characterID, bool32 encore, int32 x, int32 y);
+// [Modernized native C def: APICallback_TrackEnemyDefeat]
+// [Modernized native C def: TimeAttackData_TrackEnemyDefeat]
 
 bool32 AddATKClass(uint16 id, attackinfo_t info) {
 	if (HM_globals->AttackableClasses_startidx == ENTATTACK_INVALID) HM_globals->AttackableClasses_startidx = id;

@@ -1,10 +1,9 @@
 #pragma once
 
 extern ObjectIceBomba* IceBomba;
-
-extern void (*IceBomba_State_Flying)();
-extern void (*IceBomba_State_Turning)();
-extern void (*IceBomba_State_FlyAway)();
+// [Modernized: uses native IceBomba_State_Flying]
+// [Modernized: uses native IceBomba_State_Turning]
+// [Modernized: uses native IceBomba_State_FlyAway]
 
 void IceBomba_EnemyInfoHook();
 

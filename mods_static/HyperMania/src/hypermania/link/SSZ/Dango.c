@@ -1,13 +1,13 @@
 #include "Dango.h"
 
 ObjectDango* Dango;
-void (*Dango_State_Walking)();
-void (*Dango_State_Turning)();
-void (*Dango_State_Falling_Uncurled)();
-void (*Dango_State_Curling)();
-void (*Dango_State_Rolling)();
-void (*Dango_State_Falling_Curled)();
-void (*Dango_State_Uncurling)();
+// [Modernized native C def: Dango_State_Walking]
+// [Modernized native C def: Dango_State_Turning]
+// [Modernized native C def: Dango_State_Falling_Uncurled]
+// [Modernized native C def: Dango_State_Curling]
+// [Modernized native C def: Dango_State_Rolling]
+// [Modernized native C def: Dango_State_Falling_Curled]
+// [Modernized native C def: Dango_State_Uncurling]
 
 bool32 Dango_CheckVulnerable(Entity* self) {
 	return (

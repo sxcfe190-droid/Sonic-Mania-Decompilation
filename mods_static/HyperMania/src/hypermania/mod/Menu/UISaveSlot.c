@@ -1,13 +1,13 @@
 #include "UISaveSlot.h"
 
-void (*UIWidgets_DrawRectOutline_Black)(int32 x, int32 y, int32 width, int32 height);
-void (*UIWidgets_DrawRectOutline_Blended)(int32 x, int32 y, int32 width, int32 height);
-void (*UIWidgets_DrawRectOutline_Flash)(int32 x, int32 y, int32 width, int32 height);
-void (*UIWidgets_DrawRightTriangle)(int32 x, int32 y, int32 size, int32 red, int32 green, int32 blue);
-void (*UIWidgets_DrawUpDownArrows)(int32 x, int32 y, int32 arrowDist);
-void (*UISaveSlot_DrawPlayerIcons)(int32 drawX, int32 drawY);
-void (*UISaveSlot_DrawPlayerInfo)(int32 drawX, int32 drawY);
-void (*UISaveSlot_State_Selected)();
+// [Modernized native C def: UIWidgets_DrawRectOutline_Black]
+// [Modernized native C def: UIWidgets_DrawRectOutline_Blended]
+// [Modernized native C def: UIWidgets_DrawRectOutline_Flash]
+// [Modernized native C def: UIWidgets_DrawRightTriangle]
+// [Modernized native C def: UIWidgets_DrawUpDownArrows]
+// [Modernized native C def: UISaveSlot_DrawPlayerIcons]
+// [Modernized native C def: UISaveSlot_DrawPlayerInfo]
+// [Modernized native C def: UISaveSlot_State_Selected]
 
 ObjectUISaveSlot *UISaveSlot;
 UISaveSlotStaticExt_t UISaveSlotStaticExt;

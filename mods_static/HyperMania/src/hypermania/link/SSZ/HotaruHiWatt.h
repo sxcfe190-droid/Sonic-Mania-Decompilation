@@ -1,23 +1,22 @@
 #pragma once
 
 extern ObjectHotaruHiWatt* HotaruHiWatt;
-
-extern void (*HotaruHiWatt_StateBoss_Appear)();
-extern void (*HotaruHiWatt_StateBoss_FlyUp)();
-extern void (*HotaruHiWatt_StateBoss_LaserAttackDelay)();
-extern void (*HotaruHiWatt_StateBoss_ChargingLaser)();
-extern void (*HotaruHiWatt_StateBoss_FinishedLaserAttack)();
-extern void (*HotaruHiWatt_StateBoss_LaserAttack_Left)();
-extern void (*HotaruHiWatt_StateBoss_LaserAttack_Right)();
-extern void (*HotaruHiWatt_StateHotaru_Charging)();
-extern void (*HotaruHiWatt_StateHotaru_Attacking)();
-extern void (*HotaruHiWatt_StateHotaru_FinishedAttack)();
-extern void (*HotaruHiWatt_StateHotaru_EndAttackSequence)();
-extern void (*HotaruHiWatt_StateHotaruPair_AttackMovingDown)();
-extern void (*HotaruHiWatt_StateHotaruPair_AttackMovingUp)();
-extern void (*HotaruHiWatt_SetupHHWReappear)();
-extern void (*HotaruHiWatt_SpawnPairHotarus)();
-extern void (*HotaruHiWatt_Hit)();
+// [Modernized: uses native HotaruHiWatt_StateBoss_Appear]
+// [Modernized: uses native HotaruHiWatt_StateBoss_FlyUp]
+// [Modernized: uses native HotaruHiWatt_StateBoss_LaserAttackDelay]
+// [Modernized: uses native HotaruHiWatt_StateBoss_ChargingLaser]
+// [Modernized: uses native HotaruHiWatt_StateBoss_FinishedLaserAttack]
+// [Modernized: uses native HotaruHiWatt_StateBoss_LaserAttack_Left]
+// [Modernized: uses native HotaruHiWatt_StateBoss_LaserAttack_Right]
+// [Modernized: uses native HotaruHiWatt_StateHotaru_Charging]
+// [Modernized: uses native HotaruHiWatt_StateHotaru_Attacking]
+// [Modernized: uses native HotaruHiWatt_StateHotaru_FinishedAttack]
+// [Modernized: uses native HotaruHiWatt_StateHotaru_EndAttackSequence]
+// [Modernized: uses native HotaruHiWatt_StateHotaruPair_AttackMovingDown]
+// [Modernized: uses native HotaruHiWatt_StateHotaruPair_AttackMovingUp]
+// [Modernized: uses native HotaruHiWatt_SetupHHWReappear]
+// [Modernized: uses native HotaruHiWatt_SpawnPairHotarus]
+// [Modernized: uses native HotaruHiWatt_Hit]
 
 void HotaruHiWatt_EnemyInfoHook();
 

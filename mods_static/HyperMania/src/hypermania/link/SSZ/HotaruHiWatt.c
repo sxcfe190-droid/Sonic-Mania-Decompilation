@@ -2,22 +2,22 @@
 
 ObjectHotaruHiWatt* HotaruHiWatt;
 
-void (*HotaruHiWatt_StateBoss_Appear)();
-void (*HotaruHiWatt_StateBoss_FlyUp)();
-void (*HotaruHiWatt_StateBoss_LaserAttackDelay)();
-void (*HotaruHiWatt_StateBoss_ChargingLaser)();
-void (*HotaruHiWatt_StateBoss_FinishedLaserAttack)();
-void (*HotaruHiWatt_StateBoss_LaserAttack_Left)();
-void (*HotaruHiWatt_StateBoss_LaserAttack_Right)();
-void (*HotaruHiWatt_StateHotaru_Charging)();
-void (*HotaruHiWatt_StateHotaru_Attacking)();
-void (*HotaruHiWatt_StateHotaru_FinishedAttack)();
-void (*HotaruHiWatt_StateHotaru_EndAttackSequence)();
-void (*HotaruHiWatt_StateHotaruPair_AttackMovingDown)();
-void (*HotaruHiWatt_StateHotaruPair_AttackMovingUp)();
-void (*HotaruHiWatt_SetupHHWReappear)();
-void (*HotaruHiWatt_SpawnPairHotarus)();
-void (*HotaruHiWatt_Hit)();
+// [Modernized native C def: HotaruHiWatt_StateBoss_Appear]
+// [Modernized native C def: HotaruHiWatt_StateBoss_FlyUp]
+// [Modernized native C def: HotaruHiWatt_StateBoss_LaserAttackDelay]
+// [Modernized native C def: HotaruHiWatt_StateBoss_ChargingLaser]
+// [Modernized native C def: HotaruHiWatt_StateBoss_FinishedLaserAttack]
+// [Modernized native C def: HotaruHiWatt_StateBoss_LaserAttack_Left]
+// [Modernized native C def: HotaruHiWatt_StateBoss_LaserAttack_Right]
+// [Modernized native C def: HotaruHiWatt_StateHotaru_Charging]
+// [Modernized native C def: HotaruHiWatt_StateHotaru_Attacking]
+// [Modernized native C def: HotaruHiWatt_StateHotaru_FinishedAttack]
+// [Modernized native C def: HotaruHiWatt_StateHotaru_EndAttackSequence]
+// [Modernized native C def: HotaruHiWatt_StateHotaruPair_AttackMovingDown]
+// [Modernized native C def: HotaruHiWatt_StateHotaruPair_AttackMovingUp]
+// [Modernized native C def: HotaruHiWatt_SetupHHWReappear]
+// [Modernized native C def: HotaruHiWatt_SpawnPairHotarus]
+// [Modernized native C def: HotaruHiWatt_Hit]
 
 bool32 HotaruHiWatt_CheckVulnerable(Entity* self) {
 	const uint32 index = self->classID - HM_globals->AttackableClasses_startidx;

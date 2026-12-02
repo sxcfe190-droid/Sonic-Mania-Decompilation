@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectFBZTrash* FBZTrash;
-
-extern void (*FBZTrash_State_OrbinautMove)();
+// [Modernized: uses native FBZTrash_State_OrbinautMove]
 
 void FBZTrash_EnemyInfoHook();
 

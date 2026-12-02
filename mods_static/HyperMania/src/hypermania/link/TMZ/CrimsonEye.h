@@ -1,11 +1,10 @@
 #pragma once
 
 extern ObjectCrimsonEye* CrimsonEye;
-
-extern void (*CrimsonEye_StateCore_ContainerActive)();
-extern void (*CrimsonEye_StateCore_Hovering)();
-extern void (*CrimsonEye_StateCore_ImpactLift)();
-extern void (*CrimsonEye_Hit)();
+// [Modernized: uses native CrimsonEye_StateCore_ContainerActive]
+// [Modernized: uses native CrimsonEye_StateCore_Hovering]
+// [Modernized: uses native CrimsonEye_StateCore_ImpactLift]
+// [Modernized: uses native CrimsonEye_Hit]
 
 void CrimsonEye_EnemyInfoHook();
 

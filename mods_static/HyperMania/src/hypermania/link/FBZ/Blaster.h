@@ -1,10 +1,9 @@
 #pragma once
 
 extern ObjectBlaster* Blaster;
-
-extern void (*Blaster_State_BeginShot)();
-extern void (*Blaster_State_Shot)();
-extern void (*Blaster_State_Shell)();
+// [Modernized: uses native Blaster_State_BeginShot]
+// [Modernized: uses native Blaster_State_Shot]
+// [Modernized: uses native Blaster_State_Shell]
 
 void Blaster_EnemyInfoHook();
 

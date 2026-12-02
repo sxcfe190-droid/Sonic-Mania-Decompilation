@@ -1,10 +1,9 @@
 #pragma once
 
 extern ObjectPhantomMystic* PhantomMystic;
-
-extern void (*PhantomMystic_State_CupBlast)();
-extern void (*PhantomMystic_State_MoveCupsToMystic)();
-extern void (*PhantomMystic_Hit)();
+// [Modernized: uses native PhantomMystic_State_CupBlast]
+// [Modernized: uses native PhantomMystic_State_MoveCupsToMystic]
+// [Modernized: uses native PhantomMystic_Hit]
 
 void PhantomMystic_EnemyInfoHook();
 

@@ -1,11 +1,10 @@
 #pragma once
 
 extern ObjectShiversaw* Shiversaw;
-
-extern void (*Shiversaw_State_Idle)();
-extern void (*Shiversaw_State_MoveToPlayer)();
-extern void (*Shiversaw_State_HitRecoil)();
-extern void (*Shiversaw_Hit)();
+// [Modernized: uses native Shiversaw_State_Idle]
+// [Modernized: uses native Shiversaw_State_MoveToPlayer]
+// [Modernized: uses native Shiversaw_State_HitRecoil]
+// [Modernized: uses native Shiversaw_Hit]
 
 void Shiversaw_EnemyInfoHook();
 

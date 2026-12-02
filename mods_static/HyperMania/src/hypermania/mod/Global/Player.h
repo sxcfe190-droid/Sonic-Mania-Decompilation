@@ -37,24 +37,24 @@ extern PlayerStaticExt_t PlayerStaticExt;
 // Functions -------------------------------------------------------------------
 
 // =============================================================================
-extern void (*Player_GiveScore)(EntityPlayer *player, int32 score);
-extern void (*Player_GiveRings)(EntityPlayer *player, int32 amount, bool32 playSfx);
-extern void (*Player_SpawnMightyHammerdropDust)(int32 speed, Hitbox *hitbox);
-extern bool32 (*Player_CheckCollisionTouch)(EntityPlayer* player, void* e, Hitbox* entityHitbox);
-extern bool32 (*Player_CheckCollisionPlatform)(EntityPlayer *player, void *entity, Hitbox *entityHitbox);
-extern void (*Player_Gravity_True)();
-extern void (*Player_HandleAirMovement)();
-extern void (*Player_HandleAirFriction)();
-extern void (*Player_State_Air)();
-extern void (*Player_State_KnuxGlideLeft)();
-extern void (*Player_State_KnuxGlideRight)();
-extern void (*Player_State_KnuxWallClimb)();
-extern void (*Player_Input_P2_AI)();
-extern void (*Player_JumpAbility_Mighty)();
-extern void (*Player_State_Static)();
-extern void (*Player_State_Transform)();
-extern void (*Player_State_Ground)();
-extern StateHook Player_State_MightyHammerDrop;
+// [Modernized: uses native Player_GiveScore]
+// [Modernized: uses native Player_GiveRings]
+// [Modernized: uses native Player_SpawnMightyHammerdropDust]
+// [Modernized: uses native Player_CheckCollisionTouch]
+// [Modernized: uses native Player_CheckCollisionPlatform]
+// [Modernized: uses native Player_Gravity_True]
+// [Modernized: uses native Player_HandleAirMovement]
+// [Modernized: uses native Player_HandleAirFriction]
+// [Modernized: uses native Player_State_Air]
+// [Modernized: uses native Player_State_KnuxGlideLeft]
+// [Modernized: uses native Player_State_KnuxGlideRight]
+// [Modernized: uses native Player_State_KnuxWallClimb]
+// [Modernized: uses native Player_Input_P2_AI]
+// [Modernized: uses native Player_JumpAbility_Mighty]
+// [Modernized: uses native Player_State_Static]
+// [Modernized: uses native Player_State_Transform]
+// [Modernized: uses native Player_State_Ground]
+// [Modernized native StateHook: Player_State_MightyHammerDrop]
 
 bool32 Player_State_Ground_HOOK(bool32);
 bool32 Player_JumpAbility_Sonic_HOOK(bool32);

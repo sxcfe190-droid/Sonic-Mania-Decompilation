@@ -1,11 +1,10 @@
 #pragma once
 
 extern ObjectDERobot* DERobot;
-
-extern void (*DERobot_State_FallLand)();
-extern void (*DERobot_State_Walk)();
-extern void (*DERobot_State_ArmAttack)();
-extern void (*DERobot_Hit)();
+// [Modernized: uses native DERobot_State_FallLand]
+// [Modernized: uses native DERobot_State_Walk]
+// [Modernized: uses native DERobot_State_ArmAttack]
+// [Modernized: uses native DERobot_Hit]
 
 void DERobot_EnemyInfoHook();
 

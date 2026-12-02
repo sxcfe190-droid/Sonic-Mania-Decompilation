@@ -1,11 +1,10 @@
 #pragma once
 
 extern ObjectUberCaterkiller* UberCaterkiller;
-
-extern void (*UberCaterkiller_State_HorizontalJump)();
-extern void (*UberCaterkiller_State_FirstJump)();
-extern void (*UberCaterkiller_State_RepeatedJumps)();
-extern void (*UberCaterkiller_Hit)();
+// [Modernized: uses native UberCaterkiller_State_HorizontalJump]
+// [Modernized: uses native UberCaterkiller_State_FirstJump]
+// [Modernized: uses native UberCaterkiller_State_RepeatedJumps]
+// [Modernized: uses native UberCaterkiller_Hit]
 
 void UberCaterkiller_EnemyInfoHook();
 

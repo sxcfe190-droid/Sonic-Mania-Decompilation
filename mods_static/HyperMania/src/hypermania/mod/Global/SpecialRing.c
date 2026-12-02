@@ -3,8 +3,8 @@
 
 // -----------------------------------------------------------------------------
 ObjectSpecialRing *SpecialRing;
-void (*SpecialRing_State_Flash)(void);
-void (*SpecialRing_State_Warp)(void);
+// [Modernized native C def: SpecialRing_State_Flash]
+// [Modernized native C def: SpecialRing_State_Warp]
 
 // -----------------------------------------------------------------------------
 static int32 superSpecialRingID = 0;
@@ -54,9 +54,9 @@ bool32 SpecialRing_State_Idle_HOOK(bool32 skippedState) {
 					self->state         = SpecialRing_State_Flash;
 					SaveRAM* saveRAM = GetSaveRAM_Safe();
 #if GAME_VERSION != VER_100
-					if ((saveRAM->chaosEmeralds != 0b01111111 || HM_globals->currentSave->superEmeralds != 0b01111111) && self->id) {
+					if ((saveRAM->collectedEmeralds != 0b01111111 || HM_globals->currentSave->superEmeralds != 0b01111111) && self->id) {
 #else
-					if (saveRAM->chaosEmeralds != 0b01111111 || HM_globals->currentSave->superEmeralds != 0b01111111) {
+					if (saveRAM->collectedEmeralds != 0b01111111 || HM_globals->currentSave->superEmeralds != 0b01111111) {
 #endif
 						player->visible        = false;
 						player->active         = ACTIVE_NEVER;
@@ -66,7 +66,7 @@ bool32 SpecialRing_State_Idle_HOOK(bool32 skippedState) {
 						Player_GiveRings(player, 50, true);
 					}
 					if (self->id > 0) {
-						if (saveRAM->chaosEmeralds != 0b01111111 || HM_globals->currentSave->superEmeralds != 0b01111111) {
+						if (saveRAM->collectedEmeralds != 0b01111111 || HM_globals->currentSave->superEmeralds != 0b01111111) {
 							globals->specialRingID = self->id;
 							if (HM_globals->currentSave->superEmeralds != 0b01111111) superSpecialRingID = self->id;
 						}
@@ -113,15 +113,15 @@ bool32 SpecialRing_State_Flash_HOOK(bool32 skippedState) {
 
 	SaveRAM* saveRAM = GetSaveRAM_Safe();
 #if GAME_VERSION != VER_100
-	if ((saveRAM->chaosEmeralds == 0b01111111 && HM_globals->currentSave->superEmeralds == 0b01111111) || !self->id) {
+	if ((saveRAM->collectedEmeralds == 0b01111111 && HM_globals->currentSave->superEmeralds == 0b01111111) || !self->id) {
 #else
-	if (saveRAM->chaosEmeralds == 0b01111111 && HM_globals->currentSave->superEmeralds == 0b01111111) {
+	if (saveRAM->collectedEmeralds == 0b01111111 && HM_globals->currentSave->superEmeralds == 0b01111111) {
 #endif
 		destroyEntity(self);
 	} else if (self->warpAnimator.frameID == self->warpAnimator.frameCount - 1) {
 		self->warpTimer = 0;
 		self->visible   = false;
-		self->state     = (saveRAM->chaosEmeralds != 0b01111111) ? SpecialRing_State_Warp
+		self->state     = (saveRAM->collectedEmeralds != 0b01111111) ? SpecialRing_State_Warp
 		                                                         : SpecialRing_State_HPZ_Warp;
 	}
 
@@ -139,7 +139,7 @@ void SpecialRing_Draw_OVERLOAD() {
 		if (self->enabled) {
 			uint32 index = (Zone->timer / 4) % 6;
 			SaveRAM* saveRAM = GetSaveRAM_Safe();
-			if (saveRAM->chaosEmeralds == 0b01111111) {
+			if (saveRAM->collectedEmeralds == 0b01111111) {
 				RSDK.AddModelTo3DScene(SpecialRing->modelIndex, SpecialRing->sceneIndex, S3D_SOLIDCOLOR_SHADED_BLENDED, &self->matWorld, &self->matNormal, ColorCycle[index]);
 			} else {
 				RSDK.AddModelTo3DScene(SpecialRing->modelIndex, SpecialRing->sceneIndex, S3D_SOLIDCOLOR_SHADED_BLENDED, &self->matWorld, &self->matNormal, 0xF0F000);

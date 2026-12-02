@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectJuggleSaw* JuggleSaw;
-
-extern void (*JuggleSaw_StateCrab_Handle)();
-extern void (*JuggleSaw_StateCrab_ThrowSaw)();
+// [Modernized: uses native JuggleSaw_StateCrab_Handle]
+// [Modernized: uses native JuggleSaw_StateCrab_ThrowSaw]
 
 void JuggleSaw_EnemyInfoHook();
 

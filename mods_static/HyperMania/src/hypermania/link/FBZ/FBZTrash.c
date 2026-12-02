@@ -1,7 +1,7 @@
 #include "FBZTrash.h"
 
 ObjectFBZTrash* FBZTrash;
-void (*FBZTrash_State_OrbinautMove)();
+// [Modernized native C def: FBZTrash_State_OrbinautMove]
 
 bool32 FBZTrash_CheckVulnerable(Entity* self) {
 	return (((EntityFBZTrash*)self)->state == FBZTrash_State_OrbinautMove);

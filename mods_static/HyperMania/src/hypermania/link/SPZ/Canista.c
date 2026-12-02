@@ -1,8 +1,8 @@
 #include "Canista.h"
 
 ObjectCanista* Canista;
-void (*Canista_State_Moving)();
-void (*Canista_State_Idle)();
+// [Modernized native C def: Canista_State_Moving]
+// [Modernized native C def: Canista_State_Idle]
 
 bool32 Canista_CheckVulnerable(Entity* self) {
 	return (

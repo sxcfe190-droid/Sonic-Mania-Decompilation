@@ -1,8 +1,8 @@
 #include "Spiny.h"
 
 ObjectSpiny* Spiny;
-void (*Spiny_State_Shot)();
-void (*Spiny_State_ShotDisappear)();
+// [Modernized native C def: Spiny_State_Shot]
+// [Modernized native C def: Spiny_State_ShotDisappear]
 
 bool32 Spiny_CheckVulnerable(Entity* self) {
 	return (

@@ -2,8 +2,8 @@
 #if MANIA_USE_PLUS
 
 ObjectGigaMetal* GigaMetal;
-void (*GigaMetal_StateBody_Marching)();
-void (*GigaMetal_Hit)();
+// [Modernized native C def: GigaMetal_StateBody_Marching]
+// [Modernized native C def: GigaMetal_Hit]
 
 bool32 GigaMetal_CheckVulnerable(Entity* self) {
 	if (GigaMetal->invincibleTimer) return false;

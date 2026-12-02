@@ -3,7 +3,7 @@
 extern ObjectArmadiloid* Armadiloid;
 
 void Armadiloid_EnemyInfoHook();
-extern void (*Armadiloid_State_Rider)();
+// [Modernized: uses native Armadiloid_State_Rider]
 
 #define OBJ_ARMADILOID_SETUP \
   IMPORT_PUBLIC_FUNC(Armadiloid_State_Rider); \

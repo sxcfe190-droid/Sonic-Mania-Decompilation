@@ -1,13 +1,12 @@
 #pragma once
 
 extern ObjectPhantomShinobi* PhantomShinobi;
-
-extern void (*PhantomShinobi_State_SetupAttack)();
-extern void (*PhantomShinobi_State_Moving)();
-extern void (*PhantomShinobi_State_PrepareFinAttack)();
-extern void (*PhantomShinobi_State_ExtendFins)();
-extern void (*PhantomShinobi_State_RetractFins)();
-extern void (*PhantomShinobi_Hit)();
+// [Modernized: uses native PhantomShinobi_State_SetupAttack]
+// [Modernized: uses native PhantomShinobi_State_Moving]
+// [Modernized: uses native PhantomShinobi_State_PrepareFinAttack]
+// [Modernized: uses native PhantomShinobi_State_ExtendFins]
+// [Modernized: uses native PhantomShinobi_State_RetractFins]
+// [Modernized: uses native PhantomShinobi_Hit]
 
 void PhantomShinobi_EnemyInfoHook();
 

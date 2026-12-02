@@ -1,11 +1,10 @@
 #pragma once
 
 extern ObjectDDWrecker* DDWrecker;
-
-extern void (*DDWrecker_StateBall_Vulnerable)();
-extern void (*DDWrecker_StateBall_Spiked)();
-extern void (*DDWrecker_StateBall_Partnerless)();
-extern void (*DDWrecker_Hit)();
+// [Modernized: uses native DDWrecker_StateBall_Vulnerable]
+// [Modernized: uses native DDWrecker_StateBall_Spiked]
+// [Modernized: uses native DDWrecker_StateBall_Partnerless]
+// [Modernized: uses native DDWrecker_Hit]
 
 void DDWrecker_EnemyInfoHook();
 

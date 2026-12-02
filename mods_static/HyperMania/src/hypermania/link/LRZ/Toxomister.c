@@ -1,7 +1,7 @@
 #include "Toxomister.h"
 
 ObjectToxomister* Toxomister;
-void (*Toxomister_State_CreateClouds)();
+// [Modernized native C def: Toxomister_State_CreateClouds]
 
 bool32 Toxomister_CheckVulnerable(Entity* self) {
 	return (((EntityToxomister*)self)->state == Toxomister_State_CreateClouds);

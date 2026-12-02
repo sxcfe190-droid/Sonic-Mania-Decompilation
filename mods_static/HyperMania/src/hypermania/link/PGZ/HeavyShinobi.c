@@ -1,11 +1,11 @@
 #include "HeavyShinobi.h"
 
 ObjectHeavyShinobi* HeavyShinobi;
-void (*HeavyShinobi_State_Idle)();
-void (*HeavyShinobi_State_Slash)();
-void (*HeavyShinobi_State_Jump)();
-void (*HeavyShinobi_State_Glitched)();
-void (*HeavyShinobi_State_Destroyed)();
+// [Modernized native C def: HeavyShinobi_State_Idle]
+// [Modernized native C def: HeavyShinobi_State_Slash]
+// [Modernized native C def: HeavyShinobi_State_Jump]
+// [Modernized native C def: HeavyShinobi_State_Glitched]
+// [Modernized native C def: HeavyShinobi_State_Destroyed]
 
 bool32 HeavyShinobi_CheckVulnerable(Entity* self) {
 	if (HeavyShinobi->invincibilityTimer) return false;

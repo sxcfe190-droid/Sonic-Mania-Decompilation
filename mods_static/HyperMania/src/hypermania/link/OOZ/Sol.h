@@ -1,11 +1,10 @@
 #pragma once
 
 extern ObjectSol* Sol;
-
-extern void (*Sol_State_Moving)();
-extern void (*Sol_State_ShootingOrbs)();
-extern void (*Sol_State_NoOrbs)();
-extern void (*Sol_State_ActiveFireball)();
+// [Modernized: uses native Sol_State_Moving]
+// [Modernized: uses native Sol_State_ShootingOrbs]
+// [Modernized: uses native Sol_State_NoOrbs]
+// [Modernized: uses native Sol_State_ActiveFireball]
 
 void Sol_EnemyInfoHook();
 

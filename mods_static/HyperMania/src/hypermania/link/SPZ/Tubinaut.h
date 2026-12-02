@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectTubinaut* Tubinaut;
-
-extern void (*Tubinaut_State_Move)();
+// [Modernized: uses native Tubinaut_State_Move]
 
 void Tubinaut_EnemyInfoHook();
 

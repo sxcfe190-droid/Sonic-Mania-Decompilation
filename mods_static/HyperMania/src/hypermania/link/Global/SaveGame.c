@@ -1,8 +1,8 @@
 #include "SaveGame.h"
 
-SaveRAM* (*SaveGame_GetSaveRAM)(void);
-void (*SaveGame_SaveGameState)(void);
-int32* (*SaveGame_GetDataPtr)(int32 slot, bool32 encore);
+// [Modernized native ptr-ret: SaveGame_GetSaveRAM]
+// [Modernized native C def: SaveGame_SaveGameState]
+// [Modernized native ptr-ret: SaveGame_GetDataPtr]
 
 SaveRAM* GetSaveRAM_Safe() {
 	if (SaveGame_GetSaveRAM) return SaveGame_GetSaveRAM();

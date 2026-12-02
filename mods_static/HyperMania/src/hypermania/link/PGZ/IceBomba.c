@@ -1,9 +1,9 @@
 #include "IceBomba.h"
 
 ObjectIceBomba* IceBomba;
-void (*IceBomba_State_Flying)();
-void (*IceBomba_State_Turning)();
-void (*IceBomba_State_FlyAway)();
+// [Modernized native C def: IceBomba_State_Flying]
+// [Modernized native C def: IceBomba_State_Turning]
+// [Modernized native C def: IceBomba_State_FlyAway]
 
 bool32 IceBomba_CheckVulnerable(Entity* self) {
 	return (

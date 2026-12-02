@@ -1,8 +1,8 @@
 #include "UFO_Setup.h"
 
 ObjectUFO_Setup *UFO_Setup;
-void (*UFO_Setup_State_FinishFadeout)();
-void (*UFO_Setup_Finish_Win)();
+// [Modernized native C def: UFO_Setup_State_FinishFadeout]
+// [Modernized native C def: UFO_Setup_Finish_Win]
 
 UFO_HPZbuffer_t UFO_HPZbuffer;
 static bool32 HPZ_results;

@@ -1,5 +1,5 @@
 #include "FXFade.h"
 
 ObjectFXFade* FXFade;
-void (*FXFade_State_FadeIn)();
-void (*FXFade_State_FadeOut)();
+// [Modernized native C def: FXFade_State_FadeIn]
+// [Modernized native C def: FXFade_State_FadeOut]

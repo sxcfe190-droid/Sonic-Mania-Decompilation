@@ -1,12 +1,12 @@
 #include "SentryBug.h"
 
 ObjectSentryBug* SentryBug;
-void (*SentryBug_State_AwaitPlayer)();
-void (*SentryBug_State_DropOrbs)();
-void (*SentryBug_State_NetAppear)();
-void (*SentryBug_State_NetShrink)();
-void (*SentryBug_State_NetFlash)();
-void (*SentryBug_State_ReturnToSlots)();
+// [Modernized native C def: SentryBug_State_AwaitPlayer]
+// [Modernized native C def: SentryBug_State_DropOrbs]
+// [Modernized native C def: SentryBug_State_NetAppear]
+// [Modernized native C def: SentryBug_State_NetShrink]
+// [Modernized native C def: SentryBug_State_NetFlash]
+// [Modernized native C def: SentryBug_State_ReturnToSlots]
 
 bool32 SentryBug_CheckVulnerable(Entity* self) {
 	return (

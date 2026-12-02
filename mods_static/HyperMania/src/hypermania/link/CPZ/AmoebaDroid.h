@@ -1,16 +1,15 @@
 #pragma once
 
 extern ObjectAmoebaDroid* AmoebaDroid;
-
-extern void (*AmoebaDroid_State_DropIn)();
-extern void (*AmoebaDroid_State_DropIntoPool)();
-extern void (*AmoebaDroid_State_SurfaceFromPool)();
-extern void (*AmoebaDroid_State_ChooseAttack)();
-extern void (*AmoebaDroid_State_ExitPool)();
-extern void (*AmoebaDroid_State_BounceAttack)();
-extern void (*AmoebaDroid_State_GatherBlobs)();
-extern void (*AmoebaDroid_State_SpinBlobs)();
-extern void (*AmoebaDroid_Hit)();
+// [Modernized: uses native AmoebaDroid_State_DropIn]
+// [Modernized: uses native AmoebaDroid_State_DropIntoPool]
+// [Modernized: uses native AmoebaDroid_State_SurfaceFromPool]
+// [Modernized: uses native AmoebaDroid_State_ChooseAttack]
+// [Modernized: uses native AmoebaDroid_State_ExitPool]
+// [Modernized: uses native AmoebaDroid_State_BounceAttack]
+// [Modernized: uses native AmoebaDroid_State_GatherBlobs]
+// [Modernized: uses native AmoebaDroid_State_SpinBlobs]
+// [Modernized: uses native AmoebaDroid_Hit]
 
 void AmoebaDroid_EnemyInfoHook();
 

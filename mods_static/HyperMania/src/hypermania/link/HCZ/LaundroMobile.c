@@ -2,11 +2,11 @@
 
 ObjectWhirlpool* Whirlpool;
 ObjectLaundroMobile* LaundroMobile;
-void (*LaundroMobile_StateBoss_AwaitPlayer_Phase1)();
-void (*LaundroMobile_StateBoss_SetupArena_Phase1)();
-void (*LaundroMobile_StateBoss_Destroyed_Phase1)();
-void (*LaundroMobile_StateBoss_Destroyed_Phase2)();
-void (*LaundroMobile_StateBoss_Explode_Phase2)();
+// [Modernized native C def: LaundroMobile_StateBoss_AwaitPlayer_Phase1]
+// [Modernized native C def: LaundroMobile_StateBoss_SetupArena_Phase1]
+// [Modernized native C def: LaundroMobile_StateBoss_Destroyed_Phase1]
+// [Modernized native C def: LaundroMobile_StateBoss_Destroyed_Phase2]
+// [Modernized native C def: LaundroMobile_StateBoss_Explode_Phase2]
 
 bool32 LaundroMobile_CheckVulnerable(Entity* self) {
 	if (LaundroMobile->invincibilityTimer || ((EntityLaundroMobile*)self)->type != LAUNDROMOBILE_BOSS) return false;

@@ -1,5 +1,5 @@
 #include "ItemBox.h"
 
 ObjectItemBox *ItemBox;
-void (*ItemBox_State_Broken)(void);
-void (*ItemBox_Break)(EntityItemBox* itemBox, EntityPlayer* player);
+// [Modernized native C def: ItemBox_State_Broken]
+// [Modernized native C def: ItemBox_Break]

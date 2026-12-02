@@ -1,7 +1,7 @@
 #include "Octus.h"
 
 ObjectOctus* Octus;
-void (*Octus_State_Shot)();
+// [Modernized native C def: Octus_State_Shot]
 
 bool32 Octus_CheckVulnerable(Entity* self) {
 	return (((EntityOctus*)self)->state != Octus_State_Shot);

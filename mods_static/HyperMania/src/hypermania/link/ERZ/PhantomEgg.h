@@ -2,13 +2,12 @@
 
 extern ObjectPhantomShield* PhantomShield;
 extern ObjectPhantomEgg* PhantomEgg;
-
-extern void (*PhantomEgg_State_MoveAround)();
-extern void (*PhantomEgg_State_Attack_Jumped)();
-extern void (*PhantomEgg_State_Attack_JumpLand)();
-extern void (*PhantomEgg_State_Attack_JumpAttack)();
-extern void (*PhantomEgg_State_Attack_CableShock)();
-extern void (*PhantomEgg_Hit)();
+// [Modernized: uses native PhantomEgg_State_MoveAround]
+// [Modernized: uses native PhantomEgg_State_Attack_Jumped]
+// [Modernized: uses native PhantomEgg_State_Attack_JumpLand]
+// [Modernized: uses native PhantomEgg_State_Attack_JumpAttack]
+// [Modernized: uses native PhantomEgg_State_Attack_CableShock]
+// [Modernized: uses native PhantomEgg_Hit]
 
 void PhantomEgg_EnemyInfoHook();
 

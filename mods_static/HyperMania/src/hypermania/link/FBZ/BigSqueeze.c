@@ -1,9 +1,9 @@
 #include "BigSqueeze.h"
 
 ObjectBigSqueeze *BigSqueeze;
-void (*BigSqueeze_StateBoss_Idle)();
-void (*BigSqueeze_StateBoss_Electrified)();
-void (*BigSqueeze_Hit)();
+// [Modernized native C def: BigSqueeze_StateBoss_Idle]
+// [Modernized native C def: BigSqueeze_StateBoss_Electrified]
+// [Modernized native C def: BigSqueeze_Hit]
 
 bool32 BigSqueeze_CheckVulnerable(Entity* self) {
 	if (((EntityBigSqueeze*)self)->invincibilityTimer) return false;

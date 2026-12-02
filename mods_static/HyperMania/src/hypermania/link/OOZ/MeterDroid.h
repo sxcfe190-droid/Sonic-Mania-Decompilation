@@ -1,13 +1,12 @@
 #pragma once
 
 extern ObjectMeterDroid* MeterDroid;
-
-extern void (*MeterDroid_State_TurningValve)();
-extern void (*MeterDroid_State_StopTurningValve)();
-extern void (*MeterDroid_State_WatchPlatformsPopUp)();
-extern void (*MeterDroid_State_Destroyed)();
-extern void (*MeterDroid_State_FinishAct)();
-extern void (*MeterDroid_Hit)();
+// [Modernized: uses native MeterDroid_State_TurningValve]
+// [Modernized: uses native MeterDroid_State_StopTurningValve]
+// [Modernized: uses native MeterDroid_State_WatchPlatformsPopUp]
+// [Modernized: uses native MeterDroid_State_Destroyed]
+// [Modernized: uses native MeterDroid_State_FinishAct]
+// [Modernized: uses native MeterDroid_Hit]
 
 void MeterDroid_EnemyInfoHook();
 

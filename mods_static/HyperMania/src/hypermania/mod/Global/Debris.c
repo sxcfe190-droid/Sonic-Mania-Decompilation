@@ -1,8 +1,8 @@
 #include "Debris.h"
 
 ObjectDebris* Debris;
-void (*Debris_State_Move)();
-void (*Debris_State_FallAndFlicker)();
+// [Modernized native C def: Debris_State_Move]
+// [Modernized native C def: Debris_State_FallAndFlicker]
 
 void Debris_Draw_OVERLOAD() {
 	RSDK_THIS(Debris);

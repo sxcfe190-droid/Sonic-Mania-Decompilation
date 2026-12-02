@@ -1,10 +1,10 @@
 #include "CrimsonEye.h"
 
 ObjectCrimsonEye* CrimsonEye;
-void (*CrimsonEye_StateCore_ContainerActive)();
-void (*CrimsonEye_StateCore_Hovering)();
-void (*CrimsonEye_StateCore_ImpactLift)();
-void (*CrimsonEye_Hit)();
+// [Modernized native C def: CrimsonEye_StateCore_ContainerActive]
+// [Modernized native C def: CrimsonEye_StateCore_Hovering]
+// [Modernized native C def: CrimsonEye_StateCore_ImpactLift]
+// [Modernized native C def: CrimsonEye_Hit]
 
 bool32 CrimsonEye_CheckVulnerable(Entity* self) {
 	if (CrimsonEye->invincibilityTimer) return false;

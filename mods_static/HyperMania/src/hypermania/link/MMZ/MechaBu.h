@@ -1,10 +1,9 @@
 #pragma once
 
 extern ObjectMechaBu* MechaBu;
-
-extern void (*MechaBu_State_Moving)();
-extern void (*MechaBu_State_Stopped)();
-extern void (*MechaBu_State_Falling)();
+// [Modernized: uses native MechaBu_State_Moving]
+// [Modernized: uses native MechaBu_State_Stopped]
+// [Modernized: uses native MechaBu_State_Falling]
 
 void MechaBu_EnemyInfoHook();
 

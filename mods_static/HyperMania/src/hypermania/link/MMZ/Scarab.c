@@ -1,7 +1,7 @@
 #include "Scarab.h"
 
 ObjectScarab* Scarab;
-void (*Scarab_HandlePlayerRelease)();
+// [Modernized native C def: Scarab_HandlePlayerRelease]
 
 Hitbox* Scarab_GetHitbox(Entity* self) { return &(Scarab->hitboxBadnik); }
 

@@ -1,8 +1,8 @@
 #include "Bubbler.h"
 
 ObjectBubbler* Bubbler;
-void (*Bubbler_StateProjectile_Seed)();
-void (*Bubbler_StateProjectile_Bubbler)();
+// [Modernized native C def: Bubbler_StateProjectile_Seed]
+// [Modernized native C def: Bubbler_StateProjectile_Bubbler]
 
 bool32 Bubbler_CheckVulnerable(Entity* self) {
 	return (

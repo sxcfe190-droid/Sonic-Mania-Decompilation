@@ -1,10 +1,9 @@
 #pragma once
 
 extern ObjectHeavyRider* HeavyRider;
-
-extern void (*HeavyRider_State_Moving)();
-extern void (*HeavyRider_State_Turning)();
-extern void (*HeavyRider_Hit)();
+// [Modernized: uses native HeavyRider_State_Moving]
+// [Modernized: uses native HeavyRider_State_Turning]
+// [Modernized: uses native HeavyRider_Hit]
 
 void HeavyRider_EnemyInfoHook();
 

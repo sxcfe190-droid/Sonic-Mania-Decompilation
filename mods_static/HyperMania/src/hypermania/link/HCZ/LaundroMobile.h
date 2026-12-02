@@ -2,12 +2,11 @@
 
 extern ObjectWhirlpool* Whirlpool;
 extern ObjectLaundroMobile* LaundroMobile;
-
-extern void (*LaundroMobile_StateBoss_AwaitPlayer_Phase1)();
-extern void (*LaundroMobile_StateBoss_SetupArena_Phase1)();
-extern void (*LaundroMobile_StateBoss_Destroyed_Phase1)();
-extern void (*LaundroMobile_StateBoss_Destroyed_Phase2)();
-extern void (*LaundroMobile_StateBoss_Explode_Phase2)();
+// [Modernized: uses native LaundroMobile_StateBoss_AwaitPlayer_Phase1]
+// [Modernized: uses native LaundroMobile_StateBoss_SetupArena_Phase1]
+// [Modernized: uses native LaundroMobile_StateBoss_Destroyed_Phase1]
+// [Modernized: uses native LaundroMobile_StateBoss_Destroyed_Phase2]
+// [Modernized: uses native LaundroMobile_StateBoss_Explode_Phase2]
 
 void LaundroMobile_EnemyInfoHook();
 

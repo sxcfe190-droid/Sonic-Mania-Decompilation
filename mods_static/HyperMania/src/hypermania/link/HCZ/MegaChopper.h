@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectMegaChopper* MegaChopper;
-
-extern void (*MegaChopper_State_InWater)();
-extern void (*MegaChopper_State_OutOfWater)();
+// [Modernized: uses native MegaChopper_State_InWater]
+// [Modernized: uses native MegaChopper_State_OutOfWater]
 
 void MegaChopper_EnemyInfoHook();
 

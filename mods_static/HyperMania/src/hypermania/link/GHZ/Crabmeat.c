@@ -1,7 +1,7 @@
 #include "Crabmeat.h"
 
 ObjectCrabmeat* Crabmeat;
-void (*Crabmeat_State_Projectile)();
+// [Modernized native C def: Crabmeat_State_Projectile]
 
 
 bool32 Crabmeat_CheckVulnerable(Entity* self) {

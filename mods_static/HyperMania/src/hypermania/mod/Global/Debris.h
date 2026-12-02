@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectDebris* Debris;
-
-extern void (*Debris_State_Move)();
-extern void (*Debris_State_FallAndFlicker)();
+// [Modernized: uses native Debris_State_Move]
+// [Modernized: uses native Debris_State_FallAndFlicker]
 
 void Debris_Draw_OVERLOAD();
 

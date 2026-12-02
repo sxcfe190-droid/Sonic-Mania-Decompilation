@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectSpiny* Spiny;
-
-extern void (*Spiny_State_Shot)();
-extern void (*Spiny_State_ShotDisappear)();
+// [Modernized: uses native Spiny_State_Shot]
+// [Modernized: uses native Spiny_State_ShotDisappear]
 
 void Spiny_EnemyInfoHook();
 

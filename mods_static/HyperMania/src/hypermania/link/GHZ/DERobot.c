@@ -1,10 +1,10 @@
 #include "DERobot.h"
 
 ObjectDERobot* DERobot;
-void (*DERobot_State_FallLand)();
-void (*DERobot_State_Walk)();
-void (*DERobot_State_ArmAttack)();
-void (*DERobot_Hit)();
+// [Modernized native C def: DERobot_State_FallLand]
+// [Modernized native C def: DERobot_State_Walk]
+// [Modernized native C def: DERobot_State_ArmAttack]
+// [Modernized native C def: DERobot_Hit]
 
 bool32 DERobot_CheckVulnerable(Entity* self) {
 	if (((EntityDERobot*)self)->invincibilityTimer) return false;

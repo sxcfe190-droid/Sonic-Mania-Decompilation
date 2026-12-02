@@ -1,7 +1,7 @@
 #include "Fireworm.h"
 
 ObjectFireworm* Fireworm;
-void (*Fireworm_State_FlyAround)();
+// [Modernized native C def: Fireworm_State_FlyAround]
 
 bool32 Fireworm_CheckVulnerable(Entity* self) {
 	return (((EntityFireworm*)self)->state == Fireworm_State_FlyAround);

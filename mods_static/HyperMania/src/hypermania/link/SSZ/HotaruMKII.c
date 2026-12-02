@@ -1,8 +1,8 @@
 #include "HotaruMKII.h"
 
 ObjectHotaruMKII* HotaruMKII;
-void (*HotaruMKII_State_Charging)();
-void (*HotaruMKII_State_LaserAttack)();
+// [Modernized native C def: HotaruMKII_State_Charging]
+// [Modernized native C def: HotaruMKII_State_LaserAttack]
 
 bool32 HotaruMKII_CheckVulnerable(Entity* self) {
 	return (

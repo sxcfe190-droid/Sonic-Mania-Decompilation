@@ -1,8 +1,8 @@
 #include "FarPlane.h"
 
 ObjectFarPlane* FarPlane;
-void (*FarPlane_SetupEntities)();
-void (*FarPlane_SetEntityActivities)(uint8 active);
+// [Modernized native C def: FarPlane_SetupEntities]
+// [Modernized native C def: FarPlane_SetEntityActivities]
 
 void FarPlane_LateUpdate_OVERLOAD() {
 	RSDK_THIS(FarPlane);

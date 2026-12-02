@@ -1,11 +1,11 @@
 #include "WeatherMobile.h"
 
 ObjectWeatherMobile* WeatherMobile;
-void (*WeatherMobile_State_EnterEggman)();
-void (*WeatherMobile_State_HandleMovement)();
-void (*WeatherMobile_State_WindAttack)();
-void (*WeatherMobile_State_SunAttack)();
-void (*WeatherMobile_Hit)();
+// [Modernized native C def: WeatherMobile_State_EnterEggman]
+// [Modernized native C def: WeatherMobile_State_HandleMovement]
+// [Modernized native C def: WeatherMobile_State_WindAttack]
+// [Modernized native C def: WeatherMobile_State_SunAttack]
+// [Modernized native C def: WeatherMobile_Hit]
 
 bool32 WeatherMobile_CheckVulnerable(Entity* self) {
 	if (((EntityWeatherMobile*)self)->invincibilityTimer) return false;

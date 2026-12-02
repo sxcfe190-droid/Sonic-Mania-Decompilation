@@ -2,8 +2,7 @@
 #define OBJ_CHOPPER_LINK_H
 
 extern ObjectChopper* Chopper;
-
-extern void (*Chopper_State_Jump)();
+// [Modernized: uses native Chopper_State_Jump]
 
 void Chopper_EnemyInfoHook();
 

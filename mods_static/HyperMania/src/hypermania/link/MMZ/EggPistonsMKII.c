@@ -1,10 +1,10 @@
 #include "EggPistonsMKII.h"
 
 ObjectEggPistonsMKII* EggPistonsMKII;
-void (*EggPistonsMKII_State_ClassicMode)();
-void (*EggPistonsMKII_State_PinchMode)();
-void (*EggPistonsMKII_State_Destroyed)();
-void (*EggPistonsMKII_Hit)();
+// [Modernized native C def: EggPistonsMKII_State_ClassicMode]
+// [Modernized native C def: EggPistonsMKII_State_PinchMode]
+// [Modernized native C def: EggPistonsMKII_State_Destroyed]
+// [Modernized native C def: EggPistonsMKII_Hit]
 
 bool32 EggPistonsMKII_CheckVulnerable(Entity* self) {
 	if (EggPistonsMKII->invincibilityTimer || !self->visible) return false;

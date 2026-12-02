@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectRockDrill* RockDrill;
-
-extern void (*RockDrill_State_Drilling)();
+// [Modernized: uses native RockDrill_State_Drilling]
 
 void RockDrill_EnemyInfoHook();
 

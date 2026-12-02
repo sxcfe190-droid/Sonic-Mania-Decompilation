@@ -1,8 +1,8 @@
 #include "Clucker.h"
 
 ObjectClucker* Clucker;
-void (*Clucker_State_Destroyed)();
-void (*Clucker_State_Egg)();
+// [Modernized native C def: Clucker_State_Destroyed]
+// [Modernized native C def: Clucker_State_Egg]
 
 bool32 Clucker_CheckVulnerable(Entity* self) {
 	return (

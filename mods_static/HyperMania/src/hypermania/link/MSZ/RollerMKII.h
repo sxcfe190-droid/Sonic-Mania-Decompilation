@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectRollerMKII* RollerMKII;
-
-extern void (*RollerMKII_State_Idle)();
-extern void (*RollerMKII_State_SpinUp)();
+// [Modernized: uses native RollerMKII_State_Idle]
+// [Modernized: uses native RollerMKII_State_SpinUp]
 
 void RollerMKII_EnemyInfoHook();
 

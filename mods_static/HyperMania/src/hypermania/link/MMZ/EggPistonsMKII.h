@@ -1,11 +1,10 @@
 #pragma once
 
 extern ObjectEggPistonsMKII* EggPistonsMKII;
-
-extern void (*EggPistonsMKII_State_ClassicMode)();
-extern void (*EggPistonsMKII_State_PinchMode)();
-extern void (*EggPistonsMKII_State_Destroyed)();
-extern void (*EggPistonsMKII_Hit)();
+// [Modernized: uses native EggPistonsMKII_State_ClassicMode]
+// [Modernized: uses native EggPistonsMKII_State_PinchMode]
+// [Modernized: uses native EggPistonsMKII_State_Destroyed]
+// [Modernized: uses native EggPistonsMKII_Hit]
 
 void EggPistonsMKII_EnemyInfoHook();
 

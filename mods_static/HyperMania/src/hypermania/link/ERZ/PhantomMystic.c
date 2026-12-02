@@ -1,9 +1,9 @@
 #include "PhantomMystic.h"
 
 ObjectPhantomMystic* PhantomMystic;
-void (*PhantomMystic_State_CupBlast)();
-void (*PhantomMystic_State_MoveCupsToMystic)();
-void (*PhantomMystic_Hit)();
+// [Modernized native C def: PhantomMystic_State_CupBlast]
+// [Modernized native C def: PhantomMystic_State_MoveCupsToMystic]
+// [Modernized native C def: PhantomMystic_Hit]
 
 bool32 PhantomMystic_CheckVulnerable(Entity* self) {
 	if (((EntityPhantomMystic*)self)->invincibilityTimer) return false;

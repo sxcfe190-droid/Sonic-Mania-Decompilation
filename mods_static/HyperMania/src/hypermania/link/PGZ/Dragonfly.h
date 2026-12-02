@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectDragonfly* Dragonfly;
-
-extern void (*Dragonfly_State_Move)();
+// [Modernized: uses native Dragonfly_State_Move]
 
 void Dragonfly_EnemyInfoHook();
 

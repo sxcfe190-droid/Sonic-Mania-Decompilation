@@ -1,19 +1,19 @@
 #include "HeavyMystic.h"
 
 ObjectHeavyMystic* HeavyMystic;
-void (*HeavyMystic_StateBoss_RougeHit)();
-void (*HeavyMystic_StateBoss_MysticReveal)();
-void (*HeavyMystic_StateBoss_FangIdle)();
-void (*HeavyMystic_StateBoss_FangTell)();
-void (*HeavyMystic_StateBoss_FangHop)();
-void (*HeavyMystic_StateBoss_BarkIdle)();
-void (*HeavyMystic_StateBoss_BarkPounding)();
-void (*HeavyMystic_StateBoss_BarkJump)();
-void (*HeavyMystic_StateBoss_BeanIdle)();
-void (*HeavyMystic_StateBoss_BeanBomb1Throw)();
-void (*HeavyMystic_StateBoss_BeanBomb2Throw)();
-void (*HeavyMystic_StateBoss_BeanJump)();
-void (*HeavyMystic_Hit)();
+// [Modernized native C def: HeavyMystic_StateBoss_RougeHit]
+// [Modernized native C def: HeavyMystic_StateBoss_MysticReveal]
+// [Modernized native C def: HeavyMystic_StateBoss_FangIdle]
+// [Modernized native C def: HeavyMystic_StateBoss_FangTell]
+// [Modernized native C def: HeavyMystic_StateBoss_FangHop]
+// [Modernized native C def: HeavyMystic_StateBoss_BarkIdle]
+// [Modernized native C def: HeavyMystic_StateBoss_BarkPounding]
+// [Modernized native C def: HeavyMystic_StateBoss_BarkJump]
+// [Modernized native C def: HeavyMystic_StateBoss_BeanIdle]
+// [Modernized native C def: HeavyMystic_StateBoss_BeanBomb1Throw]
+// [Modernized native C def: HeavyMystic_StateBoss_BeanBomb2Throw]
+// [Modernized native C def: HeavyMystic_StateBoss_BeanJump]
+// [Modernized native C def: HeavyMystic_Hit]
 
 bool32 HeavyMystic_CheckVulnerable(Entity* self) {
 	if (((EntityHeavyMystic*)self)->invincibilityTimer) return false;

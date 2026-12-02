@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectBubbler* Bubbler;
-
-extern void (*Bubbler_StateProjectile_Seed)();
-extern void (*Bubbler_StateProjectile_Bubbler)();
+// [Modernized: uses native Bubbler_StateProjectile_Seed]
+// [Modernized: uses native Bubbler_StateProjectile_Bubbler]
 
 void Bubbler_EnemyInfoHook();
 

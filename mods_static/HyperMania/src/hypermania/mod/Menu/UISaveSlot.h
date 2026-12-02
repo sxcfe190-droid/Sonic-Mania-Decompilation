@@ -19,14 +19,14 @@ extern UISaveSlotStaticExt_t UISaveSlotStaticExt;
 // Functions -------------------------------------------------------------------
 
 // =============================================================================
-extern void (*UIWidgets_DrawRectOutline_Black)(int32 x, int32 y, int32 width, int32 height);
-extern void (*UIWidgets_DrawRectOutline_Blended)(int32 x, int32 y, int32 width, int32 height);
-extern void (*UIWidgets_DrawRectOutline_Flash)(int32 x, int32 y, int32 width, int32 height);
-extern void (*UIWidgets_DrawRightTriangle)(int32 x, int32 y, int32 size, int32 red, int32 green, int32 blue);
-extern void (*UIWidgets_DrawUpDownArrows)(int32 x, int32 y, int32 arrowDist);
-extern void (*UISaveSlot_DrawPlayerIcons)(int32 drawX, int32 drawY);
-extern void (*UISaveSlot_DrawPlayerInfo)(int32 drawX, int32 drawY);
-extern void (*UISaveSlot_State_Selected)();
+// [Modernized: uses native UIWidgets_DrawRectOutline_Black]
+// [Modernized: uses native UIWidgets_DrawRectOutline_Blended]
+// [Modernized: uses native UIWidgets_DrawRectOutline_Flash]
+// [Modernized: uses native UIWidgets_DrawRightTriangle]
+// [Modernized: uses native UIWidgets_DrawUpDownArrows]
+// [Modernized: uses native UISaveSlot_DrawPlayerIcons]
+// [Modernized: uses native UISaveSlot_DrawPlayerInfo]
+// [Modernized: uses native UISaveSlot_State_Selected]
 
 void UISaveSlot_StaticUpdate_OVERLOAD();
 void UISaveSlot_Draw_OVERLOAD();

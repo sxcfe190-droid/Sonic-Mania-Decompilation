@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectCanista* Canista;
-
-extern void (*Canista_State_Moving)();
-extern void (*Canista_State_Idle)();
+// [Modernized: uses native Canista_State_Moving]
+// [Modernized: uses native Canista_State_Idle]
 
 void Canista_EnemyInfoHook();
 

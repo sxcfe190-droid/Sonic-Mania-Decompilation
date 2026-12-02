@@ -1,6 +1,5 @@
 extern ObjectToxomister* Toxomister;
-
-extern void (*Toxomister_State_CreateClouds)();
+// [Modernized: uses native Toxomister_State_CreateClouds]
 
 void Toxomister_EnemyInfoHook();
 

@@ -1,10 +1,10 @@
 #include "Shiversaw.h"
 
 ObjectShiversaw* Shiversaw;
-void (*Shiversaw_State_Idle)();
-void (*Shiversaw_State_MoveToPlayer)();
-void (*Shiversaw_State_HitRecoil)();
-void (*Shiversaw_Hit)();
+// [Modernized native C def: Shiversaw_State_Idle]
+// [Modernized native C def: Shiversaw_State_MoveToPlayer]
+// [Modernized native C def: Shiversaw_State_HitRecoil]
+// [Modernized native C def: Shiversaw_Hit]
 
 bool32 Shiversaw_CheckVulnerable(Entity* self) {
 	if (Shiversaw->invincibilityTimer) return false;

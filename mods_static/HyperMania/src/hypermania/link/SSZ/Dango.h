@@ -1,14 +1,13 @@
 #pragma once
 
 extern ObjectDango* Dango;
-
-extern void (*Dango_State_Walking)();
-extern void (*Dango_State_Turning)();
-extern void (*Dango_State_Falling_Uncurled)();
-extern void (*Dango_State_Curling)();
-extern void (*Dango_State_Rolling)();
-extern void (*Dango_State_Falling_Curled)();
-extern void (*Dango_State_Uncurling)();
+// [Modernized: uses native Dango_State_Walking]
+// [Modernized: uses native Dango_State_Turning]
+// [Modernized: uses native Dango_State_Falling_Uncurled]
+// [Modernized: uses native Dango_State_Curling]
+// [Modernized: uses native Dango_State_Rolling]
+// [Modernized: uses native Dango_State_Falling_Curled]
+// [Modernized: uses native Dango_State_Uncurling]
 
 void Dango_EnemyInfoHook();
 

@@ -1,9 +1,8 @@
 #pragma once
 
 extern ObjectDBTower* DBTower;
-
-extern void (*DBTower_State_HandleBoss)();
-extern void (*DBTower_State_Destroyed)();
+// [Modernized: uses native DBTower_State_HandleBoss]
+// [Modernized: uses native DBTower_State_Destroyed]
 
 void DBTower_EnemyInfoHook();
 

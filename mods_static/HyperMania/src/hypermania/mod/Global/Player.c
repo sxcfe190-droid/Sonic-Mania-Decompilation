@@ -3,22 +3,22 @@
 
 // -----------------------------------------------------------------------------
 ObjectPlayer* Player;
-void (*Player_Gravity_True)();
-void (*Player_HandleAirMovement)();
-void (*Player_HandleAirFriction)();
-void (*Player_State_Air)(void);
-void (*Player_State_KnuxGlideLeft)(void);
-void (*Player_State_KnuxGlideRight)(void);
-void (*Player_State_KnuxWallClimb)(void);
-void (*Player_Input_P2_AI)();
-void (*Player_GiveScore)(EntityPlayer *player, int32 score);
-void (*Player_GiveRings)(EntityPlayer *player, int32 amount, bool32 playSfx);
-void (*Player_SpawnMightyHammerdropDust)(int32 speed, Hitbox *hitbox);
-void (*Player_State_Static)();
-void (*Player_State_Transform)();
-void (*Player_State_Ground)();
-bool32 (*Player_CheckCollisionTouch)(EntityPlayer* player, void* e, Hitbox* entityHitbox);
-bool32 (*Player_CheckCollisionPlatform)(EntityPlayer *player, void *entity, Hitbox *entityHitbox);
+// [Modernized native C def: Player_Gravity_True]
+// [Modernized native C def: Player_HandleAirMovement]
+// [Modernized native C def: Player_HandleAirFriction]
+// [Modernized native C def: Player_State_Air]
+// [Modernized native C def: Player_State_KnuxGlideLeft]
+// [Modernized native C def: Player_State_KnuxGlideRight]
+// [Modernized native C def: Player_State_KnuxWallClimb]
+// [Modernized native C def: Player_Input_P2_AI]
+// [Modernized native C def: Player_GiveScore]
+// [Modernized native C def: Player_GiveRings]
+// [Modernized native C def: Player_SpawnMightyHammerdropDust]
+// [Modernized native C def: Player_State_Static]
+// [Modernized native C def: Player_State_Transform]
+// [Modernized native C def: Player_State_Ground]
+// [Modernized native C def: Player_CheckCollisionTouch]
+// [Modernized native C def: Player_CheckCollisionPlatform]
 
 // -----------------------------------------------------------------------------
 static bool32 (*formerCanSuperCB)(bool32);

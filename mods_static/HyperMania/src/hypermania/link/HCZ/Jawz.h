@@ -1,8 +1,7 @@
 #pragma once
 
 extern ObjectJawz* Jawz;
-
-extern void (*Jawz_State_Triggered)();
+// [Modernized: uses native Jawz_State_Triggered]
 
 void Jawz_EnemyInfoHook();
 

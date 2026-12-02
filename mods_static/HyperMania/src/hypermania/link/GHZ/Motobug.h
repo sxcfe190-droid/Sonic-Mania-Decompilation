@@ -2,8 +2,7 @@
 #define OBJ_MOTOBUG_LINK_H
 
 extern ObjectMotobug* Motobug;
-
-extern void (*Motobug_State_Smoke)();
+// [Modernized: uses native Motobug_State_Smoke]
 
 void Motobug_EnemyInfoHook();
 

@@ -13,9 +13,8 @@ typedef struct {
 extern UFO_HPZbuffer_t UFO_HPZbuffer;
 
 bool32 UFO_Setup_State_FinishFadeout_HOOK(bool32);
-
-extern void (*UFO_Setup_State_FinishFadeout)();
-extern void (*UFO_Setup_Finish_Win)();
+// [Modernized: uses native UFO_Setup_State_FinishFadeout]
+// [Modernized: uses native UFO_Setup_Finish_Win]
 
 void SetupHPZResults(void* data);
 

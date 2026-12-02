@@ -1,12 +1,11 @@
 #pragma once
 
 extern ObjectWeatherMobile* WeatherMobile;
-
-extern void (*WeatherMobile_State_EnterEggman)();
-extern void (*WeatherMobile_State_HandleMovement)();
-extern void (*WeatherMobile_State_WindAttack)();
-extern void (*WeatherMobile_State_SunAttack)();
-extern void (*WeatherMobile_Hit)();
+// [Modernized: uses native WeatherMobile_State_EnterEggman]
+// [Modernized: uses native WeatherMobile_State_HandleMovement]
+// [Modernized: uses native WeatherMobile_State_WindAttack]
+// [Modernized: uses native WeatherMobile_State_SunAttack]
+// [Modernized: uses native WeatherMobile_Hit]
 
 void WeatherMobile_EnemyInfoHook();
 

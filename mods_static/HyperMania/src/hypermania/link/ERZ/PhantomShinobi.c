@@ -1,12 +1,12 @@
 #include "PhantomShinobi.h"
 
 ObjectPhantomShinobi* PhantomShinobi;
-void (*PhantomShinobi_State_SetupAttack)();
-void (*PhantomShinobi_State_Moving)();
-void (*PhantomShinobi_State_PrepareFinAttack)();
-void (*PhantomShinobi_State_ExtendFins)();
-void (*PhantomShinobi_State_RetractFins)();
-void (*PhantomShinobi_Hit)();
+// [Modernized native C def: PhantomShinobi_State_SetupAttack]
+// [Modernized native C def: PhantomShinobi_State_Moving]
+// [Modernized native C def: PhantomShinobi_State_PrepareFinAttack]
+// [Modernized native C def: PhantomShinobi_State_ExtendFins]
+// [Modernized native C def: PhantomShinobi_State_RetractFins]
+// [Modernized native C def: PhantomShinobi_Hit]
 
 bool32 PhantomShinobi_CheckVulnerable(Entity* self) {
 	if (((EntityPhantomShinobi*)self)->invincibilityTimer) return false;

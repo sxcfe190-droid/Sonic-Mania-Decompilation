@@ -1,7 +1,7 @@
 #pragma once
 
 #include "HyperManiaVariables.h"
-#include "Mania/All.h"
+
 #include "mod/All.h"
 #include "link/All.h"
 #include "new/All.h"
@@ -38,9 +38,8 @@ void FreeExtMem(int32 owner_id);
 // =============================================================================
 #define ADD_ATTACKABLE_CLASS(id, vulnerable_func, hitbox_func, hit_func, pos_func, flags) \
   AddATKClass(id, (attackinfo_t){ vulnerable_func, hitbox_func, hit_func, pos_func, flags })
-
-extern void (*APICallback_TrackEnemyDefeat)(uint8 zoneID, uint8 actID, uint8 playerID, int32 x, int32 y);
-extern void (*TimeAttackData_TrackEnemyDefeat)(StatInfo* stat, uint8 zoneID, uint8 actID, uint8 characterID, bool32 encore, int32 x, int32 y);
+// [Modernized: uses native APICallback_TrackEnemyDefeat]
+// [Modernized: uses native TimeAttackData_TrackEnemyDefeat]
 
 bool32 AddATKClass(uint16 id, attackinfo_t info);
 attackinfo_t* GetATKClassInfo(uint16 id);
