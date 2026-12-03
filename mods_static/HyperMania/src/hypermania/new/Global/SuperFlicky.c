@@ -160,7 +160,7 @@ void SuperFlicky_Draw(void) {
 	}
 
 	color colorStore[SUPERFLICKY_COLOR_COUNT * 3];
-	if ((self->blend.state || self->blend.amount) && !(RSDK_GET_ENTITY(SLOT_PLAYER1, Player)->characterID == ID_SONIC && Player_IsHyper(RSDK_GET_ENTITY(SLOT_PLAYER1, Player)))) {
+	if (self->blend.state || self->blend.amount) {
 		// storing unmodified palettes for later
 		for (int32 i = 0; i != SUPERFLICKY_COLOR_COUNT; ++i) {
 			if (HCZSetup) colorStore[SUPERFLICKY_COLOR_COUNT + i] = RSDK.GetPaletteEntry(1, 2 + i);
@@ -202,7 +202,7 @@ void SuperFlicky_Draw(void) {
 	}
 
 	// reverting original palettes
-	if ((self->blend.state || self->blend.amount) && !(RSDK_GET_ENTITY(SLOT_PLAYER1, Player)->characterID == ID_SONIC && Player_IsHyper(RSDK_GET_ENTITY(SLOT_PLAYER1, Player)))) {
+	if (self->blend.state || self->blend.amount) {
 		for (int32 i = 0; i != SUPERFLICKY_COLOR_COUNT; ++i) {
 			if (HCZSetup) RSDK.SetPaletteEntry(1, 2 + i, colorStore[SUPERFLICKY_COLOR_COUNT + i]);
 			if (CPZSetup) RSDK.SetPaletteEntry(2, 2 + i, colorStore[SUPERFLICKY_COLOR_COUNT * 2 + i]);
