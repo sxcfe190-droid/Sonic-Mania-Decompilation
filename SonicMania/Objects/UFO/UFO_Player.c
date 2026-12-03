@@ -396,20 +396,9 @@ void UFO_Player_HandleSpeedUp(void)
     RSDK_THIS(UFO_Player);
 
     uint16 tile = RSDK.GetTile(UFO_Setup->playFieldLayer, self->position.x >> 20, self->position.y >> 20);
-    if (tile == (uint16)-1) {
-        self->courseOutTimer = 0;
-        self->position.x = s_ufoSafeX;
-        self->position.y = s_ufoSafeY;
-        if (self->height < 0x180000) self->height = 0x180000;
-        if (self->gravityStrength < 0) self->gravityStrength = 0x10000;
-        self->angle = (self->angle + 0x10) & 0x3FF;
-    }
-    else {
-        self->courseOutTimer = 0;
-        s_ufoSafeX = self->position.x;
-        s_ufoSafeY = self->position.y;
-        s_ufoSafeAngle = self->angle;
-    }
+    if (tile == (uint16)-1)
+        tile = 0;
+    self->courseOutTimer = 0;
 
     if (self->bumperTimer <= 0) {
         if (RSDK.GetTileFlags(tile, 0) == UFO_TFLAGS_GRITTYGROUND) {
