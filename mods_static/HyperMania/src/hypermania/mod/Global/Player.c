@@ -192,10 +192,10 @@ void Player_Update_OVERLOAD() {
         }
     }
     if (ext->is_hyper && self->superState == SUPERSTATE_SUPER) {
-        if (self->topSpeed < 0xD9999) self->topSpeed = 0xD9999;
-        if (self->acceleration < 0x14666) self->acceleration = 0x14666;
-        if (self->airAcceleration < 0x28CCC) self->airAcceleration = 0x28CCC;
-        if (self->jumpStrength < 0xB4000) self->jumpStrength = 0xB4000;
+        if (self->topSpeed < 0xCCCCD) self->topSpeed = 0xCCCCD;
+        if (self->acceleration < 0x13333) self->acceleration = 0x13333;
+        if (self->airAcceleration < 0x26666) self->airAcceleration = 0x26666;
+        if (self->jumpStrength < 0xAE000) self->jumpStrength = 0xAE000;
         
     }
     if (self == RSDK_GET_ENTITY(SLOT_PLAYER1, Player)) {
@@ -207,9 +207,9 @@ void Player_Update_OVERLOAD() {
                 ext2->is_hyper = ext->is_hyper;
                 if (ext2->is_hyper) {
                     if (p2->topSpeed < 0x100000) p2->topSpeed = 0x100000;
-                    if (p2->acceleration < 0x14666) p2->acceleration = 0x14666;
-                    if (p2->airAcceleration < 0x28CCC) p2->airAcceleration = 0x28CCC;
-                    if (p2->jumpStrength < 0xB4000) p2->jumpStrength = 0xB4000;
+                    if (p2->acceleration < 0x13333) p2->acceleration = 0x13333;
+                    if (p2->airAcceleration < 0x26666) p2->airAcceleration = 0x26666;
+                    if (p2->jumpStrength < 0xAE000) p2->jumpStrength = 0xAE000;
                     
                 }
             } else if (p2->superState == SUPERSTATE_SUPER) {
@@ -307,7 +307,11 @@ void Player_Update_OVERLOAD() {
 
 			// paletteSlot and bankID are usually the same value but theyre seperate arguments just in case
 			Player_BlendHyperPalette(0, 0, info);
-    if ((RSDK.GetPaletteEntry(0, info->startIndex) & 0xFFFFFF) == 0x000000) RSDK.SetPaletteEntry(0, info->startIndex, 0x001040);
+    if (self->characterID == ID_SONIC) {
+        RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_SONIC, 0x001040);
+        RSDK.SetPaletteEntry(1, PLAYER_PALETTE_INDEX_SONIC, 0x001040);
+        RSDK.SetPaletteEntry(3, PLAYER_PALETTE_INDEX_SONIC, 0x001040);
+    }
 			if (FarPlane) {
 				RSDK.CopyPalette(0, info->startIndex, 3, info->startIndex, 6);
 			} else if (OOZSetup) {
@@ -500,8 +504,8 @@ bool32 Player_State_MightyHammerDrop_HOOK(bool32 skippedState) {
 		Hitbox *hitbox = RSDK.GetHitbox(&self->animator, 0);
 		Player_SpawnMightyHammerdropDust(0x10000, hitbox);
 		Player_SpawnMightyHammerdropDust(-0x10000, hitbox);
-		Player_SpawnMightyHammerdropDust(0x14666, hitbox);
-		Player_SpawnMightyHammerdropDust(-0x14666, hitbox);
+		Player_SpawnMightyHammerdropDust(0x13333, hitbox);
+		Player_SpawnMightyHammerdropDust(-0x13333, hitbox);
 		Player_SpawnMightyHammerdropDust(0x20000, hitbox);
 		Player_SpawnMightyHammerdropDust(-0x20000, hitbox);
 

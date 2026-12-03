@@ -41,6 +41,7 @@
   * 지상 Y로 캐릭터 교대 시 메인/서폿 구분 없이 슈퍼/하이퍼 상태, 하이퍼 플래그, 고유 능력이 풀리지 않고 100% 유지.
 
 4. 실시간 누적 작업 로그 (자동 기록 - 삭제 금지)
+- [2026-12-03 07:30:34] Git 커밋 자동 동기화
 - [2026-12-03 06:36:15] Git 커밋 자동 동기화
 - [2026-12-03 06:01:52] Git 커밋 자동 동기화
 - [2026-12-03 06:01:28] Git 커밋 자동 동기화
@@ -54,6 +55,7 @@
 - [2026-12-02 07:08:31] 영구 누적형 오토 인수인계 시스템(00_NEXT_CHAT_HANDOFF.txt) 초기 구축 완료
 
 5. 최근 Git 커밋 이력 (자동 추출)
+6f166d49 Fix Encore spawn, Ray climb trail corruption, duo Sonic hyper outline, and set hyper stats to 1.7x
 5a1f23e3 Keep hyper dash speed, 1.5x hyper stats, fix duo Sonic palette & jump
 552161e5 Fix duo Sonic palette, infinite hyper dash, 2x hyper stats
 f3a78348 Fix 8-dir flash dash, co-op palette outline, all-char hyper, +2 tier stats
@@ -61,4 +63,4 @@ f3a78348 Fix 8-dir flash dash, co-op palette outline, all-char hyper, +2 tier st
 a98959f8 HyperMania full specs + infinite Tails flight + auto handoff
 6948f5da Add dual hyper transform, infinite dash, 10 fast flickies
 0b791e14 Modernize HyperMania to native SonicMania REV0U engine and fix startup crash
-77b518ee Enable RETRO_REV02 block in Game.c when RETRO_REV0U is set
+ 
