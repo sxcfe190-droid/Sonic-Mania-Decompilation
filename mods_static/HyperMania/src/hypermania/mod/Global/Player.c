@@ -541,8 +541,11 @@ bool32 Player_State_RayGlide_HOOK(bool32 skippedState) {
 	if (!Player_IsHyper(self)) return false;
 	PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
 
-	if (ext->can_dash && self->rotation) {
-		ext->can_dash = Player_IsHyper(self) ? true : false;
+	static bool32 s_rayDidClimbBurst = false;
+    if (!self->rotation || self->onGround) s_rayDidClimbBurst = false;
+    if (ext->can_dash && self->rotation && !s_rayDidClimbBurst) {
+		s_rayDidClimbBurst = true;
+        ext->can_dash = false;
 		if (self->abilitySpeed > -0x20000) self->abilitySpeed = -0x20000;
 
 		EntityJetGlideEffect* effect = CREATE_ENTITY(JetGlideEffect, NULL, self->position.x, self->position.y);

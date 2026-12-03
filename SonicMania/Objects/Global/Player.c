@@ -889,7 +889,12 @@ void Player_LoadSprites(void)
 #endif
             }
 
-            EntityPlayer *player1 = RSDK_GET_ENTITY(SLOT_PLAYER1, Player);
+            if (GET_CHARACTER_ID(1) == ID_SONIC && GET_CHARACTER_ID(2) == ID_TAILS) {
+        Player->sonicFrames = RSDK.LoadSpriteAnimation("Players/Sonic.bin", SCOPE_STAGE);
+        Player->superFrames = RSDK.LoadSpriteAnimation("Players/SuperSonic.bin", SCOPE_STAGE);
+    }
+
+    EntityPlayer *player1 = RSDK_GET_ENTITY(SLOT_PLAYER1, Player);
             RSDK.CopyEntity(player1, spawn, true);
             player1->camera = Camera_SetTargetEntity(0, player1);
             RSDK.AddCamera(&player1->position, ScreenInfo->center.x << 16, ScreenInfo->center.y << 16, true);
