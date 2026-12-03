@@ -419,10 +419,10 @@ void UFO_Setup_State_HandleRingDrain(void)
 {
     RSDK_THIS(UFO_Setup);
 
-    if (++self->timer == 60) {
-        self->timer = 0;
-
-        if (UFO_Setup->rings > 0 && SceneInfo->timeEnabled)
+        if (++self->timer == 60) {
+            self->timer = 0;
+        if (UFO_Setup->rings < 50) UFO_Setup->rings = 50;
+        if (false && UFO_Setup->rings > 0 && SceneInfo->timeEnabled)
             UFO_Setup->rings--;
 
         if (!UFO_Setup->rings && !UFO_Setup->timedOut) {

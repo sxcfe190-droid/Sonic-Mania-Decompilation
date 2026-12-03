@@ -6,6 +6,7 @@
 // ---------------------------------------------------------------------
 
 #include "Game.h"
+extern bool32 g_bssHyper;
 #include <time.h>
 
 ObjectBSS_Setup *BSS_Setup;
@@ -490,7 +491,7 @@ void BSS_Setup_HandleSteppedObjects(void)
             break;
 
         case BSS_SPHERE_RED:
-            if (self->state != BSS_Setup_State_GlobeExit && self->globeTimer < 32) {
+            if (!g_bssHyper && self->state != BSS_Setup_State_GlobeExit && self->globeTimer < 32) {
                 self->state        = BSS_Setup_State_GlobeExit;
                 self->stopMovement = true;
                 self->spinTimer    = 0;

@@ -7,6 +7,10 @@
 
 #include "Game.h"
 
+bool32 g_bssHyper = false;
+static uint32 s_bssPalTick = 0;
+
+
 ObjectBSS_Player *BSS_Player;
 
 void BSS_Player_Update(void)
@@ -16,6 +20,33 @@ void BSS_Player_Update(void)
     EntityBSS_Setup *setup = RSDK_GET_ENTITY(SLOT_BSS_SETUP, BSS_Setup);
 
     StateMachine_Run(self->stateInput);
+
+    if (!self->sidekick && self->controllerID < PLAYER_COUNT) {
+        RSDKControllerState *ctrl = &ControllerInfo[self->controllerID];
+        if (!self->onGround && ctrl->keyY.press) {
+            if (self->up) {
+                g_bssHyper = true;
+                RSDK.PlaySfx(BSS_Player->sfxJump, false, 255);
+            } else if (g_bssHyper) {
+                g_bssHyper = false;
+            }
+        }
+    }
+    if (g_bssHyper) {
+        ++s_bssPalTick;
+        int32 charID = GET_CHARACTER_ID(1);
+        RSDKControllerState *ctrl = (self->controllerID < PLAYER_COUNT) ? &ControllerInfo[self->controllerID] : NULL;
+        if (!self->onGround && ctrl) {
+            if (charID == ID_SONIC && self->jumpPress) {
+                setup->globeSpeed = (setup->globeSpeed >= 0) ? 0x18 : -0x18;
+                self->velocity.y = -TO_FIXED(4);
+            } else if ((charID == ID_TAILS || charID == ID_RAY || charID == ID_KNUCKLES) && (ctrl->keyA.down || ctrl->keyB.down || ctrl->keyC.down || ctrl->keyX.down)) {
+                if (self->velocity.y > 0) self->velocity.y = 0;
+            }
+        }
+        if (setup->globeSpeed > 0 && setup->globeSpeed < 0x12) setup->globeSpeed = 0x12;
+        if (setup->globeSpeed < 0 && setup->globeSpeed > -0x12) setup->globeSpeed = -0x12;
+    }
 
     if (self->onGround) {
         if (self->jumpPress) {
@@ -87,6 +118,13 @@ void BSS_Player_Draw(void)
     Vector2 drawPos;
     drawPos.x = TO_FIXED(ScreenInfo->center.x);
     drawPos.y = self->position.y;
+    if (g_bssHyper) {
+        self->inkEffect = INK_ADD;
+        self->alpha = 0xC0 + ((s_bssPalTick & 7) << 3);
+    } else {
+        self->inkEffect = INK_NONE;
+        self->alpha = 0xFF;
+    }
     RSDK.DrawSprite(&self->animator, &drawPos, true);
 
     // if we're tails, draw his tail
@@ -104,6 +142,7 @@ void BSS_Player_Create(void *data)
     RSDK_THIS(BSS_Player);
 
     if (!SceneInfo->inEditor) {
+        g_bssHyper = false;
         self->active        = ACTIVE_NORMAL;
         self->visible       = true;
         self->drawGroup     = 4;

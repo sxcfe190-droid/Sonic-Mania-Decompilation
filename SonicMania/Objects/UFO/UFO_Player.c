@@ -7,6 +7,14 @@
 
 #include "Game.h"
 
+static bool32 s_ufoHyper = false;
+static int32 s_ufoSafeX = 0;
+static int32 s_ufoSafeY = 0;
+static int32 s_ufoSafeAngle = 0x200;
+static uint32 s_ufoPalTick = 0;
+bool32 UFO_IsHyperActive(void) { return s_ufoHyper; }
+
+
 ObjectUFO_Player *UFO_Player;
 
 void UFO_Player_Update(void)
@@ -55,7 +63,7 @@ void UFO_Player_Draw(void)
             RSDK.MatrixMultiply(&self->matNormal, &self->matNormal, &UFO_Camera->matView);
 
             RSDK.AddModelTo3DScene(self->animator.animationID, UFO_Player->sceneIndex, S3D_SOLIDCOLOR_SHADED_BLENDED_SCREEN, &self->matWorld,
-                                   &self->matNormal, 0xFFFFFF);
+                                   &self->matNormal, s_ufoHyper ? (0xFF8080 | (((s_ufoPalTick * 29) & 0xFF) << 8) | ((s_ufoPalTick * 53) & 0xFF)) : 0xFFFFFF);
         }
         else {
             RSDK.MatrixTranslateXYZ(&self->matTransform, self->position.x, self->height, self->position.y, true);
@@ -112,6 +120,10 @@ void UFO_Player_Create(void *data)
         self->controllerID = INPUT_NONE;
         self->state        = UFO_Player_State_Run;
 
+        s_ufoHyper = false;
+        s_ufoSafeX = self->position.x;
+        s_ufoSafeY = self->position.y;
+        s_ufoSafeAngle = self->angle;
         RSDK.SetModelAnimation(UFO_Player->jogModel, &self->animator, 128, 0, true, 0);
     }
 }
@@ -207,6 +219,40 @@ void UFO_Player_Input_P1(void)
 
     if (self->controllerID < PLAYER_COUNT) {
         RSDKControllerState *controller = &ControllerInfo[self->controllerID];
+    if (!self->onGround && controller->keyY.press) {
+        if (self->up) {
+            if (!s_ufoHyper) {
+                s_ufoHyper = true;
+                RSDK.PlaySfx(UFO_Player->sfxCharge, false, 0xFF);
+            }
+        } else if (s_ufoHyper) {
+            s_ufoHyper = false;
+        }
+    }
+    if (s_ufoHyper) {
+        ++s_ufoPalTick;
+        if (UFO_Setup->machLevel < 2) {
+            UFO_Setup->machLevel = 2;
+            UFO_Player_ChangeMachState();
+        }
+        int32 hyperMax = (UFO_Player->maxSpeed * 8) / 5;
+        if (self->groundVel < hyperMax) self->groundVel += 0x2800;
+        if (self->groundVel > hyperMax) self->groundVel = hyperMax;
+        int32 charID = GET_CHARACTER_ID(1);
+        if (!self->onGround) {
+            if (charID == ID_SONIC && self->jumpPress) {
+                self->groundVel = (UFO_Player->maxSpeed * 9) / 5;
+                self->gravityStrength = 0x4000;
+                RSDK.PlaySfx(UFO_Player->sfxCharge, false, 0xFF);
+            } else if (charID == ID_TAILS && (controller->keyA.down || controller->keyB.down || controller->keyC.down || controller->keyX.down)) {
+                if (self->gravityStrength < 0x8000) self->gravityStrength = 0x8000;
+            } else if ((charID == ID_KNUCKLES || charID == ID_RAY) && (controller->keyA.down || controller->keyB.down || controller->keyC.down || controller->keyX.down)) {
+                if (self->gravityStrength < 0) self->gravityStrength = 0;
+            } else if (charID == ID_MIGHTY && self->down) {
+                self->gravityStrength = -0x30000;
+            }
+        }
+    }
         RSDKAnalogState *stick          = &AnalogStickInfoL[self->controllerID];
 
         self->up    = controller->keyUp.down;
@@ -351,20 +397,18 @@ void UFO_Player_HandleSpeedUp(void)
 
     uint16 tile = RSDK.GetTile(UFO_Setup->playFieldLayer, self->position.x >> 20, self->position.y >> 20);
     if (tile == (uint16)-1) {
-        if (++self->courseOutTimer >= 2) {
-            self->interaction   = 0;
-            self->timer         = 0;
-            self->state         = UFO_Player_State_CourseOut;
-            self->camera->state = UFO_Camera_State_CourseOut;
-
-            if (!UFO_Setup->timedOut)
-                RSDK.PlaySfx(UFO_Player->sfxDrop, false, 0xFF);
-
-            return;
-        }
+        self->courseOutTimer = 0;
+        self->position.x = s_ufoSafeX;
+        self->position.y = s_ufoSafeY;
+        if (self->height < 0x180000) self->height = 0x180000;
+        if (self->gravityStrength < 0) self->gravityStrength = 0x10000;
+        self->angle = (self->angle + 0x10) & 0x3FF;
     }
     else {
         self->courseOutTimer = 0;
+        s_ufoSafeX = self->position.x;
+        s_ufoSafeY = self->position.y;
+        s_ufoSafeAngle = self->angle;
     }
 
     if (self->bumperTimer <= 0) {
@@ -572,6 +616,11 @@ void UFO_Player_State_Springboard(void)
 void UFO_Player_State_Trip(void)
 {
     RSDK_THIS(UFO_Player);
+    if (s_ufoHyper) {
+        self->timer = 0;
+        self->state = UFO_Player_State_Run;
+        return;
+    }
 
     self->position.x += self->velocity.x;
     self->position.y += self->velocity.y;

@@ -6,6 +6,7 @@
 // ---------------------------------------------------------------------
 
 #include "Game.h"
+extern bool32 UFO_IsHyperActive(void);
 
 ObjectUFO_Sphere *UFO_Sphere;
 
@@ -147,7 +148,7 @@ void UFO_Sphere_State_Fixed(void)
                     if (rx * rx + ry * ry + rz * rz < 0x180) {
                         RSDK.SetModelAnimation(UFO_Player->tumbleModel, &player->animator, 80, 0, false, 0);
 
-                        player->state = UFO_Player_State_Trip;
+                        if (!UFO_IsHyperActive()) player->state = UFO_Player_State_Trip;
 
                         if (UFO_Setup->rings > 0)
                             RSDK.PlaySfx(UFO_Player->sfxLoseRings, false, 255);
@@ -175,7 +176,7 @@ void UFO_Sphere_State_Fixed(void)
                     if (rx * rx + ry * ry + rz * rz < 0x180) {
                         RSDK.SetModelAnimation(UFO_Player->tumbleModel, &player->animator, 80, 0, false, 0);
 
-                        player->state = UFO_Player_State_Trip;
+                        if (!UFO_IsHyperActive()) player->state = UFO_Player_State_Trip;
 
                         if (UFO_Setup->rings > 0)
                             RSDK.PlaySfx(UFO_Player->sfxLoseRings, false, 255);
