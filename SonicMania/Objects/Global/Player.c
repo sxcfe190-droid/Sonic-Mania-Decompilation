@@ -5,6 +5,8 @@
 // Decompiled by: Rubberduckycooly & RMGRich
 // ---------------------------------------------------------------------
 
+static unsigned int s_soloSonicBank0[256];
+static int s_hasSoloSonicPal = 0;
 #include "Game.h"
 
 static bool32 IsCheatModActive(const char *folderName)
@@ -514,7 +516,16 @@ void Player_Draw(void)
     if (self->playerID == 1 && GET_CHARACTER_ID(1) == GET_CHARACTER_ID(2) && globals->gameMode != MODE_TIMEATTACK) {
         uint32 colorStore[PLAYER_PRIMARY_COLOR_COUNT];
 
-        switch (self->characterID) {
+        unsigned int duoBank0Backup[256];
+    int didSwapSonicPal = 0;
+    if (self->characterID == ID_SONIC && s_hasSoloSonicPal) {
+        for (int p = 0; p < 256; ++p) {
+            duoBank0Backup[p] = RSDK.GetPaletteEntry(0, p);
+            RSDK.SetPaletteEntry(0, p, s_soloSonicBank0[p]);
+        }
+        didSwapSonicPal = 1;
+    }
+    switch (self->characterID) {
             case ID_SONIC:
                 for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
                     colorStore[c] = RSDK.GetPaletteEntry(0, PLAYER_PALETTE_INDEX_SONIC + c);
@@ -524,6 +535,7 @@ void Player_Draw(void)
                 RSDK.DrawSprite(&self->animator, NULL, false);
 
                 for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_SONIC + c, colorStore[c]);
+            if (didSwapSonicPal) { for (int p = 0; p < 256; ++p) RSDK.SetPaletteEntry(0, p, duoBank0Backup[p]); }
                 break;
 
             case ID_TAILS:
@@ -875,7 +887,7 @@ void Player_LoadSprites(void)
                     break;
 
                 case ID_TAILS:
-                    Player->tailsFrames      = RSDK.LoadSpriteAnimation("Players/Tails.bin", SCOPE_STAGE);
+                    Player->tailsFrames      = (!s_hasSoloSonicPal ? (s_hasSoloSonicPal = 1, ({ for (int p = 0; p < 256; ++p) s_soloSonicBank0[p] = RSDK.GetPaletteEntry(0, p); 0; })) : 0), RSDK.LoadSpriteAnimation("Players/Tails.bin", SCOPE_STAGE);
                     Player->tailsTailsFrames = RSDK.LoadSpriteAnimation("Players/TailSprite.bin", SCOPE_STAGE);
                     break;
 
