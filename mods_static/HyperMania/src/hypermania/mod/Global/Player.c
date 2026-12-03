@@ -192,10 +192,10 @@ void Player_Update_OVERLOAD() {
         }
     }
     if (ext->is_hyper && self->superState == SUPERSTATE_SUPER) {
-        if (self->topSpeed < 0xCCCCD) self->topSpeed = 0xCCCCD;
-        if (self->acceleration < 0x13333) self->acceleration = 0x13333;
-        if (self->airAcceleration < 0x26666) self->airAcceleration = 0x26666;
-        if (self->jumpStrength < 0xAE000) self->jumpStrength = 0xAE000;
+        if (self->topSpeed < 0xBC000) self->topSpeed = 0xBC000;
+        if (self->acceleration < 0x3400) self->acceleration = 0x3400;
+        if (self->airAcceleration < 0x4C00) self->airAcceleration = 0x4C00;
+        if (self->jumpStrength < 0x8A000) self->jumpStrength = 0x8A000;
         
     }
     if (self == RSDK_GET_ENTITY(SLOT_PLAYER1, Player)) {
@@ -206,10 +206,10 @@ void Player_Update_OVERLOAD() {
                 if (p2->superState != SUPERSTATE_SUPER) { Player_TryTransform(p2, 0); p2->superState = SUPERSTATE_SUPER; }
                 ext2->is_hyper = ext->is_hyper;
                 if (ext2->is_hyper) {
-                    if (p2->topSpeed < 0x100000) p2->topSpeed = 0x100000;
-                    if (p2->acceleration < 0x13333) p2->acceleration = 0x13333;
-                    if (p2->airAcceleration < 0x26666) p2->airAcceleration = 0x26666;
-                    if (p2->jumpStrength < 0xAE000) p2->jumpStrength = 0xAE000;
+                    if (p2->topSpeed < 0xBC000) p2->topSpeed = 0xBC000;
+                    if (p2->acceleration < 0x3400) p2->acceleration = 0x3400;
+                    if (p2->airAcceleration < 0x4C00) p2->airAcceleration = 0x4C00;
+                    if (p2->jumpStrength < 0x8A000) p2->jumpStrength = 0x8A000;
                     
                 }
             } else if (p2->superState == SUPERSTATE_SUPER) {
@@ -307,11 +307,6 @@ void Player_Update_OVERLOAD() {
 
 			// paletteSlot and bankID are usually the same value but theyre seperate arguments just in case
 			Player_BlendHyperPalette(0, 0, info);
-    if (self->characterID == ID_SONIC) {
-        RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_SONIC, Player->superPalette_Sonic[0]);
-        RSDK.SetPaletteEntry(1, PLAYER_PALETTE_INDEX_SONIC, Player->superPalette_Sonic[0]);
-        RSDK.SetPaletteEntry(3, PLAYER_PALETTE_INDEX_SONIC, Player->superPalette_Sonic[0]);
-    }
 			if (FarPlane) {
 				RSDK.CopyPalette(0, info->startIndex, 3, info->startIndex, 6);
 			} else if (OOZSetup) {
@@ -337,7 +332,7 @@ void Player_Update_OVERLOAD() {
 
 		if (self->characterID == ID_SONIC && ext->can_dash && self->jumpPress && self->state == Player_State_Air) {
 			Player_HyperSonicDash();
-			ext->can_dash = Player_IsHyper(self) ? true : false;
+			ext->can_dash = false;
 		}
 
 		Entity* entity = RSDK_GET_ENTITY_GEN(self->playerID + Player->playerCount);
@@ -380,7 +375,7 @@ void Player_Update_OVERLOAD() {
 				RSDK.SetChannelAttributes(RSDK.PlaySfx(Player->sfxRelease, false, 0xFF), 1.1, 0.0, 0.65);
 				RSDK.SetChannelAttributes(RSDK.PlaySfx(PlayerStaticExt.sfxEarthquake2, false, 0xFF), 1.0, 0.0, 1.6);
 
-				self->velocity.x = 0x100000 * (self->direction ? -1 : 1);
+				self->velocity.x = 0x80000 * (self->direction ? -1 : 1);
 				if (self->velocity.x > 0 && ext->prev_xvel > self->velocity.x) self->velocity.x = ext->prev_xvel;
 				if (self->velocity.x < 0 && ext->prev_xvel < self->velocity.x) self->velocity.x = ext->prev_xvel;
 				self->abilitySpeed = self->velocity.x / RSDK.Cos512(self->timer) << 9;
@@ -418,7 +413,7 @@ bool32 Player_State_Ground_HOOK(bool32 skippedState) {
 	if (self->characterID == ID_MIGHTY) ext->can_dash = true;
 	ext->glide_timer = 0;
 #endif
-	if (self->characterID == ID_SONIC) ext->can_dash = Player_IsHyper(self) ? true : false;
+	if (self->characterID == ID_SONIC) ext->can_dash = false;
 	return false;
 }
 
@@ -427,8 +422,8 @@ bool32 Player_JumpAbility_Sonic_HOOK(bool32 skippedState) {
 	if (!Player_IsHyper(self)) return false;
 	PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
 
-	if (self->jumpAbilityState >= 2 && self->jumpPress) Player_HyperSonicDash(); else if (self->jumpAbilityState == 1 && !self->jumpHold) self->jumpAbilityState = 2;
-	ext->can_dash = Player_IsHyper(self) ? true : false;
+	if (self->jumpAbilityState >= 1 && self->jumpPress) Player_HyperSonicDash();
+	ext->can_dash = false;
 	return false;
 }
 
@@ -499,13 +494,13 @@ bool32 Player_State_MightyHammerDrop_HOOK(bool32 skippedState) {
 		} else {
 			Camera_ShakeScreen(RSDK.GetEntitySlot(self), 0, 4);
 		}
-		ext->can_dash = Player_IsHyper(self) ? true : false;
+		ext->can_dash = false;
 
 		Hitbox *hitbox = RSDK.GetHitbox(&self->animator, 0);
 		Player_SpawnMightyHammerdropDust(0x10000, hitbox);
 		Player_SpawnMightyHammerdropDust(-0x10000, hitbox);
-		Player_SpawnMightyHammerdropDust(0x13333, hitbox);
-		Player_SpawnMightyHammerdropDust(-0x13333, hitbox);
+		Player_SpawnMightyHammerdropDust(0x18000, hitbox);
+		Player_SpawnMightyHammerdropDust(-0x18000, hitbox);
 		Player_SpawnMightyHammerdropDust(0x20000, hitbox);
 		Player_SpawnMightyHammerdropDust(-0x20000, hitbox);
 
@@ -541,11 +536,8 @@ bool32 Player_State_RayGlide_HOOK(bool32 skippedState) {
 	if (!Player_IsHyper(self)) return false;
 	PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
 
-	static bool32 s_rayDidClimbBurst = false;
-    if (!self->rotation || self->onGround) s_rayDidClimbBurst = false;
-    if (ext->can_dash && self->rotation && !s_rayDidClimbBurst) {
-		s_rayDidClimbBurst = true;
-        ext->can_dash = false;
+	if (ext->can_dash && self->rotation) {
+		ext->can_dash = false;
 		if (self->abilitySpeed > -0x20000) self->abilitySpeed = -0x20000;
 
 		EntityJetGlideEffect* effect = CREATE_ENTITY(JetGlideEffect, NULL, self->position.x, self->position.y);
@@ -664,16 +656,16 @@ void Player_HyperSonicDash() {
 
 	if (!(self->up || self->down || self->left || self->right)) {
 		if (!HM_globals->config.hyperFlashForwarding) return;
-		self->velocity.x = 0x100000 * (self->direction ? -1 : 1);
+		self->velocity.x = 0x80000 * (self->direction ? -1 : 1);
 		self->velocity.y = 0;
 	} else {
-		self->velocity.x = 0x100000 * (self->right - self->left);
-		self->velocity.y = 0x100000 * (self->down - self->up);
+		self->velocity.x = 0x80000 * (self->right - self->left);
+		self->velocity.y = 0x80000 * (self->down - self->up);
 	}
 	if (globals->medalMods & MEDAL_NODROPDASH) {
 		self->jumpAbilityState = 0;
 	} else {
-		if (Player_IsHyper(self)) self->jumpAbilityState = 2; else if (HM_globals->config.hyperFlashDropDash) self->jumpAbilityState = 22;
+		if (HM_globals->config.hyperFlashDropDash) self->jumpAbilityState = 22;
 	}
 	HMAPI_ScreenFlash(self, 1.0);
 	HMAPI_BadnikScreenClear(self);
