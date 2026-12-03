@@ -308,9 +308,9 @@ void Player_Update_OVERLOAD() {
 			// paletteSlot and bankID are usually the same value but theyre seperate arguments just in case
 			Player_BlendHyperPalette(0, 0, info);
     if (self->characterID == ID_SONIC) {
-        RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_SONIC, 0x001040);
-        RSDK.SetPaletteEntry(1, PLAYER_PALETTE_INDEX_SONIC, 0x001040);
-        RSDK.SetPaletteEntry(3, PLAYER_PALETTE_INDEX_SONIC, 0x001040);
+        RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_SONIC, Player->superPalette_Sonic[0]);
+        RSDK.SetPaletteEntry(1, PLAYER_PALETTE_INDEX_SONIC, Player->superPalette_Sonic[0]);
+        RSDK.SetPaletteEntry(3, PLAYER_PALETTE_INDEX_SONIC, Player->superPalette_Sonic[0]);
     }
 			if (FarPlane) {
 				RSDK.CopyPalette(0, info->startIndex, 3, info->startIndex, 6);

@@ -5,8 +5,6 @@
 // Decompiled by: Rubberduckycooly & RMGRich
 // ---------------------------------------------------------------------
 
-static unsigned int s_soloSonicBank0[256];
-static int s_hasSoloSonicPal = 0;
 #include "Game.h"
 
 static bool32 IsCheatModActive(const char *folderName)
@@ -516,16 +514,7 @@ void Player_Draw(void)
     if (self->playerID == 1 && GET_CHARACTER_ID(1) == GET_CHARACTER_ID(2) && globals->gameMode != MODE_TIMEATTACK) {
         uint32 colorStore[PLAYER_PRIMARY_COLOR_COUNT];
 
-        unsigned int duoBank0Backup[256];
-    int didSwapSonicPal = 0;
-    if (self->characterID == ID_SONIC && s_hasSoloSonicPal) {
-        for (int p = 0; p < 256; ++p) {
-            duoBank0Backup[p] = RSDK.GetPaletteEntry(0, p);
-            RSDK.SetPaletteEntry(0, p, s_soloSonicBank0[p]);
-        }
-        didSwapSonicPal = 1;
-    }
-    switch (self->characterID) {
+        switch (self->characterID) {
             case ID_SONIC:
                 for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) {
                     colorStore[c] = RSDK.GetPaletteEntry(0, PLAYER_PALETTE_INDEX_SONIC + c);
@@ -535,7 +524,6 @@ void Player_Draw(void)
                 RSDK.DrawSprite(&self->animator, NULL, false);
 
                 for (int32 c = 0; c < PLAYER_PRIMARY_COLOR_COUNT; ++c) RSDK.SetPaletteEntry(0, PLAYER_PALETTE_INDEX_SONIC + c, colorStore[c]);
-            if (didSwapSonicPal) { for (int p = 0; p < 256; ++p) RSDK.SetPaletteEntry(0, p, duoBank0Backup[p]); }
                 break;
 
             case ID_TAILS:
@@ -780,6 +768,8 @@ void Player_Create(void *data)
 
 void Player_StageLoad(void)
 {
+    if (globals->gameMode == MODE_ENCORE && ((globals->playerID & 0xFF) == ID_AMY || (globals->playerID & 0xFF) == 0))
+        globals->playerID = ID_SONIC | (ID_TAILS << 8);
     if (!globals->playerID)
         globals->playerID = RSDK.CheckSceneFolder("MSZCutscene") ? ID_KNUCKLES : ID_DEFAULT_PLAYER;
 
@@ -887,7 +877,7 @@ void Player_LoadSprites(void)
                     break;
 
                 case ID_TAILS:
-                    Player->tailsFrames      = (!s_hasSoloSonicPal ? (s_hasSoloSonicPal = 1, ({ for (int p = 0; p < 256; ++p) s_soloSonicBank0[p] = RSDK.GetPaletteEntry(0, p); 0; })) : 0), RSDK.LoadSpriteAnimation("Players/Tails.bin", SCOPE_STAGE);
+                    Player->tailsFrames      = RSDK.LoadSpriteAnimation("Players/Tails.bin", SCOPE_STAGE);
                     Player->tailsTailsFrames = RSDK.LoadSpriteAnimation("Players/TailSprite.bin", SCOPE_STAGE);
                     break;
 
@@ -895,8 +885,7 @@ void Player_LoadSprites(void)
 #if MANIA_USE_PLUS
                 case ID_MIGHTY: Player->mightyFrames = RSDK.LoadSpriteAnimation("Players/Mighty.bin", SCOPE_STAGE); break;
                 case ID_RAY: Player->rayFrames = RSDK.LoadSpriteAnimation("Players/Ray.bin", SCOPE_STAGE); break;
-                case ID_AMY: Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Amy.bin", SCOPE_STAGE);
-        if (!Player->amyFrames) Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Sonic.bin", SCOPE_STAGE); break;
+                case ID_AMY: Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Amy.bin", SCOPE_STAGE); break;
 #endif
             }
 
@@ -943,8 +932,7 @@ void Player_LoadSprites(void)
 #if MANIA_USE_PLUS
             case ID_MIGHTY: Player->mightyFrames = RSDK.LoadSpriteAnimation("Players/Mighty.bin", SCOPE_STAGE); break;
             case ID_RAY: Player->rayFrames = RSDK.LoadSpriteAnimation("Players/Ray.bin", SCOPE_STAGE); break;
-            case ID_AMY: Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Amy.bin", SCOPE_STAGE);
-        if (!Player->amyFrames) Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Sonic.bin", SCOPE_STAGE); break;
+            case ID_AMY: Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Amy.bin", SCOPE_STAGE); break;
 #endif
         }
     }
@@ -978,8 +966,7 @@ void Player_LoadSpritesVS(void)
 #if MANIA_USE_PLUS
                     case ID_MIGHTY: Player->mightyFrames = RSDK.LoadSpriteAnimation("Players/Mighty.bin", SCOPE_STAGE); break;
                     case ID_RAY: Player->rayFrames = RSDK.LoadSpriteAnimation("Players/Ray.bin", SCOPE_STAGE); break;
-                    case ID_AMY: Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Amy.bin", SCOPE_STAGE);
-        if (!Player->amyFrames) Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Sonic.bin", SCOPE_STAGE); break;
+                    case ID_AMY: Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Amy.bin", SCOPE_STAGE); break;
 #endif
                 }
 
@@ -1185,7 +1172,6 @@ void Player_ChangeCharacter(EntityPlayer *entity, int32 character)
 
         case ID_AMY:
             Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Amy.bin", SCOPE_STAGE);
-        if (!Player->amyFrames) Player->amyFrames = RSDK.LoadSpriteAnimation("Players/Sonic.bin", SCOPE_STAGE);
             if (SizeLaser)
                 SizeLaser->amyFrames = RSDK.LoadSpriteAnimation("Players/ChibiAmy.bin", SCOPE_STAGE);
 
@@ -3148,13 +3134,6 @@ void Player_HandleIdleAnimation(void)
 {
     RSDK_THIS(Player);
 
-    if (self->characterID == ID_SONIC) {
-        uint32 duoOutlineBackup[8];
-        for (int32 k = 0; k < 8; ++k) {
-            duoOutlineBackup[k] = RSDK.GetPaletteEntry(0, k);
-            if (k > 0 && (duoOutlineBackup[k] & 0xFFFFFF) == 0x000000) RSDK.SetPaletteEntry(0, k, 0x001040);
-        }
-    }
     switch (self->characterID) {
         case ID_SONIC:
 #if !MANIA_USE_PLUS
