@@ -41,6 +41,7 @@
   * 지상 Y로 캐릭터 교대 시 메인/서폿 구분 없이 슈퍼/하이퍼 상태, 하이퍼 플래그, 고유 능력이 풀리지 않고 100% 유지.
 
 4. 실시간 누적 작업 로그 (자동 기록 - 삭제 금지)
+- [2026-12-02 09:09:01] Git 커밋 자동 동기화
 - [2026-12-02 09:09:01] 4대 버그(8방향 재입력 플래시 대시, 전 조합 검정 외곽선 제거, 너클즈·마이티·레이 하이퍼 해금, 2단계 스펙 업그레이드) 수정 및 푸시 완료
 - [2026-12-02 08:31:16] Git 커밋 자동 동기화
 - [2026-12-02 08:31:15] 4대 버그(8방향 재입력 플래시 대시, 전 조합 검정 외곽선 제거, 너클즈·마이티·레이 하이퍼 해금, 2단계 스펙 업그레이드) 수정 및 푸시 완료
@@ -50,6 +51,7 @@
 - [2026-12-02 07:08:31] 영구 누적형 오토 인수인계 시스템(00_NEXT_CHAT_HANDOFF.txt) 초기 구축 완료
 
 5. 최근 Git 커밋 이력 (자동 추출)
+f3a78348 Fix 8-dir flash dash, co-op palette outline, all-char hyper, +2 tier stats
 6a30c3f5 Fix 8-dir flash dash, co-op palette outline, all-char hyper, +2 tier stats
 a98959f8 HyperMania full specs + infinite Tails flight + auto handoff
 6948f5da Add dual hyper transform, infinite dash, 10 fast flickies
@@ -57,4 +59,3 @@ a98959f8 HyperMania full specs + infinite Tails flight + auto handoff
 77b518ee Enable RETRO_REV02 block in Game.c when RETRO_REV0U is set
 41bd4c1b Prevent duplicate LinkModLogic re-entry crash
 0ea13121 Undef RETRO_REVISION before defining 2
-c9300396 Fix EngineInfo ABI

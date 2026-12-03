@@ -3132,6 +3132,13 @@ void Player_HandleIdleAnimation(void)
 {
     RSDK_THIS(Player);
 
+    if (self->characterID == ID_SONIC) {
+        uint32 duoOutlineBackup[8];
+        for (int32 k = 0; k < 8; ++k) {
+            duoOutlineBackup[k] = RSDK.GetPaletteEntry(0, k);
+            if (k > 0 && (duoOutlineBackup[k] & 0xFFFFFF) == 0x000000) RSDK.SetPaletteEntry(0, k, 0x001040);
+        }
+    }
     switch (self->characterID) {
         case ID_SONIC:
 #if !MANIA_USE_PLUS
