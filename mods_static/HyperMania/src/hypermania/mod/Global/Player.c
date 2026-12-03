@@ -192,10 +192,10 @@ void Player_Update_OVERLOAD() {
         }
     }
     if (ext->is_hyper && self->superState == SUPERSTATE_SUPER) {
-        if (self->topSpeed < 0xBC000) self->topSpeed = 0xBC000;
-        if (self->acceleration < 0x3400) self->acceleration = 0x3400;
-        if (self->airAcceleration < 0x4C00) self->airAcceleration = 0x4C00;
-        if (self->jumpStrength < 0x8A000) self->jumpStrength = 0x8A000;
+        if (self->topSpeed < 0xCCCCD) self->topSpeed = 0xCCCCD;
+        if (self->acceleration < 0x13333) self->acceleration = 0x13333;
+        if (self->airAcceleration < 0x26666) self->airAcceleration = 0x26666;
+        if (self->jumpStrength < 0xA6666) self->jumpStrength = 0xA6666;
         
     }
     if (self == RSDK_GET_ENTITY(SLOT_PLAYER1, Player)) {
@@ -206,10 +206,10 @@ void Player_Update_OVERLOAD() {
                 if (p2->superState != SUPERSTATE_SUPER) { Player_TryTransform(p2, 0); p2->superState = SUPERSTATE_SUPER; }
                 ext2->is_hyper = ext->is_hyper;
                 if (ext2->is_hyper) {
-                    if (p2->topSpeed < 0xBC000) p2->topSpeed = 0xBC000;
-                    if (p2->acceleration < 0x3400) p2->acceleration = 0x3400;
-                    if (p2->airAcceleration < 0x4C00) p2->airAcceleration = 0x4C00;
-                    if (p2->jumpStrength < 0x8A000) p2->jumpStrength = 0x8A000;
+                    if (p2->topSpeed < 0xCCCCD) p2->topSpeed = 0xCCCCD;
+                    if (p2->acceleration < 0x13333) p2->acceleration = 0x13333;
+                    if (p2->airAcceleration < 0x26666) p2->airAcceleration = 0x26666;
+                    if (p2->jumpStrength < 0xA6666) p2->jumpStrength = 0xA6666;
                     
                 }
             } else if (p2->superState == SUPERSTATE_SUPER) {
@@ -330,7 +330,7 @@ void Player_Update_OVERLOAD() {
         ext->is_hyper = true;
 		self->drownTimer = 0;
 
-		if (self->characterID == ID_SONIC && ext->can_dash && self->jumpPress && self->state == Player_State_Air) {
+		if (self->characterID == ID_SONIC && !self->onGround && self->jumpPress) {
 			Player_HyperSonicDash();
 			ext->can_dash = false;
 		}

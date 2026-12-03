@@ -41,6 +41,7 @@
   * 지상 Y로 캐릭터 교대 시 메인/서폿 구분 없이 슈퍼/하이퍼 상태, 하이퍼 플래그, 고유 능력이 풀리지 않고 100% 유지.
 
 4. 실시간 누적 작업 로그 (자동 기록 - 삭제 금지)
+- [2026-12-03 10:56:10] Git 커밋 자동 동기화
 - [2026-12-03 09:44:37] Git 커밋 자동 동기화
 - [2026-12-03 08:57:39] Git 커밋 자동 동기화
 - [2026-12-03 08:13:08] Git 커밋 자동 동기화
@@ -58,6 +59,7 @@
 - [2026-12-02 07:08:31] 영구 누적형 오토 인수인계 시스템(00_NEXT_CHAT_HANDOFF.txt) 초기 구축 완료
 
 5. 최근 Git 커밋 이력 (자동 추출)
+0eba32de Revert to clean baseline and give Hyper Sonic palette priority over Hyper Tails flicky effect
 70ab8b92 Limit Hyper Ray climb burst & sparkle to once per climb, prioritize Sonic palette in duo
 60b43c3a Fix Encore ID_AMY invisible/freeze bug, restore real Sonic outline in duo, remove Ray climb sparkle spam, keep 1.6x stats
 741316e7 Set hyper stats to 1.6x, fix Ray sparkle spam, Encore Amy.bin fallback, duo Sonic outline
@@ -65,4 +67,3 @@
 5a1f23e3 Keep hyper dash speed, 1.5x hyper stats, fix duo Sonic palette & jump
 552161e5 Fix duo Sonic palette, infinite hyper dash, 2x hyper stats
 f3a78348 Fix 8-dir flash dash, co-op palette outline, all-char hyper, +2 tier stats
-6a30c3f5 Fix 8-dir flash dash, co-op palette outline, all-char hyper, +2 tier stats
