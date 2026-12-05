@@ -239,14 +239,11 @@ void Player_Update_OVERLOAD() {
 		if (self->up && controller->keyY.press) {
 			RSDK.PlaySfx(Player->sfxRelease, false, 0xFF);
 			RSDK.PlaySfx(RSDK.GetSfx("Global/Twinkle.wav"), false, 0xFF); // TODO not good
-			if (FXFade) {
-				EntityFXFade* fade = CREATE_ENTITY(FXFade, INT_TO_VOID(0xF0F0F0), self->position.x, self->position.y);
-				fade->speedIn = 0x100;
-				fade->speedOut = 0x10;
-			}
+                // no white flash
 		}
 	}
 	if (!ext->is_hyper) return;
+    self->scrollDelay = 0;
 
 	if (!ERZStart && HM_globals->config.twoHeavensMode && Zone->timer & 1) {
 		--self->superRingLossTimer;
@@ -342,10 +339,18 @@ void Player_Update_OVERLOAD() {
         ext->is_hyper = true;
 		self->drownTimer = 0;
 
-		if (self->characterID == ID_SONIC && !self->onGround && self->jumpPress) {
-			Player_HyperSonicDash();
-			ext->can_dash = false;
-		}
+        if (self->characterID == ID_SONIC) {
+            int32 s_idx = RSDK.GetEntitySlot(self) & 31;
+            if (self->onGround) {
+                s_jumpReleasedInAir[s_idx] = false;
+            } else if (!self->jumpHold) {
+                s_jumpReleasedInAir[s_idx] = true;
+            }
+            if (!self->onGround && self->jumpPress && s_jumpReleasedInAir[s_idx]) {
+                Player_HyperSonicDash();
+                ext->can_dash = true;
+            }
+        }
 
 		Entity* entity = RSDK_GET_ENTITY_GEN(self->playerID + Player->playerCount);
 		if (entity->classID != HyperStars->classID) {
@@ -434,34 +439,22 @@ bool32 Player_JumpAbility_Sonic_HOOK(bool32 skippedState) {
 	if (!Player_IsHyper(self)) return false;
 	PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
 
-	if (self->jumpAbilityState >= 1 && self->jumpPress) Player_HyperSonicDash();
-	ext->can_dash = false;
+    int32 s_idx = RSDK.GetEntitySlot(self) & 31;
+    if (self->onGround) {
+        s_jumpReleasedInAir[s_idx] = false;
+    } else if (!self->jumpHold) {
+        s_jumpReleasedInAir[s_idx] = true;
+    }
+    if (!self->onGround && self->jumpAbilityState >= 1 && self->jumpPress && s_jumpReleasedInAir[s_idx]) {
+        Player_HyperSonicDash();
+    }
+    ext->can_dash = true;
 	return false;
 }
 
 bool32 Player_JumpAbility_Mighty_HOOK(bool32 skippedState) {
     if (!skippedState) { RSDK_THIS(Player);
-    int32 slot_idx = RSDK.GetEntitySlot(self) & 31;
-    if (!self->onGround && self->jumpPress && s_jumpReleasedInAir[slot_idx] && self->jumpAbilityState >= 1) {
-        int32 s = 0x98000;
-        int32 vx = self->left ? -s : (self->right ? s : 0);
-        int32 vy_s = s + (s >> 1);
-        int32 vy = self->up ? -vy_s : (self->down ? vy_s : (vx == 0 ? vy_s : 0));
-        if (self->left) self->direction = FLIP_X; else if (self->right) self->direction = FLIP_NONE;
-        self->velocity.x = vx;
-        self->velocity.y = vy;
-        self->groundVel = vx;
-        self->jumpAbilityState = 1;
-        if (self->camera) { self->camera->target = (Entity*)self; self->camera->state = Camera_State_FollowXY; }
-        PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
-        if (ext) ext->can_dash = true;
-        RSDK.SetSpriteAnimation(self->aniFrames, ANI_JUMP, &self->animator, false, 0);
-        RSDK.PlaySfx(Player->sfxRelease, false, 0xFF);
-        HMAPI_BadnikScreenClear(self);
-        self->state = Player_State_Air;
-        return true;
-    }
-    if (skippedState) return true;
+if (skippedState) return true;
 	if (!Player_IsHyper(self)) return false;
 	PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
 	if (!ext->can_dash) return false;
@@ -685,16 +678,24 @@ void Ring_UnconditionalAttract() {
 }
 
 void Player_HyperSonicDash() {
-	RSDK_THIS(Player);
+    RSDK_THIS(Player);
 
-	if (!(self->up || self->down || self->left || self->right)) {
-		if (!HM_globals->config.hyperFlashForwarding) return;
-		self->velocity.x = 0x80000 * (self->direction ? -1 : 1);
-		self->velocity.y = 0;
-	} else {
-		self->velocity.x = 0x80000 * (self->right - self->left);
-		self->velocity.y = 0x80000 * (self->down - self->up);
-	}
+    self->scrollDelay = 0;
+    if (self->camera) {
+        self->camera->target = (Entity*)self;
+        self->camera->state = Camera_State_FollowXY;
+    }
+    if (!(self->up || self->down || self->left || self->right)) {
+        if (!HM_globals->config.hyperFlashForwarding) return;
+        self->velocity.x = 0x80000 * (self->direction ? -1 : 1);
+        self->velocity.y = 0;
+    } else {
+        self->velocity.x = 0x80000 * (self->right - self->left);
+        self->velocity.y = 0xC0000 * (self->down - self->up);
+    }
+    HMAPI_BadnikScreenClear(self);
+    HMAPI_BadnikScreenClear(self);
+    HMAPI_BadnikScreenClear(self);
 	if (globals->medalMods & MEDAL_NODROPDASH) {
 		self->jumpAbilityState = 0;
 	} else {
