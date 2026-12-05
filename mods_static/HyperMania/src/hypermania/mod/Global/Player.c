@@ -165,7 +165,7 @@ void Player_Update_OVERLOAD() {
 	}
 #endif
 
-	if (!ext) return;
+	if (!ext) return; int32 u_slot = RSDK.GetEntitySlot(self) & 31; if (self->onGround) { s_airFrames[u_slot] = 0; s_jumpReleasedInAir[u_slot] = false; } else { s_airFrames[u_slot]++; if (s_airFrames[u_slot] >= 6 && !self->jumpHold) s_jumpReleasedInAir[u_slot] = true; }
 	if (self->superState == SUPERSTATE_NONE) {
 		ext->is_hyper = false;
 		return;
@@ -191,6 +191,15 @@ void Player_Update_OVERLOAD() {
                 if (self->superState == SUPERSTATE_SUPER) {
                     self->superState = SUPERSTATE_NONE;
                     ext->is_hyper = false;
+                    ext->can_dash = false;
+                    if (self == RSDK_GET_ENTITY(SLOT_PLAYER1, Player)) {
+                        EntityPlayer* p2 = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+                        PlayerExt* ext2 = p2 ? (PlayerExt*)GetExtMem(SLOT_PLAYER2) : NULL;
+                        if (p2 && p2->classID == Player->classID) {
+                            p2->superState = SUPERSTATE_NONE;
+                            if (ext2) { ext2->is_hyper = false; ext2->can_dash = false; }
+                        }
+                    }
                 }
             }
     }
@@ -431,9 +440,28 @@ bool32 Player_JumpAbility_Sonic_HOOK(bool32 skippedState) {
 }
 
 bool32 Player_JumpAbility_Mighty_HOOK(bool32 skippedState) {
-    if (!skippedState) { RSDK_THIS(Player); int32 slot_idx = RSDK.GetEntitySlot(self) & 31; if (self->onGround) { s_airFrames[slot_idx] = 0; s_jumpReleasedInAir[slot_idx] = false; } else { s_airFrames[slot_idx]++; if (s_airFrames[slot_idx] >= 6 && !self->jumpHold) s_jumpReleasedInAir[slot_idx] = true; } if (!self->onGround && self->jumpPress && s_jumpReleasedInAir[slot_idx] && self->jumpAbilityState >= 1) { int32 s = Player_IsHyper(self) ? 0x98000 : 0x70000; int32 vx = self->left ? -s : (self->right ? s : 0); int32 vy_s = s + (s >> 1); int32 vy = self->up ? -vy_s : (self->down ? vy_s : (vx == 0 ? vy_s : 0)); if (self->left) self->direction = FLIP_X; else if (self->right) self->direction = FLIP_NONE; self->velocity.x = vx; self->velocity.y = vy; self->groundVel = vx; self->jumpAbilityState = 1; PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self)); if (ext) ext->can_dash = true; RSDK.SetSpriteAnimation(self->aniFrames, ANI_ABILITY_0, &self->animator, false, 0); RSDK.PlaySfx(Player->sfxMightyDrill, false, 0xFF); HMAPI_BadnikScreenClear(self); self->state = Player_State_MightyHammerDrop; return true; } }
-	if (skippedState) return true;
-	RSDK_THIS(Player);
+    if (!skippedState) { RSDK_THIS(Player);
+    int32 slot_idx = RSDK.GetEntitySlot(self) & 31;
+    if (!self->onGround && self->jumpPress && s_jumpReleasedInAir[slot_idx] && self->jumpAbilityState >= 1) {
+        int32 s = 0x98000;
+        int32 vx = self->left ? -s : (self->right ? s : 0);
+        int32 vy_s = s + (s >> 1);
+        int32 vy = self->up ? -vy_s : (self->down ? vy_s : (vx == 0 ? vy_s : 0));
+        if (self->left) self->direction = FLIP_X; else if (self->right) self->direction = FLIP_NONE;
+        self->velocity.x = vx;
+        self->velocity.y = vy;
+        self->groundVel = vx;
+        self->jumpAbilityState = 1;
+        if (self->camera) { self->camera->target = (Entity*)self; self->camera->state = Camera_State_FollowXY; }
+        PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
+        if (ext) ext->can_dash = true;
+        RSDK.SetSpriteAnimation(self->aniFrames, ANI_JUMP, &self->animator, false, 0);
+        RSDK.PlaySfx(Player->sfxRelease, false, 0xFF);
+        HMAPI_BadnikScreenClear(self);
+        self->state = Player_State_Air;
+        return true;
+    }
+    if (skippedState) return true;
 	if (!Player_IsHyper(self)) return false;
 	PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
 	if (!ext->can_dash) return false;
@@ -452,6 +480,8 @@ bool32 Player_JumpAbility_Mighty_HOOK(bool32 skippedState) {
 	return false;
 }
 
+}
+
 bool32 Player_State_MightyHammerDrop_HOOK(bool32 skippedState) {
 	if (skippedState) return true;
 	RSDK_THIS(Player);
@@ -465,7 +495,7 @@ bool32 Player_State_MightyHammerDrop_HOOK(bool32 skippedState) {
 		if (Player_IsHyper(self)) {
 			if (!HM_globals->config.JEAjank) dropForce *= 3;
 			if (ext->can_dash) {
-				HMAPI_ScreenFlash(self, 0.75);
+				// no flash
 				HMAPI_BadnikScreenClear(self);
 				RSDK.PlaySfx(PlayerStaticExt.sfxEarthquake, false, 0xFF);
 			}
