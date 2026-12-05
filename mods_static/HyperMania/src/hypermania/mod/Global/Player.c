@@ -1,3 +1,4 @@
+static bool32 s_jumpReleasedInAir[32];
 #include "Player.h"
 
 
@@ -180,22 +181,23 @@ void Player_Update_OVERLOAD() {
             self->superState = SUPERSTATE_SUPER;
             ext->is_hyper = true;
             ext->can_dash = true;
-        } else if (!self->up) {
-            if (self->superState == SUPERSTATE_SUPER) {
-                self->superState = SUPERSTATE_NONE;
-                ext->is_hyper = false;
-            } else if (hasEmeralds) {
-                ext->is_hyper = false;
-                Player_TryTransform(self, 0);
+        } else if (self->down && hasEmeralds) {
+                if (self->superState != SUPERSTATE_SUPER) Player_TryTransform(self, 0);
                 self->superState = SUPERSTATE_SUPER;
+                ext->is_hyper = false;
+                ext->can_dash = false;
+            } else if (!self->up && !self->down) {
+                if (self->superState == SUPERSTATE_SUPER) {
+                    self->superState = SUPERSTATE_NONE;
+                    ext->is_hyper = false;
+                }
             }
-        }
     }
     if (ext->is_hyper && self->superState == SUPERSTATE_SUPER) {
-        if (self->topSpeed < 0xCCCCD) self->topSpeed = 0xCCCCD;
-        if (self->acceleration < 0x13333) self->acceleration = 0x13333;
-        if (self->airAcceleration < 0x26666) self->airAcceleration = 0x26666;
-        if (self->jumpStrength < 0xA6666) self->jumpStrength = 0xA6666;
+        if (self->topSpeed < 0xC0000) self->topSpeed = 0xC0000;
+        if (self->acceleration < 0x12000) self->acceleration = 0x12000;
+        if (self->airAcceleration < 0x24000) self->airAcceleration = 0x24000;
+        if (self->jumpStrength < 0x9C000) self->jumpStrength = 0x9C000;
         
     }
     if (self == RSDK_GET_ENTITY(SLOT_PLAYER1, Player)) {
@@ -206,10 +208,10 @@ void Player_Update_OVERLOAD() {
                 if (p2->superState != SUPERSTATE_SUPER) { Player_TryTransform(p2, 0); p2->superState = SUPERSTATE_SUPER; }
                 ext2->is_hyper = ext->is_hyper;
                 if (ext2->is_hyper) {
-                    if (p2->topSpeed < 0xCCCCD) p2->topSpeed = 0xCCCCD;
-                    if (p2->acceleration < 0x13333) p2->acceleration = 0x13333;
-                    if (p2->airAcceleration < 0x26666) p2->airAcceleration = 0x26666;
-                    if (p2->jumpStrength < 0xA6666) p2->jumpStrength = 0xA6666;
+                    if (p2->topSpeed < 0xC0000) p2->topSpeed = 0xC0000;
+                    if (p2->acceleration < 0x12000) p2->acceleration = 0x12000;
+                    if (p2->airAcceleration < 0x24000) p2->airAcceleration = 0x24000;
+                    if (p2->jumpStrength < 0x9C000) p2->jumpStrength = 0x9C000;
                     
                 }
             } else if (p2->superState == SUPERSTATE_SUPER) {
@@ -428,7 +430,7 @@ bool32 Player_JumpAbility_Sonic_HOOK(bool32 skippedState) {
 }
 
 bool32 Player_JumpAbility_Mighty_HOOK(bool32 skippedState) {
-    if (!skippedState) { RSDK_THIS(Player); if (!self->onGround && self->jumpPress && self->jumpAbilityState >= 1) { int32 s = Player_IsHyper(self) ? 0x98000 : 0x70000; int32 vx = self->left ? -s : (self->right ? s : 0); int32 vy = self->up ? -s : (self->down ? s : (vx == 0 ? s : 0)); if (self->left) self->direction = FLIP_X; else if (self->right) self->direction = FLIP_NONE; self->velocity.x = vx; self->velocity.y = vy; self->groundVel = vx; self->jumpAbilityState = 1; PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self)); if (ext) ext->can_dash = true; RSDK.SetSpriteAnimation(self->aniFrames, ANI_ABILITY_0, &self->animator, false, 0); RSDK.PlaySfx(Player->sfxMightyDrill, false, 0xFF); self->state = Player_State_MightyHammerDrop; return true; } }
+    if (!skippedState) { RSDK_THIS(Player); int32 slot_idx = RSDK.GetEntitySlot(self) & 31; if (self->onGround) { s_jumpReleasedInAir[slot_idx] = false; } else if (!self->jumpHold) { s_jumpReleasedInAir[slot_idx] = true; } if (!self->onGround && self->jumpPress && s_jumpReleasedInAir[slot_idx] && self->jumpAbilityState >= 1) { int32 s = Player_IsHyper(self) ? 0x98000 : 0x70000; int32 vx = self->left ? -s : (self->right ? s : 0); int32 vy_s = s + (s >> 1); int32 vy = self->up ? -vy_s : (self->down ? vy_s : (vx == 0 ? vy_s : 0)); if (self->left) self->direction = FLIP_X; else if (self->right) self->direction = FLIP_NONE; self->velocity.x = vx; self->velocity.y = vy; self->groundVel = vx; self->jumpAbilityState = 1; PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self)); if (ext) ext->can_dash = true; RSDK.SetSpriteAnimation(self->aniFrames, ANI_ABILITY_0, &self->animator, false, 0); RSDK.PlaySfx(Player->sfxMightyDrill, false, 0xFF); self->state = Player_State_MightyHammerDrop; return true; } }
 	if (skippedState) return true;
 	RSDK_THIS(Player);
 	if (!Player_IsHyper(self)) return false;

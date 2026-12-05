@@ -34,33 +34,33 @@ void SuperFlicky_Update(void) {
 			} else {
 				target_pos = (Vector2){
 					self->player->position.x + (RSDK.Sin256(self->instanceOsc[i]) * 2 << 12),
-					self->player->position.y - 0x200000 + (RSDK.Cos256(self->instanceOsc[i]) * 2 << 11)
+					self->player->position.y - 0x333333 + (RSDK.Cos256(self->instanceOsc[i]) * 2 << 11)
 				};
 			}
 		}
 
 		int32 acceleration = 0;
 		if (target_pos.x < self->instancePos[i].x) {
-			acceleration = -0x6000;
+			acceleration = -0x999A;
 			if (self->instanceVel[i].x >= 0) acceleration *= 4;
 		} else {
-			acceleration = 0x6000;
+			acceleration = 0x999A;
 			if (self->instanceVel[i].x < 0) acceleration *= 4;
 		}
 		self->instanceVel[i].x += acceleration;
 
 		// TODO we could probably simplify this with CLAMP
 		bool32 flyUp = (target_pos.y - self->instancePos[i].y < 0);
-		if (self->instanceVel[i].y <= -0x200000) {
+		if (self->instanceVel[i].y <= -0x333333) {
 			flyUp = false;
-		} else if (self->instanceVel[i].y >= 0x200000) {
+		} else if (self->instanceVel[i].y >= 0x333333) {
 			flyUp = true;
 		}
 		if (flyUp) {
-			acceleration = -0x6000;
+			acceleration = -0x999A;
 			if (self->instanceVel[i].y >= 0) acceleration *= 4;
 		} else {
-			acceleration = 0x6000;
+			acceleration = 0x999A;
 			if (self->instanceVel[i].y < 0) acceleration *= 4;
 		}
 		self->instanceVel[i].y += acceleration;
@@ -262,7 +262,7 @@ void SuperFlicky_HandleAttack(int32 slot) {
 	const attackinfo_t* info = IsATKEntity(self->instanceTarget[slot], ATKFLAG_NONE, false);
 	if (self->instanceTarget[slot]->active == ACTIVE_DISABLED || !info || !info->checkVulnerable(self->instanceTarget[slot])) {
 		self->instanceTarget[slot] = NULL;
-		self->instanceCooldown[slot] = 2; // TODO is this even supposed to happen? make sure to check AIR code later
+		self->instanceCooldown[slot] = 0; SuperFlicky_TryFindValidTarget(slot); // TODO is this even supposed to happen? make sure to check AIR code later
 	}
 }
 
