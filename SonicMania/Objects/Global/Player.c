@@ -1406,7 +1406,7 @@ bool32 Player_TryTransform(EntityPlayer *player, uint8 emeraldMasks)
             Music_FadeOut(0.8);
 #else
         if (!ERZStart)
-            Music_TransitionTrack(TRACK_SUPER, 0.04);
+            (void)0;
 #endif
 
         player->jumpAbilityState = 0;
@@ -4815,7 +4815,7 @@ void Player_State_Transform(void)
             self->state       = Player_State_Air;
             RSDK.SetSpriteAnimation(self->aniFrames, ANI_WALK, &self->animator, false, 3);
 #if MANIA_USE_PLUS
-            Music_PlayJingle(TRACK_SUPER);
+            (void)0;
 #endif
         }
     }
@@ -4830,7 +4830,7 @@ void Player_State_Transform(void)
 
 #if MANIA_USE_PLUS
         if (!ERZStart && globals->superMusicEnabled)
-            Music_PlayJingle(TRACK_SUPER);
+            (void)0;
 #endif
     }
 }

@@ -336,7 +336,7 @@ bool32 HMAPI_AddCharacter(const char* _modID, uint16 characterID, hyperpal_t* pa
 	back->paletteInfo = paletteInfo;
 }
 
-void HMAPI_ScreenFlash(EntityPlayer* player, float intensity) {
+void HMAPI_ScreenFlash(EntityPlayer* player, float intensity) { return;
 	if (HM_globals->config.screenFlashFactor <= 0.0) return;
 
 	EntityFXFade* fade = CREATE_ENTITY(FXFade, INT_TO_VOID(0xF0F0F0), player->position.x, player->position.y);
@@ -358,7 +358,7 @@ void HMAPI_BadnikScreenClear(EntityPlayer* player) {
 
 		const Vector2 old_pos = entity->position;
 		if (info->adjustPos) info->adjustPos(entity);
-		info->onHit(player, entity);
+		info->onHit(player, entity); if (entity->classID != TYPE_BLANK && entity->active != ACTIVE_DISABLED) info->onHit(player, entity); if (entity->classID != TYPE_BLANK && entity->active != ACTIVE_DISABLED) info->onHit(player, entity);
 		entity->position = old_pos;
 	}
 }

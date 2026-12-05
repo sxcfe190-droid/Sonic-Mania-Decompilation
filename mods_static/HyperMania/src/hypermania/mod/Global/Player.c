@@ -396,7 +396,7 @@ void Player_Update_OVERLOAD() {
 	}
 
 	// music handling ------------------------------------------------------
-	if (!ERZStart && HM_globals->config.enableHyperMusic && Music->trackLoops[TRACK_SUPER] != HM_globals->config.hyperMusicLoopPoint &&
+	if (false && !ERZStart && HM_globals->config.enableHyperMusic && Music->trackLoops[TRACK_SUPER] != HM_globals->config.hyperMusicLoopPoint &&
 	(Music->activeTrack == TRACK_SUPER || !HM_globals->config.twoHeavensMode)) {
 #if MANIA_USE_PLUS
 		Music_SetMusicTrack("Hyper.ogg", TRACK_SUPER, HM_globals->config.hyperMusicLoopPoint);
@@ -430,7 +430,7 @@ bool32 Player_JumpAbility_Sonic_HOOK(bool32 skippedState) {
 }
 
 bool32 Player_JumpAbility_Mighty_HOOK(bool32 skippedState) {
-    if (!skippedState) { RSDK_THIS(Player); int32 slot_idx = RSDK.GetEntitySlot(self) & 31; if (self->onGround) { s_jumpReleasedInAir[slot_idx] = false; } else if (!self->jumpHold) { s_jumpReleasedInAir[slot_idx] = true; } if (!self->onGround && self->jumpPress && s_jumpReleasedInAir[slot_idx] && self->jumpAbilityState >= 1) { int32 s = Player_IsHyper(self) ? 0x98000 : 0x70000; int32 vx = self->left ? -s : (self->right ? s : 0); int32 vy_s = s + (s >> 1); int32 vy = self->up ? -vy_s : (self->down ? vy_s : (vx == 0 ? vy_s : 0)); if (self->left) self->direction = FLIP_X; else if (self->right) self->direction = FLIP_NONE; self->velocity.x = vx; self->velocity.y = vy; self->groundVel = vx; self->jumpAbilityState = 1; PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self)); if (ext) ext->can_dash = true; RSDK.SetSpriteAnimation(self->aniFrames, ANI_ABILITY_0, &self->animator, false, 0); RSDK.PlaySfx(Player->sfxMightyDrill, false, 0xFF); self->state = Player_State_MightyHammerDrop; return true; } }
+    if (!skippedState) { RSDK_THIS(Player); int32 slot_idx = RSDK.GetEntitySlot(self) & 31; if (self->onGround) { s_jumpReleasedInAir[slot_idx] = false; } else if (!self->jumpHold) { s_jumpReleasedInAir[slot_idx] = true; } if (!self->onGround && self->jumpPress && s_jumpReleasedInAir[slot_idx] && self->jumpAbilityState >= 1) { int32 s = Player_IsHyper(self) ? 0x98000 : 0x70000; int32 vx = self->left ? -s : (self->right ? s : 0); int32 vy_s = s + (s >> 1); int32 vy = self->up ? -vy_s : (self->down ? vy_s : (vx == 0 ? vy_s : 0)); if (self->left) self->direction = FLIP_X; else if (self->right) self->direction = FLIP_NONE; self->velocity.x = vx; self->velocity.y = vy; self->groundVel = vx; self->jumpAbilityState = 1; PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self)); if (ext) ext->can_dash = true; RSDK.SetSpriteAnimation(self->aniFrames, ANI_ABILITY_0, &self->animator, false, 0); RSDK.PlaySfx(Player->sfxMightyDrill, false, 0xFF); HMAPI_BadnikScreenClear(self); self->state = Player_State_MightyHammerDrop; return true; } }
 	if (skippedState) return true;
 	RSDK_THIS(Player);
 	if (!Player_IsHyper(self)) return false;
