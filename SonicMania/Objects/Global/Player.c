@@ -7241,7 +7241,7 @@ void Player_Input_P1(void)
                     Zone_StartFadeOut(64, 0xF0F0F0);
                 }
 
-                if (globals->gameMode == MODE_ENCORE && self->onGround && controller->keyY.press) {
+                if (globals->gameMode == MODE_ENCORE && self->onGround && false && controller->keyY.press) {
                     if (HUD->swapCooldown || !Player_CheckValidState(self) || !Player_SwapMainPlayer(false)) {
                         RSDK.PlaySfx(Player->sfxSwapFail, false, 0xFF);
                     }
