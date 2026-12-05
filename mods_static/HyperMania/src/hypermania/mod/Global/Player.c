@@ -243,7 +243,6 @@ void Player_Update_OVERLOAD() {
 		}
 	}
 	if (!ext->is_hyper) return;
-    self->scrollDelay = 0;
 
 	if (!ERZStart && HM_globals->config.twoHeavensMode && Zone->timer & 1) {
 		--self->superRingLossTimer;
@@ -680,11 +679,6 @@ void Ring_UnconditionalAttract() {
 void Player_HyperSonicDash() {
     RSDK_THIS(Player);
 
-    self->scrollDelay = 0;
-    if (self->camera) {
-        self->camera->target = (Entity*)self;
-        self->camera->state = Camera_State_FollowXY;
-    }
     if (!(self->up || self->down || self->left || self->right)) {
         if (!HM_globals->config.hyperFlashForwarding) return;
         self->velocity.x = 0x80000 * (self->direction ? -1 : 1);

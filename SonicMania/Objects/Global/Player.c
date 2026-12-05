@@ -1406,7 +1406,7 @@ bool32 Player_TryTransform(EntityPlayer *player, uint8 emeraldMasks)
             Music_FadeOut(0.8);
 #else
         if (!ERZStart)
-            Music_TransitionTrack(TRACK_SUPER, 0.04);
+            // keep stage BGM: Music_TransitionTrack(TRACK_SUPER, 0.04);
 #endif
 
         player->jumpAbilityState = 0;

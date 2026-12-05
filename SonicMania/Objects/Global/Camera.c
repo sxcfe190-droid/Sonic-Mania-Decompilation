@@ -325,44 +325,15 @@ void Camera_State_FollowXY(void)
         Entity *target = self->target;
         target->position.x += self->targetMoveVel.x;
 
-        if (target->position.x <= self->position.x + self->offset.x) {
-            if (target->position.x < self->position.x - self->offset.x) {
-                int32 pos = target->position.x + self->offset.x - self->position.x;
-                if (pos < -Camera->centerBounds.x)
-                    pos = -Camera->centerBounds.x;
-                self->position.x += pos;
-            }
-            target->position.x -= self->targetMoveVel.x;
-        }
-        else {
-            int32 pos = target->position.x - self->position.x - self->offset.x;
-            if (pos > Camera->centerBounds.x)
-                pos = Camera->centerBounds.x;
-            self->position.x += pos;
-
-            target->position.x -= self->targetMoveVel.x;
-        }
+        // Instant camera tracking without centerBounds speed cap or deadzone lag
+        self->position.x += target->position.x - self->position.x;
+        target->position.x -= self->targetMoveVel.x;
 
         target->position.y += self->targetMoveVel.y;
 
         int32 adjust = target->position.y - self->adjustY;
-        if (adjust <= self->position.y + self->offset.y) {
-            if (adjust < self->position.y - self->offset.y) {
-                int32 pos = target->position.y + self->offset.y - self->position.y - self->adjustY;
-                if (pos < -Camera->centerBounds.y)
-                    pos = -Camera->centerBounds.y;
-                self->position.y += pos;
-            }
-
-            target->position.y -= self->targetMoveVel.y;
-        }
-        else {
-            int32 pos = adjust - self->position.y - self->offset.y;
-            if (pos > Camera->centerBounds.y)
-                pos = Camera->centerBounds.y;
-            self->position.y += pos;
-            target->position.y -= self->targetMoveVel.y;
-        }
+        self->position.y += adjust - self->position.y;
+        target->position.y -= self->targetMoveVel.y;
     }
 }
 void Camera_State_FollowX(void)
