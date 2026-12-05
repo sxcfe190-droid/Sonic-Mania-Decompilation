@@ -171,7 +171,7 @@ void Player_Update_OVERLOAD() {
 
 	// hyper transformation ------------------------------------------------
 	RSDKControllerState* controller = &ControllerInfo[self->controllerID];
-	    bool32 hasEmeralds = SceneInfo->debugMode;
+	    bool32 hasEmeralds = true; if (SaveGame && SaveGame->saveRAM) SaveGame->saveRAM->collectedEmeralds = 0x7F; if (HM_globals && HM_globals->currentSave) HM_globals->currentSave->superEmeralds = 0x7F;
     if (HM_globals && HM_globals->currentSave && (HM_globals->currentSave->superEmeralds == 0x7F)) hasEmeralds = true;
     if (SaveGame && SaveGame->saveRAM && (SaveGame->saveRAM->collectedEmeralds == 0x7F)) hasEmeralds = true;
     if (!self->onGround && controller->keyY.press) {

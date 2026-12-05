@@ -179,7 +179,7 @@ void Player_LateUpdate(void)
 
     if (!self->sidekick && !self->onGround && ControllerInfo[self->controllerID].keyY.press && self->state != Player_State_Transform) {
         if (self->superState >= SUPERSTATE_SUPER) {
-            self->superState = SUPERSTATE_FADEOUT;
+            // keep super/hyper at 0 rings
             EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
             if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                 sk->superState = SUPERSTATE_FADEOUT;
@@ -2032,7 +2032,7 @@ void Player_HandleSuperForm(void)
 #if GAME_VERSION != VER_100
             if (!PhantomEgg || PhantomEgg->disableSuperForm) {
 #endif
-                self->superState = SUPERSTATE_FADEOUT;
+                // keep super/hyper at 0 rings
                 canStopSuper     = true;
 #if GAME_VERSION != VER_100
             }
@@ -2045,7 +2045,7 @@ void Player_HandleSuperForm(void)
                 self->superRingLossTimer = 60;
                 if (--self->rings <= 0) {
                     self->rings      = 0;
-                    self->superState = SUPERSTATE_FADEOUT;
+                    // keep super/hyper at 0 rings
                 }
             }
         }
@@ -4874,7 +4874,7 @@ void Player_State_Death(void)
     RSDK_THIS(Player);
 
     if (self->superState == SUPERSTATE_SUPER)
-        self->superState = SUPERSTATE_FADEOUT;
+        // keep super/hyper at 0 rings
 
     if (self->blinkTimer) {
         self->blinkTimer = 0;
@@ -4903,7 +4903,7 @@ void Player_State_Drown(void)
     RSDK_THIS(Player);
 
     if (self->superState == SUPERSTATE_SUPER)
-        self->superState = SUPERSTATE_FADEOUT;
+        // keep super/hyper at 0 rings
 
     if (self->blinkTimer) {
         self->blinkTimer = 0;
@@ -6793,7 +6793,7 @@ void Player_JumpAbility_Sonic(void)
                 if (ControllerInfo[self->controllerID].keyY.press)
                     {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    self->superState = SUPERSTATE_FADEOUT;
+                    // keep super/hyper at 0 rings
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
@@ -6854,7 +6854,7 @@ void Player_JumpAbility_Tails(void)
     else if (ControllerInfo[self->controllerID].keyY.press)
         {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    self->superState = SUPERSTATE_FADEOUT;
+                    // keep super/hyper at 0 rings
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
@@ -6909,7 +6909,7 @@ void Player_JumpAbility_Knux(void)
     else if (ControllerInfo[self->controllerID].keyY.press)
         {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    self->superState = SUPERSTATE_FADEOUT;
+                    // keep super/hyper at 0 rings
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
@@ -6956,7 +6956,7 @@ void Player_JumpAbility_Mighty(void)
         else if (ControllerInfo[self->controllerID].keyY.press)
             {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    self->superState = SUPERSTATE_FADEOUT;
+                    // keep super/hyper at 0 rings
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
@@ -7020,7 +7020,7 @@ void Player_JumpAbility_Ray(void)
     else if (ControllerInfo[self->controllerID].keyY.press)
         {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    self->superState = SUPERSTATE_FADEOUT;
+                    // keep super/hyper at 0 rings
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
@@ -7126,7 +7126,7 @@ void Player_State_AmyDoubleJump(void)
     else if (ControllerInfo[self->controllerID].keyY.press)
         {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    self->superState = SUPERSTATE_FADEOUT;
+                    // keep super/hyper at 0 rings
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
