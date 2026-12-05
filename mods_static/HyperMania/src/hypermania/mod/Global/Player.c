@@ -369,8 +369,8 @@ void Player_Update_OVERLOAD() {
 			if (HM_globals->config.GSWburst && ext->prev_state != (void*)Player_State_KnuxGlideLeft && ext->prev_state != (void*)Player_State_KnuxGlideRight) {
 				EntityCamera* camera = self->camera;
 				if (camera && !Zone->autoScrollSpeed) {
-					self->scrollDelay = 0;
-					camera->state     = Camera_State_FollowY;
+					self->scrollDelay = 1;
+					// keep native camera->state intact
 				}
 
 				EntityDebris* shockwave = CREATE_ENTITY(Debris, Debris_State_Move, self->position.x, self->position.y);
@@ -695,15 +695,14 @@ void Player_HyperSonicDash() {
 	} else {
 		if (HM_globals->config.hyperFlashDropDash) self->jumpAbilityState = 22;
 	}
-	HMAPI_ScreenFlash(self, 1.0);
-	HMAPI_BadnikScreenClear(self);
+	// no dash screen flash (3x screen attack above)
 
 	RSDK.SetChannelAttributes(RSDK.PlaySfx(Player->sfxRelease, false, 0xFF), 1.1, 0.0, 1.0);
 	RSDK.SetChannelAttributes(RSDK.PlaySfx(ItemBox->sfxHyperRing, false, 0xFF), 0.4, 0.0, 1.0);
 	EntityCamera* camera = self->camera;
 	if (camera && !Zone->autoScrollSpeed) {
-		self->scrollDelay = 0;
-		camera->state     = Camera_State_FollowY;
+		self->scrollDelay = 1;
+		// keep native camera->state intact
 	}
 
 	const int32 vel = TO_FIXED(2);
