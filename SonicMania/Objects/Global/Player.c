@@ -179,7 +179,7 @@ void Player_LateUpdate(void)
 
     if (!self->sidekick && !self->onGround && ControllerInfo[self->controllerID].keyY.press && self->state != Player_State_Transform) {
         if (self->superState >= SUPERSTATE_SUPER) {
-            // keep super/hyper at 0 rings
+            self->superState = SUPERSTATE_FADEOUT;
             EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
             if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                 sk->superState = SUPERSTATE_FADEOUT;
@@ -1406,7 +1406,7 @@ bool32 Player_TryTransform(EntityPlayer *player, uint8 emeraldMasks)
             Music_FadeOut(0.8);
 #else
         if (!ERZStart)
-            (void)0;
+            Music_TransitionTrack(TRACK_SUPER, 0.04);
 #endif
 
         player->jumpAbilityState = 0;
@@ -2032,7 +2032,7 @@ void Player_HandleSuperForm(void)
 #if GAME_VERSION != VER_100
             if (!PhantomEgg || PhantomEgg->disableSuperForm) {
 #endif
-                // keep super/hyper at 0 rings
+                self->superState = SUPERSTATE_FADEOUT;
                 canStopSuper     = true;
 #if GAME_VERSION != VER_100
             }
@@ -2043,9 +2043,9 @@ void Player_HandleSuperForm(void)
             self->invincibleTimer = 60;
             if (!IsCheatModActive("Cheat 3 - Super No Drain") && --self->superRingLossTimer <= 0) {
                 self->superRingLossTimer = 60;
-                if (--self->rings <= 0) {
+                if (self->rings > 0 && --self->rings <= 0) {
                     self->rings      = 0;
-                    // keep super/hyper at 0 rings
+                    self->superState = SUPERSTATE_FADEOUT;
                 }
             }
         }
@@ -4815,7 +4815,7 @@ void Player_State_Transform(void)
             self->state       = Player_State_Air;
             RSDK.SetSpriteAnimation(self->aniFrames, ANI_WALK, &self->animator, false, 3);
 #if MANIA_USE_PLUS
-            (void)0;
+            Music_PlayJingle(TRACK_SUPER);
 #endif
         }
     }
@@ -4830,7 +4830,7 @@ void Player_State_Transform(void)
 
 #if MANIA_USE_PLUS
         if (!ERZStart && globals->superMusicEnabled)
-            (void)0;
+            Music_PlayJingle(TRACK_SUPER);
 #endif
     }
 }
@@ -4874,7 +4874,7 @@ void Player_State_Death(void)
     RSDK_THIS(Player);
 
     if (self->superState == SUPERSTATE_SUPER)
-        // keep super/hyper at 0 rings
+        self->superState = SUPERSTATE_FADEOUT;
 
     if (self->blinkTimer) {
         self->blinkTimer = 0;
@@ -4903,7 +4903,7 @@ void Player_State_Drown(void)
     RSDK_THIS(Player);
 
     if (self->superState == SUPERSTATE_SUPER)
-        // keep super/hyper at 0 rings
+        self->superState = SUPERSTATE_FADEOUT;
 
     if (self->blinkTimer) {
         self->blinkTimer = 0;
@@ -6793,7 +6793,7 @@ void Player_JumpAbility_Sonic(void)
                 if (ControllerInfo[self->controllerID].keyY.press)
                     {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    // keep super/hyper at 0 rings
+                    self->superState = SUPERSTATE_FADEOUT;
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
@@ -6854,7 +6854,7 @@ void Player_JumpAbility_Tails(void)
     else if (ControllerInfo[self->controllerID].keyY.press)
         {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    // keep super/hyper at 0 rings
+                    self->superState = SUPERSTATE_FADEOUT;
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
@@ -6909,7 +6909,7 @@ void Player_JumpAbility_Knux(void)
     else if (ControllerInfo[self->controllerID].keyY.press)
         {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    // keep super/hyper at 0 rings
+                    self->superState = SUPERSTATE_FADEOUT;
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
@@ -6956,7 +6956,7 @@ void Player_JumpAbility_Mighty(void)
         else if (ControllerInfo[self->controllerID].keyY.press)
             {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    // keep super/hyper at 0 rings
+                    self->superState = SUPERSTATE_FADEOUT;
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
@@ -7020,7 +7020,7 @@ void Player_JumpAbility_Ray(void)
     else if (ControllerInfo[self->controllerID].keyY.press)
         {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    // keep super/hyper at 0 rings
+                    self->superState = SUPERSTATE_FADEOUT;
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
@@ -7126,7 +7126,7 @@ void Player_State_AmyDoubleJump(void)
     else if (ControllerInfo[self->controllerID].keyY.press)
         {
                 if (self->superState >= SUPERSTATE_SUPER) {
-                    // keep super/hyper at 0 rings
+                    self->superState = SUPERSTATE_FADEOUT;
                     EntityPlayer *sk = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
                     if (sk && sk->classID == Player->classID && sk->superState >= SUPERSTATE_SUPER)
                         sk->superState = SUPERSTATE_FADEOUT;
@@ -7241,7 +7241,7 @@ void Player_Input_P1(void)
                     Zone_StartFadeOut(64, 0xF0F0F0);
                 }
 
-                if (globals->gameMode == MODE_ENCORE && self->onGround && false && controller->keyY.press) {
+                if (globals->gameMode == MODE_ENCORE && self->onGround && controller->keyY.press) {
                     if (HUD->swapCooldown || !Player_CheckValidState(self) || !Player_SwapMainPlayer(false)) {
                         RSDK.PlaySfx(Player->sfxSwapFail, false, 0xFF);
                     }
