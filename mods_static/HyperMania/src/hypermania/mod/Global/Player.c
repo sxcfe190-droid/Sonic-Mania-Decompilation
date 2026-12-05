@@ -369,7 +369,7 @@ void Player_Update_OVERLOAD() {
 			if (HM_globals->config.GSWburst && ext->prev_state != (void*)Player_State_KnuxGlideLeft && ext->prev_state != (void*)Player_State_KnuxGlideRight) {
 				EntityCamera* camera = self->camera;
 				if (camera && !Zone->autoScrollSpeed) {
-					self->scrollDelay = 8;
+					self->scrollDelay = 0;
 					camera->state     = Camera_State_FollowY;
 				}
 
@@ -702,7 +702,7 @@ void Player_HyperSonicDash() {
 	RSDK.SetChannelAttributes(RSDK.PlaySfx(ItemBox->sfxHyperRing, false, 0xFF), 0.4, 0.0, 1.0);
 	EntityCamera* camera = self->camera;
 	if (camera && !Zone->autoScrollSpeed) {
-		self->scrollDelay = 15;
+		self->scrollDelay = 0;
 		camera->state     = Camera_State_FollowY;
 	}
 
