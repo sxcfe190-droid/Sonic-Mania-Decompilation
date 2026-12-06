@@ -34,13 +34,13 @@ void SuperFlicky_Update(void) {
 			} else {
 				target_pos = (Vector2){
 					self->player->position.x + (RSDK.Sin256(self->instanceOsc[i]) * 2 << 12),
-					self->player->position.y - 0x900000 + (RSDK.Cos256(self->instanceOsc[i]) * 2 << 11)
+					self->player->position.y - 0x2000000 + (RSDK.Cos256(self->instanceOsc[i]) * 2 << 11)
 				};
 			}
 		}
 
-		int32 base_acc = 0x24000;
-        int32 max_vy = 0x900000;
+		int32 base_acc = self->instanceTarget[i] ? 0x24000 : 0x2000;
+        int32 max_vy = 0x2000000;
         int32 acceleration = 0;
 		if (target_pos.x < self->instancePos[i].x) {
 			acceleration = -base_acc;
