@@ -5135,7 +5135,7 @@ void Player_State_TailsFlight(void)
             }
 
             if (self->timer >= 400) self->timer = 0;
-    if (self->superState == SUPERSTATE_SUPER) { if (self->left && self->velocity.x > -0x70000) self->velocity.x -= 0x4000; if (self->right && self->velocity.x < 0x70000) self->velocity.x += 0x4000; if (self->up && self->velocity.y > -0x50000) self->velocity.y -= 0x3000; }
+    if (self->superState == SUPERSTATE_SUPER) { if (self->left && self->velocity.x > -0x70000) self->velocity.x -= 0x4000; if (self->right && self->velocity.x < 0x70000) self->velocity.x += 0x4000; if (self->up && self->velocity.y > -0x50000) self->velocity.y -= 0x3000; if (self->down && self->velocity.y < 0x50000) self->velocity.y += 0x3000; }
     if (++self->timer == 480) {
                 if (!self->underwater) {
                     if (leader->state == Player_State_FlyCarried)
