@@ -299,7 +299,7 @@ void SpiderMobile_Hit(void)
         RSDK.SetSpriteAnimation(SpiderMobile->aniFrames, 10, &self->eggmanAnimator, true, 0);
     }
     else {
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.PlaySfx(SpiderMobile->sfxHit, false, 255);
         RSDK.PlaySfx(SpiderMobile->sfxFlailing, false, 255);
     }

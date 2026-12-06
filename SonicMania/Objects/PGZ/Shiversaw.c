@@ -295,7 +295,7 @@ void Shiversaw_Hit(void)
 
     if (Shiversaw->health) {
         RSDK.PlaySfx(Shiversaw->sfxHit, false, 255);
-        Shiversaw->invincibilityTimer = 30;
+        Shiversaw->invincibilityTimer = 1;
 
         if (self->state != Shiversaw_State_HitRecoil) {
             self->timer = 120;
@@ -305,7 +305,7 @@ void Shiversaw_Hit(void)
     else {
         RSDK.PlaySfx(Shiversaw->sfxExplosion2, false, 255);
 
-        Shiversaw->invincibilityTimer = 30;
+        Shiversaw->invincibilityTimer = 1;
         int32 storeX                  = self->position.x;
         int32 storeY                  = self->position.y;
 

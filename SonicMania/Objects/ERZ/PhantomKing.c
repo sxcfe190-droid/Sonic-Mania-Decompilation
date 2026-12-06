@@ -145,7 +145,7 @@ void PhantomKing_Hit(void)
         Player_GiveScore(RSDK_GET_ENTITY(SLOT_PLAYER1, Player), 1000);
     }
     else {
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.PlaySfx(PhantomKing->sfxHit, false, 255);
         self->state = PhantomKing_State_HitFall;
     }

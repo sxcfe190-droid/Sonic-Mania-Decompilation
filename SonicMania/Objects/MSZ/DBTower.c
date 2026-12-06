@@ -153,7 +153,7 @@ void DBTower_CheckPlayerCollisions_Head(void)
                         self->state = DBTower_State_Destroyed;
                     }
                     else {
-                        self->invincibilityTimer = 48;
+                        self->invincibilityTimer = 1;
                         RSDK.PlaySfx(DBTower->sfxHit, false, 255);
                     }
 

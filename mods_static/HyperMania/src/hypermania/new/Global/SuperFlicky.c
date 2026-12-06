@@ -34,33 +34,33 @@ void SuperFlicky_Update(void) {
 			} else {
 				target_pos = (Vector2){
 					self->player->position.x + (RSDK.Sin256(self->instanceOsc[i]) * 2 << 12),
-					self->player->position.y - 0x333333 + (RSDK.Cos256(self->instanceOsc[i]) * 2 << 11)
+					self->player->position.y - 0x900000 + (RSDK.Cos256(self->instanceOsc[i]) * 2 << 11)
 				};
 			}
 		}
 
 		int32 acceleration = 0;
 		if (target_pos.x < self->instancePos[i].x) {
-			acceleration = -0x999A;
+			acceleration = -0x24000;
 			if (self->instanceVel[i].x >= 0) acceleration *= 4;
 		} else {
-			acceleration = 0x999A;
+			acceleration = 0x24000;
 			if (self->instanceVel[i].x < 0) acceleration *= 4;
 		}
 		self->instanceVel[i].x += acceleration;
 
 		// TODO we could probably simplify this with CLAMP
 		bool32 flyUp = (target_pos.y - self->instancePos[i].y < 0);
-		if (self->instanceVel[i].y <= -0x333333) {
+		if (self->instanceVel[i].y <= -0x900000) {
 			flyUp = false;
-		} else if (self->instanceVel[i].y >= 0x333333) {
+		} else if (self->instanceVel[i].y >= 0x900000) {
 			flyUp = true;
 		}
 		if (flyUp) {
-			acceleration = -0x999A;
+			acceleration = -0x24000;
 			if (self->instanceVel[i].y >= 0) acceleration *= 4;
 		} else {
-			acceleration = 0x999A;
+			acceleration = 0x24000;
 			if (self->instanceVel[i].y < 0) acceleration *= 4;
 		}
 		self->instanceVel[i].y += acceleration;
@@ -83,7 +83,7 @@ void SuperFlicky_Update(void) {
 					info->onHit(self->player, self->instanceTarget[i]);
 					self->instanceTarget[i]->position = old_pos;
 					self->instanceTarget[i] = NULL;
-					self->instanceCooldown[i] = 6;
+					self->instanceCooldown[i] = 0;
 				}
 				if (self->instanceTarget[i]) self->instanceTarget[i]->position = old_pos;
 			}
@@ -285,9 +285,16 @@ void SuperFlicky_TryFindValidTarget(int32 slot) {
 		}
 		if (is_victim) continue;
 
-		self->instanceTarget[slot] = entity;
-		break;
+		self->instanceTarget[slot] = entity; return;
 	}
+
+    // Pass 2: Focus-fire on single target (Boss etc.) when all targets already have a flicky
+    for (int16 i = 0; i != ENTITY_COUNT; ++i) {
+        Entity* entity = RSDK_GET_ENTITY_GEN(i);
+        if (!IsATKEntity(entity, ATKFLAG_NONE, true)) continue;
+        self->instanceTarget[slot] = entity;
+        return;
+    }
 }
 
 void SuperFlicky_BlendSuperPalette(int32 bankID) {

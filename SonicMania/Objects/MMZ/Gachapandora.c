@@ -277,7 +277,7 @@ void Gachapandora_CheckPlayerCollisions_Prize(void)
                         RSDK.PlaySfx(Gachapandora->sfxExplosion, false, 255);
                         self->state = Gachapandora_StatePrize_Destroyed;
                     }
-                    self->invincibilityTimer = 30;
+                    self->invincibilityTimer = 1;
                     wasHit                   = true;
                 }
 
@@ -613,7 +613,7 @@ void Gachapandora_StateBoss_FloatAround(void)
 
                 RSDK.SetSpriteAnimation(Gachapandora->aniFrames, 1, &self->handleAnimator, true, 0);
                 if (Gachapandora->nextCapsuleL + Gachapandora->nextCapsuleR == 0x1FE) {
-                    self->invincibilityTimer = 25;
+                    self->invincibilityTimer = 1;
                     self->state              = Gachapandora_StateBoss_Defeated;
                 }
                 else {
@@ -754,7 +754,7 @@ void Gachapandora_StateBoss_HandleSpun(void)
             debris->velocity.x           = 0x20000;
             debris->velocity.y           = -0x20000;
 
-            self->invincibilityTimer = 120;
+            self->invincibilityTimer = 1;
 
             RSDK.SetSpriteAnimation(Gachapandora->eggmanFrames, 1, &self->eggmanAnimator, true, 0);
             RSDK.SetSpriteAnimation(-1, 0, &self->capsuleAnimator, true, 0);
@@ -763,7 +763,7 @@ void Gachapandora_StateBoss_HandleSpun(void)
             self->stateDraw = Gachapandora_Draw_BossDestroyed;
         }
         else {
-            self->invincibilityTimer = 30;
+            self->invincibilityTimer = 1;
             self->state              = Gachapandora_StateBoss_FloatAround;
         }
     }
@@ -877,7 +877,7 @@ void Gachapandora_StateBoss_LastDitchAttack(void)
                 Gachapandora->handleDir = player->velocity.y > 0;
 
             RSDK.SetSpriteAnimation(Gachapandora->aniFrames, 1, &self->handleAnimator, true, 0);
-            self->invincibilityTimer = 25;
+            self->invincibilityTimer = 1;
             self->velocity.y         = 0;
             self->state              = Gachapandora_StateBoss_Defeated;
             foreach_break;
@@ -904,7 +904,7 @@ void Gachapandora_StateBoss_Defeated(void)
     if (!--self->invincibilityTimer) {
         CREATE_ENTITY(Gachapandora, INT_TO_VOID(GACHAPANDORA_EGGMAN), self->position.x, self->position.y - 0x100000)->parent = self;
         RSDK.SetSpriteAnimation(-1, 0, &self->eggmanAnimator, true, 0);
-        self->invincibilityTimer = 60;
+        self->invincibilityTimer = 1;
         self->state              = Gachapandora_StateBoss_EggmanFallOut;
     }
 }
@@ -926,7 +926,7 @@ void Gachapandora_StateBoss_EggmanFallOut(void)
     if (!--self->invincibilityTimer) {
         SceneInfo->timeEnabled = false;
         Player_GiveScore(RSDK_GET_ENTITY(SLOT_PLAYER1, Player), 1000);
-        self->invincibilityTimer = 120;
+        self->invincibilityTimer = 1;
         self->state              = Gachapandora_StateBoss_Finish;
     }
 }
@@ -1415,7 +1415,7 @@ void Gachapandora_StatePrize_AmyJump(void)
                             self->state = Gachapandora_StatePrize_Destroyed;
                         }
 
-                        self->invincibilityTimer = 30;
+                        self->invincibilityTimer = 1;
                     }
                     foreach_break;
                 }
@@ -1526,7 +1526,7 @@ void Gachapandora_StatePrize_AmyRebound(void)
             RSDK.PlaySfx(Gachapandora->sfxExplosion, false, 255);
             CREATE_ENTITY(Explosion, INT_TO_VOID(EXPLOSION_BOSS), self->position.x, self->position.y)->drawGroup = Zone->objectDrawGroup[1] + 2;
 
-            self->invincibilityTimer = 30;
+            self->invincibilityTimer = 1;
             self->state              = Gachapandora_StatePrize_Destroyed;
         }
     }
@@ -1604,7 +1604,7 @@ void Gachapandora_StatePrize_AmyGrabbed(void)
             RSDK.PlaySfx(Gachapandora->sfxExplosion, false, 255);
             CREATE_ENTITY(Explosion, INT_TO_VOID(EXPLOSION_BOSS), self->position.x, self->position.y)->drawGroup = Zone->objectDrawGroup[1] + 2;
 
-            self->invincibilityTimer = 30;
+            self->invincibilityTimer = 1;
             self->state              = Gachapandora_StatePrize_Destroyed;
         }
         else if (self->timer == 30) {

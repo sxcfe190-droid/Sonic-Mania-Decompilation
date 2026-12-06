@@ -123,7 +123,7 @@ void PhantomMystic_Hit(void)
 {
     RSDK_THIS(PhantomMystic);
 
-    self->invincibilityTimer = 48;
+    self->invincibilityTimer = 1;
     RSDK.PlaySfx(PhantomEgg->sfxHit, false, 255);
 }
 

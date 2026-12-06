@@ -290,7 +290,7 @@ void HeavyShinobi_Hit(void)
     else {
         RSDK.PlaySfx(HeavyShinobi->sfxHit, false, 255);
         self->timer -= 60;
-        HeavyShinobi->invincibilityTimer = 30;
+        HeavyShinobi->invincibilityTimer = 1;
     }
 }
 

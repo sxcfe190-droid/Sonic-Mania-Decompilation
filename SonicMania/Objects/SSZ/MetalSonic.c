@@ -391,7 +391,7 @@ void MetalSonic_Hit(void)
         self->state = MetalSonic_State_Explode;
     }
     else {
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.PlaySfx(MetalSonic->sfxHit, false, 0xFF);
     }
 }
@@ -1212,7 +1212,7 @@ void MetalSonic_HandlePanelAttack(void)
 
     if (self->attackTimer == 60) {
         RSDK.PlaySfx(MetalSonic->sfxMSElecPulse, false, 255);
-        self->invincibilityTimer = 60;
+        self->invincibilityTimer = 1;
 
 #if MANIA_USE_PLUS
         EntityFXWaveRing *ring = CREATE_ENTITY(FXWaveRing, self, self->position.x, self->position.y);

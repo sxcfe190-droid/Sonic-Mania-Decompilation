@@ -271,7 +271,7 @@ void HeavyMystic_Hit(void)
     }
     else {
         self->timer -= 30;
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.PlaySfx(HeavyMystic->sfxHit, false, 255);
     }
 }

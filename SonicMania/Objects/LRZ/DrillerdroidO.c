@@ -238,7 +238,7 @@ void DrillerdroidO_CheckPlayerCollisions(void)
                             }
                             else {
                                 RSDK.PlaySfx(DrillerdroidO->sfxHit, false, 255);
-                                self->invincibilityTimer = 30;
+                                self->invincibilityTimer = 1;
                             }
                         }
                     }

@@ -231,7 +231,7 @@ void EggPistonsMKII_Hit(void)
 {
     RSDK_THIS(EggPistonsMKII);
 
-    EggPistonsMKII->invincibilityTimer = 120;
+    EggPistonsMKII->invincibilityTimer = 1;
     if (EggPistonsMKII->health > 0)
         EggPistonsMKII->health--;
 

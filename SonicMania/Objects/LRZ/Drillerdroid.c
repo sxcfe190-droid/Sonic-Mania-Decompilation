@@ -166,12 +166,12 @@ void Drillerdroid_Hit(void)
 
     if (--self->health > 0) {
         RSDK.PlaySfx(Drillerdroid->sfxHit, false, 255);
-        self->invincibilityTimer = 45;
+        self->invincibilityTimer = 1;
     }
     else {
         SceneInfo->timeEnabled = false;
         Player_GiveScore(RSDK_GET_ENTITY(SLOT_PLAYER1, Player), 1000);
-        self->invincibilityTimer = 60;
+        self->invincibilityTimer = 1;
         self->state              = Drillerdroid_State_Destroyed;
     }
 }
@@ -731,7 +731,7 @@ void Drillerdroid_State_Overheat(void)
 
             if (Drillerdroid->armorHealth > 0) {
                 RSDK.PlaySfx(Drillerdroid->sfxHit, false, 255);
-                self->invincibilityTimer = 45;
+                self->invincibilityTimer = 1;
                 --Drillerdroid->armorHealth;
             }
 

@@ -396,7 +396,7 @@ void HeavyRider_Hit(void)
 
     RSDK.PlaySfx(HeavyRider->sfxHit, false, 255);
     self->timer -= 60;
-    HeavyRider->invincibilityTimer = 30;
+    HeavyRider->invincibilityTimer = 1;
 }
 
 void HeavyRider_Explode(void)

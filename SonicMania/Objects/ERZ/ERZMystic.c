@@ -113,7 +113,7 @@ void ERZMystic_Hit(void)
 {
     RSDK_THIS(ERZMystic);
 
-    self->invincibilityTimer = 48;
+    self->invincibilityTimer = 1;
     RSDK.PlaySfx(ERZKing->sfxHit, false, 255);
 }
 

@@ -124,7 +124,7 @@ void ERZKing_Hit(void)
         SceneInfo->timeEnabled = false;
     }
     else {
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.PlaySfx(ERZKing->sfxHit, false, 255);
     }
 }

@@ -197,7 +197,7 @@ void KleptoMobile_Hit(void)
         Player_GiveScore(RSDK_GET_ENTITY(SLOT_PLAYER1, Player), 1000);
     }
     else {
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.SetSpriteAnimation(KleptoMobile->aniFrames, 15, &self->eggmanAnimator, true, 0);
         RSDK.PlaySfx(KleptoMobile->sfxHit, false, 255);
 

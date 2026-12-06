@@ -234,7 +234,7 @@ void UberCaterkiller_Hit(void)
         self->state = UberCaterkiller_State_Destroyed;
     }
     else {
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.PlaySfx(UberCaterkiller->sfxHit, false, 255);
     }
 }

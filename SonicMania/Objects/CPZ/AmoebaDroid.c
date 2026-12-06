@@ -188,7 +188,7 @@ void AmoebaDroid_Hit(void)
         Player_GiveScore(RSDK_GET_ENTITY(SLOT_PLAYER1, Player), 1000);
     }
     else {
-        self->invincibleTimer = 48;
+        self->invincibleTimer = 1;
         RSDK.PlaySfx(AmoebaDroid->sfxHit, false, 0xFF);
     }
 }

@@ -211,7 +211,7 @@ void BigSqueeze_Hit(void)
         Player_GiveScore(player, 1000);
     }
     else {
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.PlaySfx(BigSqueeze->sfxBossHit, false, 255);
     }
 }

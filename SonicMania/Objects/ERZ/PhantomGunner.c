@@ -246,7 +246,7 @@ void PhantomGunner_CheckPlayerExplosionCollisions(void)
 void PhantomGunner_Hit(EntityPhantomGunner *entity)
 {
     RSDK.PlaySfx(PhantomEgg->sfxHit, false, 255);
-    entity->invincibilityTimer = 48;
+    entity->invincibilityTimer = 1;
 }
 
 void PhantomGunner_Draw_Gunner(void)

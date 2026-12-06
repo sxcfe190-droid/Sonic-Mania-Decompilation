@@ -201,7 +201,7 @@ void MeterDroid_Hit(void)
         Player_GiveScore(RSDK_GET_ENTITY(SLOT_PLAYER1, Player), 1000);
     }
     else {
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.PlaySfx(MeterDroid->sfxHit, false, 0xFF);
     }
 }

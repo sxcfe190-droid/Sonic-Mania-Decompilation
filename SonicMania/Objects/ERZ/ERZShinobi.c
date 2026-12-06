@@ -122,7 +122,7 @@ void ERZShinobi_Hit(void)
 {
     RSDK_THIS(ERZShinobi);
 
-    self->invincibilityTimer = 48;
+    self->invincibilityTimer = 1;
     RSDK.PlaySfx(ERZKing->sfxHit, false, 255);
 }
 

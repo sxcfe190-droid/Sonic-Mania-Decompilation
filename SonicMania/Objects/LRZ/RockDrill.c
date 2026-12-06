@@ -177,7 +177,7 @@ void RockDrill_Hit(void)
 {
     RSDK_THIS(RockDrill);
     RSDK.PlaySfx(RockDrill->sfxHit, false, 255);
-    self->invincibilityTimer = 30;
+    self->invincibilityTimer = 1;
 }
 
 void RockDrill_Explode(void)

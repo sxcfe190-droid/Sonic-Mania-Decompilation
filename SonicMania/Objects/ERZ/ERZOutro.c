@@ -256,7 +256,7 @@ bool32 ERZOutro_Cutscene_AttackRecoil(EntityCutsceneSeq *host)
             eggman->holdingRuby        = false;
             eggman->state              = KleptoMobile_State_CutsceneExplode;
             eggman->timer              = 0;
-            eggman->invincibilityTimer = 48;
+            eggman->invincibilityTimer = 1;
             eggman->velocity.x         = 0x60000;
             RSDK.PlaySfx(KleptoMobile->sfxHit, false, 255);
 

@@ -292,7 +292,7 @@ void Tuesday_Hit(void)
         self->invincibleTimer = self->type == TUESDAY_GONDOLA ? 48 : 16;
     }
     else {
-        self->invincibleTimer = 30;
+        self->invincibleTimer = 1;
         RSDK.PlaySfx(Tuesday->sfxBossHit, false, 255);
     }
 }

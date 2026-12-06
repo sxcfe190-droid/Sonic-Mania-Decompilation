@@ -513,7 +513,7 @@ void ItemBox_GivePowerup(void)
             if (player->superState == SUPERSTATE_NONE) {
                 EntityInvincibleStars *invincibleStars = RSDK_GET_ENTITY(Player->playerCount + RSDK.GetEntitySlot(player), InvincibleStars);
                 RSDK.ResetEntity(invincibleStars, InvincibleStars->classID, player);
-                player->invincibleTimer = 1260;
+                player->invincibleTimer = 1;
                 Music_PlayJingle(TRACK_INVINCIBLE);
             }
             break;

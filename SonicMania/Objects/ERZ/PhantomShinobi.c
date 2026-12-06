@@ -137,7 +137,7 @@ void PhantomShinobi_Hit(void)
 {
     RSDK_THIS(PhantomShinobi);
 
-    self->invincibilityTimer = 48;
+    self->invincibilityTimer = 1;
     RSDK.PlaySfx(PhantomEgg->sfxHit, false, 255);
 }
 

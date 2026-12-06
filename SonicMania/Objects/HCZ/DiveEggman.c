@@ -105,7 +105,7 @@ void DiveEggman_Hit(void)
 
     RSDK.PlaySfx(DiveEggman->sfxHit, false, 255);
 
-    self->invincibilityTimer = 30;
+    self->invincibilityTimer = 1;
     if (self->health)
         self->health--;
 
@@ -475,7 +475,7 @@ void DiveEggman_StateBomb_WhirlpoolRise(void)
             if (self->position.y < screwMobile->position.y + 0x180000) {
                 self->timer = 1;
                 --screwMobile->health; // ??? what the...
-                screwMobile->invincibilityTimer = 30;
+                screwMobile->invincibilityTimer = 1;
                 screwMobile->whirlPoolTimer     = 30;
                 EntityPlayer *player1           = RSDK_GET_ENTITY(SLOT_PLAYER1, Player);
 

@@ -362,14 +362,14 @@ void MegaOctus_Hit(void)
 
     if (self->health) {
         RSDK.PlaySfx(MegaOctus->sfxBossHit, false, 255);
-        self->invincibilityTimer = 30;
+        self->invincibilityTimer = 1;
         MegaOctus->spawnHarpoon  = true;
     }
     else {
         SceneInfo->timeEnabled = false;
         Player_GiveScore(RSDK_GET_ENTITY(SLOT_PLAYER1, Player), 1000);
         RSDK.PlaySfx(MegaOctus->sfxExplosion, false, 255);
-        self->invincibilityTimer = 120;
+        self->invincibilityTimer = 1;
         RSDK.SetSpriteAnimation(MegaOctus->eggmanFrames, 5, &MegaOctus->eggmanAnimator, true, 0);
         MegaOctus->defeated = true;
         self->state         = MegaOctus_State_Destroyed;
@@ -1004,11 +1004,11 @@ void MegaOctus_CheckPlayerCollisions_Orb(void)
 
                 if (self->health) {
                     RSDK.PlaySfx(MegaOctus->sfxBossHit, false, 255);
-                    self->invincibilityTimer = 30;
+                    self->invincibilityTimer = 1;
                 }
                 else {
                     RSDK.PlaySfx(MegaOctus->sfxExplosion, false, 255);
-                    self->invincibilityTimer = 60;
+                    self->invincibilityTimer = 1;
                     self->state              = MegaOctus_StateOrb_Destroyed;
                 }
             }
@@ -1028,7 +1028,7 @@ void MegaOctus_StateOrb_Wait(void)
     RSDK.ProcessAnimation(&self->altAnimator);
 
     if (MegaOctus->defeated) {
-        self->invincibilityTimer = 60;
+        self->invincibilityTimer = 1;
         self->state              = MegaOctus_StateOrb_Destroyed;
     }
 
@@ -1048,7 +1048,7 @@ void MegaOctus_StateOrb_FireShot(void)
     RSDK.ProcessAnimation(&self->altAnimator);
 
     if (MegaOctus->defeated) {
-        self->invincibilityTimer = 60;
+        self->invincibilityTimer = 1;
         self->state              = MegaOctus_StateOrb_Destroyed;
     }
 
@@ -1104,7 +1104,7 @@ void MegaOctus_StateOrb_Idle(void)
     RSDK.ProcessAnimation(&self->altAnimator);
 
     if (MegaOctus->defeated) {
-        self->invincibilityTimer = 60;
+        self->invincibilityTimer = 1;
         self->state              = MegaOctus_StateOrb_Destroyed;
     }
 

@@ -358,7 +358,7 @@ void DERobot_Hit(void)
         self->arms[3]->state = DERobot_State_ArmDestroyed;
     }
     else {
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.PlaySfx(DERobot->sfxHit, false, 255);
         if (self->health == 2) {
             self->kneeAngleVel  = 16;

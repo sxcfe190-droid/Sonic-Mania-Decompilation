@@ -151,7 +151,7 @@ void HeavyKing_Hit(void)
     }
     else {
         if (self->bodyAnimator.animationID == 5) {
-            self->invincibilityTimer = 48;
+            self->invincibilityTimer = 1;
         }
         else {
             self->invincibilityTimer    = 96;

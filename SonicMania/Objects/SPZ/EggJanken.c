@@ -1060,7 +1060,7 @@ void EggJanken_Arm_StretchRetractArm(void)
     if (self->armRadius[self->armID] <= 0) {
         if (self->state == EggJanken_State_HitShake && !self->armID) {
             RSDK.PlaySfx(EggJanken->sfxHit, false, 255);
-            self->invincibilityTimer = 60;
+            self->invincibilityTimer = 1;
             self->eyeFrames[0]       = 8;
             self->eyeFrames[1]       = 9;
             --self->health;

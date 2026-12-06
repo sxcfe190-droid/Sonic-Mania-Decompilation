@@ -441,7 +441,7 @@ void GigaMetal_Hit(void)
         Player_GiveScore(RSDK_GET_ENTITY(SLOT_PLAYER1, Player), 1000);
     }
     else {
-        GigaMetal->invincibleTimer = 40;
+        GigaMetal->invincibleTimer = 1;
         RSDK.PlaySfx(MetalSonic->sfxHit, false, 255);
 
         EntityGigaMetal *cover = self->cover;

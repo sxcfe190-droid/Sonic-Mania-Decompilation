@@ -286,14 +286,14 @@ void LaundroMobile_CheckPlayerCollisions(void)
                             player->velocity.y = velY;
                         }
                         RSDK.PlaySfx(LaundroMobile->sfxHit, false, 255);
-                        LaundroMobile->invincibilityTimer = 30;
+                        LaundroMobile->invincibilityTimer = 1;
                     }
                 }
                 else {
                     SceneInfo->timeEnabled = false;
                     Player_GiveScore(RSDK_GET_ENTITY(SLOT_PLAYER1, Player), 1000);
                     RSDK.PlaySfx(LaundroMobile->sfxExplosion, false, 255);
-                    LaundroMobile->invincibilityTimer = 60;
+                    LaundroMobile->invincibilityTimer = 1;
 
                     EntityWhirlpool *whirlpool = self->whirlpool;
                     self->state                = LaundroMobile_StateBoss_Destroyed_Phase2;
@@ -1639,7 +1639,7 @@ void LaundroMobile_StateBomb_Bomb_Activated(void)
                 --LaundroMobile->health;
                 RSDK.SetSpriteAnimation(LaundroMobile->eggmanFrames, 2, &boss->eggmanAnimator, true, 0);
                 RSDK.PlaySfx(LaundroMobile->sfxHit, false, 255);
-                LaundroMobile->invincibilityTimer = 30;
+                LaundroMobile->invincibilityTimer = 1;
                 if (LaundroMobile->health <= 8) {
                     RSDK.StopSfx(LaundroMobile->sfxFan);
                     RSDK.SetSpriteAnimation(LaundroMobile->aniFrames, 4, &boss->propellerAnimator, true, 0);

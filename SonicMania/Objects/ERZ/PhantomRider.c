@@ -138,7 +138,7 @@ void PhantomRider_Hit(void)
 {
     RSDK_THIS(PhantomRider);
 
-    self->invincibilityTimer = 48;
+    self->invincibilityTimer = 1;
     RSDK.PlaySfx(PhantomEgg->sfxHit, false, 255);
 }
 

@@ -203,7 +203,7 @@ void SilverSonic_CheckPlayerCollisions_Ball(void)
                         player->state = Player_State_KnuxGlideDrop;
                     }
 
-                    self->invincibilityTimer = 8;
+                    self->invincibilityTimer = 1;
                     RSDK.PlaySfx(SilverSonic->sfxRebound, false, 255);
                 }
                 else {

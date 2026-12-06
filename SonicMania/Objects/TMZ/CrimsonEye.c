@@ -243,7 +243,7 @@ void CrimsonEye_Hit(void)
         else {
             CrimsonEye_DestroyBall();
             RSDK.PlaySfx(CrimsonEye->sfxHit, false, 0xFF);
-            CrimsonEye->invincibilityTimer = 48;
+            CrimsonEye->invincibilityTimer = 1;
         }
     }
     else {

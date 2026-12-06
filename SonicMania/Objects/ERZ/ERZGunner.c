@@ -240,7 +240,7 @@ void ERZGunner_CheckPlayerExplosionCollisions(void)
 void ERZGunner_Hit(EntityERZGunner *entity)
 {
     RSDK.PlaySfx(ERZKing->sfxHit, false, 255);
-    entity->invincibilityTimer = 48;
+    entity->invincibilityTimer = 1;
 }
 
 void ERZGunner_Draw_Gunner(void)

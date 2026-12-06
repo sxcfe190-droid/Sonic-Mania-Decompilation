@@ -808,7 +808,7 @@ void DDWrecker_Hit(void)
         }
     }
     else {
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.PlaySfx(DDWrecker->sfxBossHit, false, 255);
     }
 }

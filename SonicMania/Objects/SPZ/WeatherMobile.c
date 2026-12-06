@@ -259,7 +259,7 @@ void WeatherMobile_Hit(void)
         WeatherMobile_HandleDefeat();
     }
     else {
-        self->invincibilityTimer = 48;
+        self->invincibilityTimer = 1;
         RSDK.SetSpriteAnimation(WeatherMobile->eggmanFrames, 2, &self->eggmanAnimator, true, 0);
         RSDK.PlaySfx(WeatherMobile->sfxHit, false, 255);
     }
