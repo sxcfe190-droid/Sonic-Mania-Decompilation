@@ -39,28 +39,30 @@ void SuperFlicky_Update(void) {
 			}
 		}
 
-		int32 acceleration = 0;
+		int32 base_acc = self->instanceTarget[i] ? 0x24000 : 0x999A;
+        int32 max_vy = self->instanceTarget[i] ? 0x900000 : 0x333333;
+        int32 acceleration = 0;
 		if (target_pos.x < self->instancePos[i].x) {
-			acceleration = -0x24000;
+			acceleration = -base_acc;
 			if (self->instanceVel[i].x >= 0) acceleration *= 4;
 		} else {
-			acceleration = 0x24000;
+			acceleration = base_acc;
 			if (self->instanceVel[i].x < 0) acceleration *= 4;
 		}
 		self->instanceVel[i].x += acceleration;
 
 		// TODO we could probably simplify this with CLAMP
 		bool32 flyUp = (target_pos.y - self->instancePos[i].y < 0);
-		if (self->instanceVel[i].y <= -0x900000) {
+		if (self->instanceVel[i].y <= -max_vy) {
 			flyUp = false;
-		} else if (self->instanceVel[i].y >= 0x900000) {
+		} else if (self->instanceVel[i].y >= max_vy) {
 			flyUp = true;
 		}
 		if (flyUp) {
-			acceleration = -0x24000;
+			acceleration = -base_acc;
 			if (self->instanceVel[i].y >= 0) acceleration *= 4;
 		} else {
-			acceleration = 0x24000;
+			acceleration = base_acc;
 			if (self->instanceVel[i].y < 0) acceleration *= 4;
 		}
 		self->instanceVel[i].y += acceleration;
