@@ -204,10 +204,10 @@ void Player_Update_OVERLOAD() {
             }
     }
     if (ext->is_hyper && self->superState == SUPERSTATE_SUPER) {
-        if (self->topSpeed < 0xC0000) self->topSpeed = 0xC0000;
-        if (self->acceleration < 0x12000) self->acceleration = 0x12000;
+        if (self->topSpeed < 0xCCCCC) self->topSpeed = 0xCCCCC;
+        if (self->acceleration < 0x13333) self->acceleration = 0x13333;
         if (self->airAcceleration < 0x24000) self->airAcceleration = 0x24000;
-        if (self->jumpStrength < 0x9C000) self->jumpStrength = 0x9C000;
+        if (self->jumpStrength < 0xCCCCC) self->jumpStrength = 0xCCCCC;
         
     }
     if (self == RSDK_GET_ENTITY(SLOT_PLAYER1, Player)) {
@@ -218,10 +218,10 @@ void Player_Update_OVERLOAD() {
                 if (p2->superState != SUPERSTATE_SUPER) { Player_TryTransform(p2, 0); p2->superState = SUPERSTATE_SUPER; }
                 ext2->is_hyper = ext->is_hyper;
                 if (ext2->is_hyper) {
-                    if (p2->topSpeed < 0xC0000) p2->topSpeed = 0xC0000;
-                    if (p2->acceleration < 0x12000) p2->acceleration = 0x12000;
+                    if (p2->topSpeed < 0xCCCCC) p2->topSpeed = 0xCCCCC;
+                    if (p2->acceleration < 0x13333) p2->acceleration = 0x13333;
                     if (p2->airAcceleration < 0x24000) p2->airAcceleration = 0x24000;
-                    if (p2->jumpStrength < 0x9C000) p2->jumpStrength = 0x9C000;
+                    if (p2->jumpStrength < 0xCCCCC) p2->jumpStrength = 0xCCCCC;
                     
                 }
             } else if (p2->superState == SUPERSTATE_SUPER) {
@@ -391,7 +391,7 @@ void Player_Update_OVERLOAD() {
 				RSDK.SetChannelAttributes(RSDK.PlaySfx(Player->sfxRelease, false, 0xFF), 1.1, 0.0, 0.65);
 				RSDK.SetChannelAttributes(RSDK.PlaySfx(PlayerStaticExt.sfxEarthquake2, false, 0xFF), 1.0, 0.0, 1.6);
 
-				self->velocity.x = 0x80000 * (self->direction ? -1 : 1);
+				self->velocity.x = 0xCCCCC * (self->direction ? -1 : 1);
 				if (self->velocity.x > 0 && ext->prev_xvel > self->velocity.x) self->velocity.x = ext->prev_xvel;
 				if (self->velocity.x < 0 && ext->prev_xvel < self->velocity.x) self->velocity.x = ext->prev_xvel;
 				self->abilitySpeed = self->velocity.x / RSDK.Cos512(self->timer) << 9;
@@ -485,7 +485,7 @@ bool32 Player_State_MightyHammerDrop_HOOK(bool32 skippedState) {
 		PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
 		int32 dropForce = self->gravityStrength + (self->underwater == 1 ? 0x10000 : 0x20000);
 		if (Player_IsHyper(self)) {
-			if (!HM_globals->config.JEAjank) dropForce *= 3;
+			if (!HM_globals->config.JEAjank) dropForce = (dropForce * 24) / 5;
 			if (ext->can_dash) {
 				// no flash
 				HMAPI_BadnikScreenClear(self);
@@ -681,11 +681,11 @@ void Player_HyperSonicDash() {
 
     if (!(self->up || self->down || self->left || self->right)) {
         if (!HM_globals->config.hyperFlashForwarding) return;
-        self->velocity.x = 0x80000 * (self->direction ? -1 : 1);
+        self->velocity.x = 0xCCCCC * (self->direction ? -1 : 1);
         self->velocity.y = 0;
     } else {
-        self->velocity.x = 0x80000 * (self->right - self->left);
-        self->velocity.y = 0xC0000 * (self->down - self->up);
+        self->velocity.x = 0xCCCCC * (self->right - self->left);
+        self->velocity.y = 0x133333 * (self->down - self->up);
     }
     HMAPI_BadnikScreenClear(self);
     HMAPI_BadnikScreenClear(self);
