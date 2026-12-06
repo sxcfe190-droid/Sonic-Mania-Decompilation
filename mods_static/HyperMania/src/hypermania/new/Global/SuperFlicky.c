@@ -39,8 +39,8 @@ void SuperFlicky_Update(void) {
 			}
 		}
 
-		int32 base_acc = self->instanceTarget[i] ? 0x24000 : 0x999A;
-        int32 max_vy = self->instanceTarget[i] ? 0x900000 : 0x333333;
+		int32 base_acc = 0x24000;
+        int32 max_vy = 0x900000;
         int32 acceleration = 0;
 		if (target_pos.x < self->instancePos[i].x) {
 			acceleration = -base_acc;
