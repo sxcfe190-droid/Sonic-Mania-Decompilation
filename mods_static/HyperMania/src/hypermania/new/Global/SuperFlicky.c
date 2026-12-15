@@ -34,35 +34,33 @@ void SuperFlicky_Update(void) {
 			} else {
 				target_pos = (Vector2){
 					self->player->position.x + (RSDK.Sin256(self->instanceOsc[i]) * 2 << 12),
-					self->player->position.y - 0x2000000 + (RSDK.Cos256(self->instanceOsc[i]) * 2 << 11)
+					self->player->position.y - 0x200000 + (RSDK.Cos256(self->instanceOsc[i]) * 2 << 11)
 				};
 			}
 		}
 
-		int32 base_acc = self->instanceTarget[i] ? 0x24000 : 0x2000;
-        int32 max_vy = 0x2000000;
-        int32 acceleration = 0;
+		int32 acceleration = 0;
 		if (target_pos.x < self->instancePos[i].x) {
-			acceleration = -base_acc;
+			acceleration = -0x6000;
 			if (self->instanceVel[i].x >= 0) acceleration *= 4;
 		} else {
-			acceleration = base_acc;
+			acceleration = 0x6000;
 			if (self->instanceVel[i].x < 0) acceleration *= 4;
 		}
 		self->instanceVel[i].x += acceleration;
 
 		// TODO we could probably simplify this with CLAMP
 		bool32 flyUp = (target_pos.y - self->instancePos[i].y < 0);
-		if (self->instanceVel[i].y <= -max_vy) {
+		if (self->instanceVel[i].y <= -0x200000) {
 			flyUp = false;
-		} else if (self->instanceVel[i].y >= max_vy) {
+		} else if (self->instanceVel[i].y >= 0x200000) {
 			flyUp = true;
 		}
 		if (flyUp) {
-			acceleration = -base_acc;
+			acceleration = -0x6000;
 			if (self->instanceVel[i].y >= 0) acceleration *= 4;
 		} else {
-			acceleration = base_acc;
+			acceleration = 0x6000;
 			if (self->instanceVel[i].y < 0) acceleration *= 4;
 		}
 		self->instanceVel[i].y += acceleration;
@@ -85,7 +83,7 @@ void SuperFlicky_Update(void) {
 					info->onHit(self->player, self->instanceTarget[i]);
 					self->instanceTarget[i]->position = old_pos;
 					self->instanceTarget[i] = NULL;
-					self->instanceCooldown[i] = 0;
+					self->instanceCooldown[i] = 6;
 				}
 				if (self->instanceTarget[i]) self->instanceTarget[i]->position = old_pos;
 			}
@@ -264,7 +262,7 @@ void SuperFlicky_HandleAttack(int32 slot) {
 	const attackinfo_t* info = IsATKEntity(self->instanceTarget[slot], ATKFLAG_NONE, false);
 	if (self->instanceTarget[slot]->active == ACTIVE_DISABLED || !info || !info->checkVulnerable(self->instanceTarget[slot])) {
 		self->instanceTarget[slot] = NULL;
-		self->instanceCooldown[slot] = 0; SuperFlicky_TryFindValidTarget(slot); // TODO is this even supposed to happen? make sure to check AIR code later
+		self->instanceCooldown[slot] = 2; // TODO is this even supposed to happen? make sure to check AIR code later
 	}
 }
 
@@ -287,16 +285,9 @@ void SuperFlicky_TryFindValidTarget(int32 slot) {
 		}
 		if (is_victim) continue;
 
-		self->instanceTarget[slot] = entity; return;
+		self->instanceTarget[slot] = entity;
+		break;
 	}
-
-    // Pass 2: Focus-fire on single target (Boss etc.) when all targets already have a flicky
-    for (int16 i = 0; i != ENTITY_COUNT; ++i) {
-        Entity* entity = RSDK_GET_ENTITY_GEN(i);
-        if (!IsATKEntity(entity, ATKFLAG_NONE, true)) continue;
-        self->instanceTarget[slot] = entity;
-        return;
-    }
 }
 
 void SuperFlicky_BlendSuperPalette(int32 bankID) {
