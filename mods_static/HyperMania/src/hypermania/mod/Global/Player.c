@@ -1,5 +1,11 @@
 #include "Player.h"
 
+// 1이면 하이퍼 소닉의 공중 플래시 대시를 제거 (다크 소닉 = 원작 슈퍼 소닉 방식)
+#define HM_DARK_SONIC_PHYSICS 1
+#define HM_USE_BOOST(p) (!(HM_DARK_SONIC_PHYSICS && (p)->characterID == ID_SONIC))
+// 하이퍼 상태: 최고속도와 점프력만 슈퍼 수치의 1.7배 (가속/감속/공중가속은 슈퍼 그대로)
+#define HM_HYPER_MULT_NUM 17
+#define HM_HYPER_MULT_DEN 10
 
 // -----------------------------------------------------------------------------
 ObjectPlayer* Player;
@@ -142,8 +148,39 @@ void Player_Create_OVERLOAD(void* data) {
 	AllocExtMem(RSDK.GetEntitySlot(self), sizeof(PlayerExt));
 }
 
+// 현재 상태(물속/속도화 신발 포함)의 슈퍼 물리 테이블 값을 읽어 최고속도/점프력만 1.7배로 설정
+static void HM_ApplyHyperSpeedJump(EntityPlayer* p) {
+	int32* table;
+	switch (p->characterID) {
+		default:
+		case ID_SONIC:    table = Player->sonicPhysicsTable; break;
+		case ID_TAILS:    table = Player->tailsPhysicsTable; break;
+		case ID_KNUCKLES: table = Player->knuxPhysicsTable; break;
+#if MANIA_USE_PLUS
+		case ID_MIGHTY:   table = Player->mightyPhysicsTable; break;
+		case ID_RAY:      table = Player->rayPhysicsTable; break;
+		case ID_AMY:      table = Player->mightyPhysicsTable; break;
+#endif
+	}
+	int32 pos = 2; // 슈퍼
+	if (p->underwater) pos |= 1;
+	if (p->speedShoesTimer > 0) pos |= 4;
+	const int32 id = pos * 8;
+	p->topSpeed     = (int32)((int64)table[id] * HM_HYPER_MULT_NUM / HM_HYPER_MULT_DEN);
+	p->jumpStrength = (int32)((int64)table[id + 6] * HM_HYPER_MULT_NUM / HM_HYPER_MULT_DEN);
+}
+
 void Player_Update_OVERLOAD() {
 	RSDK_THIS(Player);
+
+	// 공중 Y 입력은 이 모드가 단독 처리한다. 본체(점프능력/Player_LateUpdate)의 중복 Y 변신 처리와
+	// 겹치지 않도록 입력을 여기서 가져가고 본체에는 눌리지 않은 것으로 보이게 한다. (지상 Y=앙코르 교대는 그대로)
+	bool32 yPressed = false;
+	if (!self->sidekick && !self->onGround) {
+		RSDKControllerState* yCtrl = &ControllerInfo[self->controllerID];
+		yPressed = yCtrl->keyY.press;
+		yCtrl->keyY.press = false;
+	}
 
 	PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
 	if (ext) {
@@ -164,76 +201,63 @@ void Player_Update_OVERLOAD() {
 #endif
 
 	if (!ext) return;
+
+	// 변신 조작 ------------------------------------------------------------
+	// 공중 Y      : 일반 <-> 슈퍼 변신 / 해제 (슈퍼든 하이퍼든 Y로 해제)
+	// 공중 ↑ + Y  : 하이퍼 변신 (일반이든 슈퍼든 즉시)
+	// 링 0개로 발동. 서폿 동반 변신/해제는 본체 Player_LateUpdate의 동기화가 처리.
+	bool32 hasEmeralds = SceneInfo->debugMode;
+	if (HM_globals && HM_globals->currentSave && (HM_globals->currentSave->superEmeralds == 0x7F)) hasEmeralds = true;
+	if (SaveGame && SaveGame->saveRAM && (SaveGame->saveRAM->collectedEmeralds == 0x7F)) hasEmeralds = true;
+
+	if (yPressed && self->state != Player_State_Transform && Player_CheckValidState(self)) {
+		if (self->up) {
+			if (hasEmeralds) {
+				if (self->superState == SUPERSTATE_NONE) Player_TryTransform(self, 0xFF);
+				if (self->superState != SUPERSTATE_NONE && !ext->is_hyper) {
+					ext->is_hyper    = true;
+					ext->can_dash    = true;
+					ext->blend.state  = HYPERBLEND_FADEIN;
+					ext->blend.amount = 0;
+					RSDK.PlaySfx(Player->sfxRelease, false, 0xFF);
+					RSDK.PlaySfx(RSDK.GetSfx("Global/Twinkle.wav"), false, 0xFF);
+					if (FXFade) {
+						EntityFXFade* fade = CREATE_ENTITY(FXFade, INT_TO_VOID(0xF0F0F0), self->position.x, self->position.y);
+						fade->speedIn  = 0x100;
+						fade->speedOut = 0x10;
+					}
+				}
+			}
+		} else if (self->superState == SUPERSTATE_SUPER) {
+			self->superState = SUPERSTATE_FADEOUT;
+			ext->is_hyper = false;
+		} else if (self->superState == SUPERSTATE_NONE && hasEmeralds) {
+			Player_TryTransform(self, 0xFF);
+			ext->is_hyper = false;
+		}
+	}
+
 	if (self->superState == SUPERSTATE_NONE) {
 		ext->is_hyper = false;
 		return;
 	}
 
-	// hyper transformation ------------------------------------------------
-	RSDKControllerState* controller = &ControllerInfo[self->controllerID];
-	    bool32 hasEmeralds = SceneInfo->debugMode;
-    if (HM_globals && HM_globals->currentSave && (HM_globals->currentSave->superEmeralds == 0x7F)) hasEmeralds = true;
-    if (SaveGame && SaveGame->saveRAM && (SaveGame->saveRAM->collectedEmeralds == 0x7F)) hasEmeralds = true;
-    if (!self->onGround && controller->keyY.press) {
-        if (self->up && hasEmeralds) {
-            if (self->superState != SUPERSTATE_SUPER) Player_TryTransform(self, 0);
-            self->superState = SUPERSTATE_SUPER;
-            ext->is_hyper = true;
-            ext->can_dash = true;
-        } else if (!self->up) {
-            if (self->superState == SUPERSTATE_SUPER) {
-                self->superState = SUPERSTATE_NONE;
-                ext->is_hyper = false;
-            } else if (hasEmeralds) {
-                ext->is_hyper = false;
-                Player_TryTransform(self, 0);
-                self->superState = SUPERSTATE_SUPER;
-            }
-        }
-    }
-    if (ext->is_hyper && self->superState == SUPERSTATE_SUPER) {
-        if (self->topSpeed < 0xCCCCD) self->topSpeed = 0xCCCCD;
-        if (self->acceleration < 0x13333) self->acceleration = 0x13333;
-        if (self->airAcceleration < 0x26666) self->airAcceleration = 0x26666;
-        if (self->jumpStrength < 0xA6666) self->jumpStrength = 0xA6666;
-        
-    }
-    if (self == RSDK_GET_ENTITY(SLOT_PLAYER1, Player)) {
-        EntityPlayer *p2 = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
-        PlayerExt *ext2 = p2 ? (PlayerExt *)GetExtMem(SLOT_PLAYER2) : NULL;
-        if (p2 && p2->classID == Player->classID && ext2) {
-            if (self->superState == SUPERSTATE_SUPER) {
-                if (p2->superState != SUPERSTATE_SUPER) { Player_TryTransform(p2, 0); p2->superState = SUPERSTATE_SUPER; }
-                ext2->is_hyper = ext->is_hyper;
-                if (ext2->is_hyper) {
-                    if (p2->topSpeed < 0xCCCCD) p2->topSpeed = 0xCCCCD;
-                    if (p2->acceleration < 0x13333) p2->acceleration = 0x13333;
-                    if (p2->airAcceleration < 0x26666) p2->airAcceleration = 0x26666;
-                    if (p2->jumpStrength < 0xA6666) p2->jumpStrength = 0xA6666;
-                    
-                }
-            } else if (p2->superState == SUPERSTATE_SUPER) {
-                p2->superState = SUPERSTATE_NONE;
-                ext2->is_hyper = false;
-            }
-        }
-    }
-    if (!ext->is_hyper && hasEmeralds && self->superState == SUPERSTATE_SUPER && self->up && controller->keyY.press) {
-		ext->blend.state = HYPERBLEND_FADEIN;
-		ext->blend.amount = 0;
-		ext->is_hyper = true;
-		ext->can_dash = true; // this was added solely to replicate the dashing out of transform thing from S3&K
+	// 하이퍼: 최고속도 / 점프력만 1.7배
+	if (ext->is_hyper && self->superState == SUPERSTATE_SUPER) HM_ApplyHyperSpeedJump(self);
 
-		if (self->up && controller->keyY.press) {
-			RSDK.PlaySfx(Player->sfxRelease, false, 0xFF);
-			RSDK.PlaySfx(RSDK.GetSfx("Global/Twinkle.wav"), false, 0xFF); // TODO not good
-			if (FXFade) {
-				EntityFXFade* fade = CREATE_ENTITY(FXFade, INT_TO_VOID(0xF0F0F0), self->position.x, self->position.y);
-				fade->speedIn = 0x100;
-				fade->speedOut = 0x10;
+	// 서폿 동반 하이퍼 (메인의 하이퍼 여부를 서폿에 그대로 반영)
+	if (!self->sidekick) {
+		EntityPlayer* p2 = RSDK_GET_ENTITY(SLOT_PLAYER2, Player);
+		PlayerExt* ext2 = (p2 && p2->classID == Player->classID) ? (PlayerExt*)GetExtMem(SLOT_PLAYER2) : NULL;
+		if (ext2 && p2->superState != SUPERSTATE_NONE && ext2->is_hyper != ext->is_hyper) {
+			ext2->is_hyper = ext->is_hyper;
+			if (ext->is_hyper) {
+				ext2->blend.state  = HYPERBLEND_FADEIN;
+				ext2->blend.amount = 0;
 			}
 		}
 	}
+
 	if (!ext->is_hyper) return;
 
 	if (!ERZStart && HM_globals->config.twoHeavensMode && Zone->timer & 1) {
@@ -330,7 +354,7 @@ void Player_Update_OVERLOAD() {
         ext->is_hyper = true;
 		self->drownTimer = 0;
 
-		if (self->characterID == ID_SONIC && !self->onGround && self->jumpPress) {
+		if (HM_USE_BOOST(self) && self->characterID == ID_SONIC && !self->onGround && self->jumpPress) {
 			Player_HyperSonicDash();
 			ext->can_dash = false;
 		}
@@ -422,6 +446,7 @@ bool32 Player_JumpAbility_Sonic_HOOK(bool32 skippedState) {
 	if (!Player_IsHyper(self)) return false;
 	PlayerExt* ext = (PlayerExt*)GetExtMem(RSDK.GetEntitySlot(self));
 
+	if (!HM_USE_BOOST(self)) return false;
 	if (self->jumpAbilityState >= 1 && self->jumpPress) Player_HyperSonicDash();
 	ext->can_dash = false;
 	return false;
